@@ -2,6 +2,7 @@
 window.DESK=(function(){
 const S={};               // registered sections
 const order=['world','web','lab','play'];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let win=null,current=null;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -77,7 +78,7 @@ function open(id,fromEl){
   def.render(host,{extra:$('.win-extra',win),win});
   if(def.notes){const n=document.createElement('aside');n.className='notes';n.setAttribute('aria-label','Design notes');n.innerHTML=def.notes;body.appendChild(n)}
   if(!hadWin){originFrom(fromEl);win.style.animation='none';win.offsetWidth;win.style.animation=''}
-  else{body.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}
+  else if(!reduceMotion){body.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})}
   document.body.classList.add('has-window');
   $$('.dock-item').forEach(d=>d.classList.toggle('open',d.dataset.open===id));
   $$('.menu-links button').forEach(d=>d.classList.toggle('on',d.dataset.open===id));
@@ -102,8 +103,8 @@ function close(){
 function thumbs(){
   const T=window.TOMO;
   $$('.thumb-lab').forEach(t=>t.innerHTML=`<svg viewBox="0 0 120 86"><g transform="translate(8 18) scale(.11)" style="color:#1d1a1f"><circle cx="200" cy="211" r="190" fill="#fff27a"/>${T.svg({face:'happy'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><g transform="translate(46 30) scale(.09)" style="color:#1d1a1f"><circle cx="200" cy="211" r="190" fill="#f9d3c3"/>${T.svg({face:'wink'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><g transform="translate(78 14) scale(.09)" style="color:#1d1a1f"><circle cx="200" cy="211" r="190" fill="#d4eac9"/>${T.svg({face:'love'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`);
-  $$('.thumb-play').forEach(t=>t.innerHTML=`<svg viewBox="0 0 120 86"><text x="60" y="58" text-anchor="middle" font-family="Tomo,Inter" font-weight="800" font-size="40" fill="#1d1a1f">hi!</text><g transform="translate(6 4) scale(.075) rotate(-12 200 200)" style="color:#1d1a1f"><path d="${T.blob.heart}" fill="#ff8fa3"/></g><g transform="translate(84 46) scale(.075) rotate(10 200 200)"><path d="${T.blob.star}" fill="#ffd84d"/></g><g transform="translate(88 2) scale(.06)" style="color:#1d1a1f">${T.svg({face:'cool'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`);
-  $$('.thumb-world').forEach(t=>t.innerHTML=`<svg viewBox="0 0 120 86"><ellipse cx="60" cy="78" rx="30" ry="3" fill="#000" opacity=".08"/><path d="M22 44Q60 96 98 44Z" fill="#8a6242"/><path d="M22 44A38 13 0 0 0 98 44L98 49A38 13 0 0 1 22 49Z" fill="#b98a5e"/><ellipse cx="60" cy="44" rx="38" ry="13" fill="#7cc95a"/><ellipse cx="50" cy="45" rx="9" ry="3.5" fill="#5cb6ff"/><ellipse cx="72" cy="47" rx="7" ry="2.6" fill="#5cb6ff"/><rect x="77" y="24" width="3" height="16" fill="#7a5233"/><circle cx="78.5" cy="22" r="9" fill="#3f9e3a"/><path d="M30 46Q40 38 46 44T64 40" stroke="#efe3c8" stroke-width="2.4" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M40 20v18" stroke="#444" stroke-width="1.5"/><path d="M40 20l10 3-10 4z" fill="#ff6b6b"/></svg>`);
+  $$('.thumb-play').forEach(t=>t.innerHTML=`<img src="/tomo-studio/sticker-heart.webp" alt="" style="position:absolute;width:56px;height:56px;object-fit:contain;left:10px;top:20px;rotate:-8deg"><img src="/tomo-studio/sticker-sparkle.webp" alt="" style="position:absolute;width:44px;height:44px;object-fit:contain;right:8px;top:8px;rotate:8deg">`);
+  $$('.thumb-world').forEach(t=>t.innerHTML=`<img src="/tomo-studio/biome-loop.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:2px;filter:drop-shadow(0 6px 6px rgba(48,67,101,.18))">`);
   $$('.mini-face').forEach(f=>f.innerHTML=T.svg({face:f.dataset.face}));
 }
 

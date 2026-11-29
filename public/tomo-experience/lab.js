@@ -13,7 +13,7 @@ const FONTS=[
  ['DM Serif',"'DM Serif Display',serif",false],
  ['Space Grotesk',"'Space Grotesk',sans-serif",true]
 ];
-const COLORS=[['Lemon','#fff27a','#1d1a1f'],['Peach','#f9c6b3','#1d1a1f'],['Mint','#cdebbf','#1d1a1f'],['Lilac','#ddd3f5','#1d1a1f'],['Sky','#bfdcf7','#1d1a1f'],['Night','#1d1a1f','#fff27a'],['Tomato','#ff6b4a','#ffffff'],['Grass','#3fa64a','#ffffff']];
+const COLORS=[['Lemon','#fff2b0','#242a4b'],['Blush','#f9deeb','#242a4b'],['Mint','#ddf0da','#242a4b'],['Periwinkle','#deddfb','#242a4b'],['Daybreak','#d9eefc','#242a4b'],['Twilight','#242a4b','#fcfaf0']];
 const WORDS=['Tomo','hi!','you got this','proud of you','thank you'];
 const MOTION=[['still','Still'],['bounce','Bounce'],['wiggle','Wiggle'],['float','Float']];
 const def={face:'classic',word:'Tomo',font:0,color:0,puff:45,motion:'bounce'};
@@ -62,7 +62,7 @@ function filterAttrs(){const p=s.puff;return{blur:(1.5+p/14).toFixed(2),scale:(1
 function render(){const a=filterAttrs();
   root.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="labPuff" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
      <feGaussianBlur in="SourceAlpha" stdDeviation="${a.blur}" result="b"/>
-     <feSpecularLighting in="b" surfaceScale="${a.scale}" specularConstant=".9" specularExponent="22" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+     <feSpecularLighting in="b" surfaceScale="${a.scale}" specularConstant=".72" specularExponent="24" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
      <feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
      <feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3="${a.k3}" k4="0"/></filter></svg>
    <div class="lab"><div class="lab-main">${stage()}${mocks()}</div>${controls()}</div>`;
@@ -71,8 +71,9 @@ function render(){const a=filterAttrs();
 function refresh(){root.querySelector('.lab-main').innerHTML=stage()+mocks();const a=filterAttrs(),f=root.querySelector('#labPuff');
   f.querySelector('feGaussianBlur').setAttribute('stdDeviation',a.blur);f.querySelector('feSpecularLighting').setAttribute('surfaceScale',a.scale);
   f.querySelectorAll('feComposite')[1].setAttribute('k3',a.k3);bindStage()}
-const SPRING='cubic-bezier(.34,1.56,.64,1)';
-function pump(){root.querySelectorAll('.lab-stage .lt:not(.sp),.lab-stage .lab-mascot svg').forEach((el,i)=>el.animate([{transform:'scale(1)'},{transform:'scale(1.32,1.24) translateY(-10%)'},{transform:'scale(.93,1.05)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:900,delay:i*65,easing:SPRING}))}
+const SPRING='cubic-bezier(.22,1,.36,1)';
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pump(){if(REDUCE)return;root.querySelectorAll('.lab-stage .lt:not(.sp),.lab-stage .lab-mascot svg').forEach((el,i)=>el.animate([{transform:'scale(1)'},{transform:'scale(1.32,1.24) translateY(-10%)'},{transform:'scale(.93,1.05)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:900,delay:i*65,easing:SPRING}))}
 function bindStage(){root.querySelector('[data-pump]').onclick=pump;
   root.querySelectorAll('.lab-stage .lt').forEach(l=>l.addEventListener('pointerdown',()=>l.animate([{transform:'scale(1)'},{transform:'scale(1.5,1.35) translateY(-8%)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:650,easing:SPRING})))}
 function setOn(sel,attr,val){root.querySelectorAll(sel).forEach(b=>b.classList.toggle('on',b.dataset[attr]===String(val)))}

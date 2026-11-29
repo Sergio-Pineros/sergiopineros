@@ -2,15 +2,15 @@
 (function(){
 const T=window.TOMO;
 const BIOMES={
-  meadow:{name:'Meadow',top:'#86cf62',top2:'#a2dd7e',lip:'#c39567',under:'#8d6544',under2:'#6f4e35',deco:'flowers'},
-  tropical:{name:'Beach',top:'#6fd39a',top2:'#8fe2b0',lip:'#f3dfaa',under:'#d9b77a',under2:'#b28f58',deco:'palms'},
-  desert:{name:'Desert',top:'#f1d38c',top2:'#f8e4ad',lip:'#e0a866',under:'#b8783f',under2:'#94602f',deco:'cactus'},
-  autumn:{name:'Autumn',top:'#e8a45c',top2:'#f2bd7c',lip:'#b27a4e',under:'#8a5a3a',under2:'#6b442b',deco:'bushes'},
-  snow:{name:'Snow',top:'#eef4fa',top2:'#ffffff',lip:'#b9c8d8',under:'#8094ab',under2:'#62758c',deco:'pines'},
-  moon:{name:'Moon',top:'#bdb6e0',top2:'#d3ceef',lip:'#8f86b8',under:'#6c6496',under2:'#544c7c',deco:'crystals'}
+  meadow:{name:'Meadow',top:'#a9d796',top2:'#c6e7b7',lip:'#dfc6a3',under:'#c59f78',under2:'#a77f5d',deco:'flowers'},
+  tropical:{name:'Beach',top:'#9dddb9',top2:'#c2ecd2',lip:'#f1dfb6',under:'#d8ba86',under2:'#b89464',deco:'palms'},
+  desert:{name:'Desert',top:'#f1d99e',top2:'#f9e9bd',lip:'#e9bf82',under:'#c89059',under2:'#9f6d43',deco:'cactus'},
+  autumn:{name:'Autumn',top:'#e9b58a',top2:'#f4cfad',lip:'#d19b74',under:'#a9785c',under2:'#815943',deco:'bushes'},
+  snow:{name:'Snow',top:'#eef4f8',top2:'#ffffff',lip:'#ccd8e5',under:'#9eafc2',under2:'#788ba2',deco:'pines'},
+  moon:{name:'Moon',top:'#c8c4e8',top2:'#e0def5',lip:'#a8a1d2',under:'#8179ad',under2:'#655d91',deco:'crystals'}
 };
-const WALLS={sky:'#cfe6fb',paper:'#f3efe7',lemon:'#f7f3c6',peach:'#f9d9cc',mint:'#d4eac9',lilac:'#e6e0f3',night:'#252d48'};
-const AREAS={health:{name:'Health',color:'#5fbf5a'},money:{name:'Money',color:'#4aa8f0'},people:{name:'People',color:'#f07b8e'},growth:{name:'Growth',color:'#a77df0'}};
+const WALLS={sky:'#d9eefc',paper:'#fcfaf0',lemon:'#fff2b0',peach:'#f9deeb',mint:'#ddf0da',lilac:'#deddfb',night:'#242a4b'};
+const AREAS={health:{name:'Health',color:'#71a980'},money:{name:'Money',color:'#6ba9d7'},people:{name:'People',color:'#c77b9f'},growth:{name:'Growth',color:'#777bc4'}};
 const KEY='tomo-world-v1';
 const fresh=()=>({layout:'areas',wall:'sky',money:'lakes',selected:'health',
   biomes:{health:'meadow',money:'tropical',people:'autumn',growth:'snow',one:'meadow'},
@@ -18,6 +18,7 @@ const fresh=()=>({layout:'areas',wall:'sky',money:'lakes',selected:'health',
 let st;try{st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let root,popped=null,chatLog=[];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>'$'+n.toLocaleString('en-US');
 
 /* ---------- helpers ---------- */
@@ -46,7 +47,7 @@ function island(id,cx,cy,rx,ry,biomeKey,label,inner){
   for(let i=0;i<n;i++){const a=r()*Math.PI*2,k=.72+r()*.2;const x=cx+Math.cos(a)*rx*k,y=cy+Math.sin(a)*ry*k*.92;if(Math.sin(a)<-.3)continue;deco+=DECO[b.deco](x.toFixed(1),y.toFixed(1),r())}
   for(let i=0;i<3;i++){const a=r()*Math.PI*2;deco+=rock((cx+Math.cos(a)*rx*.86).toFixed(1),(cy+Math.sin(a)*ry*.8).toFixed(1),.6+r()*.5)}
   const sel=st.layout==='areas'&&st.selected===id;
-  return `<g class="isle" data-isle="${id}" style="animation-delay:${-r()*5}s">
+  return `<g class="isle" data-isle="${id}" style="animation-delay:${-r()*5}s" filter="url(#clayShadow)">
    <ellipse cx="${cx}" cy="${cy+ry+dep+38}" rx="${rx*.55}" ry="${ry*.18}" fill="#0b1a3a" opacity=".08"/>
    <path class="ground" data-isle="${id}" d="M${cx-rx} ${cy+t*.5}C${cx-rx*.86} ${cy+ry+dep*.5} ${cx-rx*.35} ${cy+ry+dep} ${cx+rx*.04} ${cy+ry+dep*1.04}C${cx+rx*.42} ${cy+ry+dep*.94} ${cx+rx*.9} ${cy+ry+dep*.42} ${cx+rx} ${cy+t*.5}Z" fill="${b.under}"/>
    <path d="M${cx-rx*.55} ${cy+ry*.9}C${cx-rx*.4} ${cy+ry+dep*.6} ${cx-rx*.1} ${cy+ry+dep*.85} ${cx+rx*.05} ${cy+ry+dep*.95}C${cx+rx*.2} ${cy+ry+dep*.6} ${cx+rx*.45} ${cy+ry+dep*.35} ${cx+rx*.6} ${cy+ry*.85}Z" fill="${b.under2}" opacity=".7"/>
@@ -54,6 +55,7 @@ function island(id,cx,cy,rx,ry,biomeKey,label,inner){
    <path class="ground" data-isle="${id}" d="M${cx-rx} ${cy}A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}L${cx+rx} ${cy+t}A${rx} ${ry} 0 0 1 ${cx-rx} ${cy+t}Z" fill="${b.lip}"/>
    <ellipse class="ground" data-isle="${id}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${b.top}"/>
    <ellipse cx="${cx-rx*.08}" cy="${cy-ry*.12}" rx="${rx*.78}" ry="${ry*.66}" fill="${b.top2}" opacity=".55" pointer-events="none"/>
+   <ellipse cx="${cx-rx*.22}" cy="${cy-ry*.32}" rx="${rx*.48}" ry="${ry*.22}" fill="#fff" opacity=".18" pointer-events="none"/>
    ${sel?`<ellipse cx="${cx}" cy="${cy}" rx="${rx+8}" ry="${ry+6}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" class="sel-ring"/>`:''}
    <g pointer-events="none">${deco}</g>
    ${inner}
@@ -133,6 +135,7 @@ const ICON={
   sketch:'<rect x="-12" y="-11" width="24" height="18" rx="2" fill="#fff" stroke="#c9b8a0"/><circle cx="-4" cy="-4" r="4" fill="#ffd84d"/><path d="M-10 5l7-6 5 4 4-3 6 5z" fill="#6fcf6f"/>'
 };
 function wall(){const it=ITEMS();const ids=Object.keys(it).filter(k=>k!=='pots'||st.d.plants);const cols=ids.length>8?5:4;const night=st.wall==='night';
+  const medalFor={plant:'sprout',pots:'sprout',run:'shoe',money:'star',house:'palette',picnic:'palette',mail:'palette',job:'star',books:'palette',sketch:'palette'};
   const W=1000,H=640,gx=W/(cols+1);
   let s=`<g opacity="${night?.12:.35}">${Array.from({length:26},(_,i)=>`<path d="M${i*40} 0V${H}" stroke="${night?'#fff':'#fff'}" stroke-width="14"/>`).join('')}</g>
    <rect x="0" y="${H-70}" width="${W}" height="70" fill="#000" opacity=".06"/><rect x="40" y="${H-78}" width="${W-80}" height="12" rx="4" fill="#b98a5e"/><rect x="40" y="${H-66}" width="${W-80}" height="6" fill="#8d6544"/>
@@ -142,8 +145,7 @@ function wall(){const it=ITEMS();const ids=Object.keys(it).filter(k=>k!=='pots'|
     s+=`<g class="obj medal${popped===id?' pop':''}" data-item="${id}" tabindex="0" role="button" aria-label="${it[id].title}" style="transform-origin:${x}px ${y-60}px">
       <circle cx="${x}" cy="${y-60}" r="4" fill="#7a7a86"/>
       <path d="M${x-4} ${y-58}L${x-26} ${y-14}H${x-10}L${x} ${y-40}Z" fill="${a}"/><path d="M${x+4} ${y-58}L${x+26} ${y-14}H${x+10}L${x} ${y-40}Z" fill="${a}" style="filter:brightness(.85)"/>
-      <circle cx="${x}" cy="${y+16}" r="40" fill="#f2c14e"/><circle cx="${x}" cy="${y+16}" r="40" fill="none" stroke="#d6a21d" stroke-width="4"/><circle cx="${x}" cy="${y+16}" r="30" fill="#fff8e1"/>
-      <g transform="translate(${x} ${y+16}) scale(1.35)">${ICON[id]}</g>
+      <image href="/tomo-studio/medal-${medalFor[id]}.webp" x="${x-48}" y="${y-32}" width="96" height="96" preserveAspectRatio="xMidYMid meet"/>
       <text x="${x}" y="${y+78}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${night?'#fff':'#1d1a1f'}">${it[id].title}</text>
       <text x="${x}" y="${y+96}" text-anchor="middle" font-size="12" fill="${night?'#c9cbe0':'#5f5a66'}">${it[id].stat.length>30?it[id].stat.slice(0,28)+'…':it[id].stat}</text></g>`});
   return s}
@@ -162,7 +164,19 @@ function scene(){
     body=Object.entries(P).map(([k,[x,y]])=>island(k,x,y,192,68,st.biomes[k],AREAS[k].name,`<g transform="translate(${x} ${y+4}) scale(1.22)">${group(k)}</g>`)).join('');
   }
   return `<svg class="world-svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Your Tomo world">
-    <rect width="1000" height="640" fill="${WALLS[st.wall]}"/>${st.layout==='wall'?'':clouds()}${body}</svg>`}
+    <defs>
+      <filter id="clayShadow" x="-25%" y="-30%" width="150%" height="170%"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#304365" flood-opacity=".16"/></filter>
+      <filter id="clayObject" x="-35%" y="-40%" width="170%" height="190%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="soft"/>
+        <feSpecularLighting in="soft" surfaceScale="2.2" specularConstant=".48" specularExponent="18" lighting-color="#ffffff" result="shine"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+        <feComposite in="shine" in2="SourceAlpha" operator="in" result="lit"/>
+        <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k2="1" k3=".55" result="clay"/>
+        <feDropShadow in="clay" dx="0" dy="6" stdDeviation="4" flood-color="#304365" flood-opacity=".15"/>
+      </filter>
+    </defs>
+    <rect width="1000" height="640" fill="${WALLS[st.wall]}"/>
+    ${st.wall==='sky'&&st.layout!=='wall'?'<image href="assets/cloudscape.webp" width="1000" height="640" preserveAspectRatio="xMidYMid slice" opacity=".2"/>':''}
+    ${st.layout==='wall'?'':clouds()}${body}</svg>`}
 
 /* ---------- UI ---------- */
 const chip=(group,val,label,on,extra='')=>`<button class="chip ${on?'on':''}" data-${group}="${val}" ${extra}>${label}</button>`;
@@ -208,11 +222,11 @@ function showCard(id,anchor){const it=ITEMS()[id];if(!it)return;const card=root.
   let x=a.left-s.left+a.width/2-cw/2;x=Math.max(12,Math.min(s.width-cw-12,x));
   let y=a.top-s.top-card.offsetHeight-12;if(y<12)y=Math.min(s.height-card.offsetHeight-12,a.bottom-s.top+12);
   card.style.left=x+'px';card.style.top=Math.max(12,y)+'px';
-  card.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  if(!REDUCE)card.animate([{opacity:0,transform:'scale(.82)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
   card.querySelector('.pc-x').onclick=()=>card.hidden=true;
   card.querySelector('.pc-cheer').onclick=()=>confetti(a.left-s.left+a.width/2,a.top-s.top+a.height/2);
 }
-function confetti(x,y){const stage=root.querySelector('.world-stage');const cs=['#ff6b8a','#ffd84d','#5cb6ff','#6fcf6f','#b28cff','#ff9f43'];
+function confetti(x,y){if(REDUCE)return;const stage=root.querySelector('.world-stage');const cs=['#f9deeb','#fff2b0','#d9eefc','#ddf0da','#deddfb'];
   for(let i=0;i<36;i++){const p=document.createElement('i');p.className='cf';p.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%6]}`;stage.appendChild(p);
     const a=Math.random()*Math.PI*2,v=80+Math.random()*140;p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+120}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}}
 
