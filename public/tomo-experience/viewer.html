@@ -1,1 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomo | Sergio Piñeros</title><style>*{box-sizing:border-box}body{margin:0;background:#eae7ed;color:#211b2b;font-family:Arial,sans-serif;overflow:hidden}.toolbar{height:70px;display:flex;justify-content:center;align-items:center;gap:8px;background:#faf8fb;border-bottom:1px solid #ddd4e4}button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer}button.active{background:#dfd1ef}button:hover{background:#e9def3}button:focus-visible{outline:3px solid #8a63b1;outline-offset:2px}svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.divider{height:27px;width:1px;background:#d3cadc;margin:0 8px}#reason{font-size:25px;font-weight:500}.canvas{height:calc(100dvh - 70px);display:flex;justify-content:center;overflow:hidden;padding:0 18px;background:#eae7ed}iframe{width:100%;height:100%;border:0;background:#f5f1ee;transition:width .4s ease;box-shadow:0 0 35px #211b2b10}.canvas.tablet iframe{width:min(820px,100%)}.canvas.phone iframe{width:min(390px,100%)}@media(max-width:600px){.canvas{padding:0}.toolbar{height:60px;gap:5px}.canvas{height:calc(100dvh - 60px)}}@media(prefers-reduced-motion:reduce){iframe{transition:none}}#redesign-switch{width:51px;height:29px;padding:3px;border-radius:40px;background:#a9b7c6;display:flex;justify-content:flex-start}#redesign-switch span{width:23px;height:23px;border-radius:50%;background:white;box-shadow:0 2px 4px #0002;transition:transform .25s}#redesign-switch[aria-checked=true]{background:#588566}#redesign-switch[aria-checked=true] span{transform:translateX(22px)}button.active{background:#e6ebdf}.toolbar{background:#faf9f4}.canvas{background:#e8e7e3}button:hover{background:#edece4}</style></head><body><div class="toolbar" role="toolbar" aria-label="Preview controls"><button id="redesign-switch" role="switch" aria-label="Show redesigned website" aria-checked="true" title="Redesign"><span></span></button><span class="divider"></span><button id="desktop" class="active" title="Desktop" aria-label="Desktop view" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 22h8M12 17v5"/></svg></button><button id="tablet" title="iPad" aria-label="iPad view" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="1" width="16" height="22" rx="3"/><path d="M10 20h4"/></svg></button><button id="phone" title="Phone" aria-label="Phone view" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="1" width="12" height="22" rx="3"/><path d="M10 4h4M11 20h2"/></svg></button><span class="divider"></span><button id="reason" title="Why these decisions" aria-label="Show design decisions" aria-pressed="false">?</button></div><div class="canvas" id="canvas"><iframe title="Tomo website and redesign" id="experience" src="experience.html"></iframe></div><script>const frame=document.querySelector('iframe');let notes=false;let renewed=true;document.getElementById("redesign-switch").onclick=()=>{renewed=!renewed;document.getElementById("redesign-switch").setAttribute("aria-checked",renewed);frame.contentWindow.postMessage({type:"tomo-mode",value:renewed},location.origin)};['desktop','tablet','phone'].forEach(name=>document.getElementById(name).onclick=()=>{document.getElementById('canvas').className='canvas '+name;['desktop','tablet','phone'].forEach(id=>{document.getElementById(id).classList.toggle('active',id===name);document.getElementById(id).setAttribute('aria-pressed',id===name)});});document.getElementById('reason').onclick=()=>{notes=!notes;document.getElementById('reason').classList.toggle('active',notes);document.getElementById('reason').setAttribute('aria-pressed',notes);frame.contentWindow.postMessage({type:'tomo-notes',value:notes},location.origin)};addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data?.type==='tomo-open-redesign-about'){renewed=true;document.getElementById('redesign-switch').setAttribute('aria-checked','true');frame.contentWindow.postMessage({type:'tomo-mode',value:true},location.origin);frame.contentWindow.postMessage({type:'tomo-go-about'},location.origin)}});frame.onload=()=>{frame.contentWindow.postMessage({type:'tomo-notes',value:notes},location.origin);frame.contentWindow.postMessage({type:'tomo-mode',value:renewed},location.origin)};</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tomo × Sergio Piñeros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+</svg>
+<div class="bg" aria-hidden="true"><div class="bg-grain"></div></div>
+
+<header class="menubar">
+  <div class="menubar-left">
+    <button class="brand-mini" data-open="readme" aria-label="Open read me"><span class="mini-face" data-face="classic"></span><b>Tomo</b><span class="x">×</span><span>Sergio</span></button>
+    <nav class="menu-links" aria-label="Sections">
+      <button data-open="world">World</button>
+      <button data-open="web">Website</button>
+      <button data-open="lab">Brand Lab</button>
+      <button data-open="play">Say hi</button>
+    </nav>
+  </div>
+  <div class="menubar-right">
+    <span class="holiday">Happy Thanksgiving</span>
+    <time id="clock"></time>
+  </div>
+</header>
+
+<main class="desktop" id="desktop" aria-label="Desktop">
+  <button class="icon" data-open="world" style="--x:9%;--y:16%;--r:-6deg">
+    <span class="thumb thumb-world"></span><span class="label"><em>01</em> My Tomo World</span>
+  </button>
+  <button class="icon" data-open="web" style="--x:76%;--y:13%;--r:5deg">
+    <span class="thumb thumb-web"><img src="assets/cloudscape.webp" alt=""></span><span class="label"><em>02</em> Website redesign</span>
+  </button>
+  <button class="icon" data-open="lab" style="--x:13%;--y:58%;--r:4deg">
+    <span class="thumb thumb-lab"></span><span class="label"><em>03</em> Brand Lab</span>
+  </button>
+  <button class="icon" data-open="play" style="--x:78%;--y:56%;--r:-5deg">
+    <span class="thumb thumb-play"></span><span class="label"><em>04</em> Say hi</span>
+  </button>
+  <button class="icon icon-small" data-open="readme" style="--x:46%;--y:9%;--r:-2deg">
+    <span class="thumb thumb-txt"><span>Hi Tomo<br>team :)</span></span><span class="label">Read me.txt</span>
+  </button>
+  <div class="desk-hint" id="deskHint">Pick a window. Each one is one idea.</div>
+</main>
+
+<nav class="dock" id="dock" aria-label="Dock">
+  <button class="dock-item dock-me" data-open="about" title="About Sergio"><img src="assets/sergio-icon.svg" alt="About Sergio"></button>
+  <span class="dock-sep"></span>
+  <button class="dock-item" data-open="world" title="01 My Tomo World"><span class="thumb thumb-world"></span></button>
+  <button class="dock-item" data-open="web" title="02 Website redesign"><span class="thumb thumb-web"><img src="assets/cloudscape.webp" alt=""></span></button>
+  <button class="dock-item" data-open="lab" title="03 Brand Lab"><span class="thumb thumb-lab"></span></button>
+  <button class="dock-item" data-open="play" title="04 Say hi"><span class="thumb thumb-play"></span></button>
+  <span class="dock-sep"></span>
+  <button class="dock-item dock-close" id="closeAll" title="Close all windows" aria-label="Close all windows">×</button>
+</nav>
+
+<div id="windows"></div>
+
+<script src="tomo-shapes.js"></script>
+<script src="desktop.js"></script>
+<script src="world.js"></script>
+<script src="web.js"></script>
+<script src="lab.js"></script>
+<script src="play.js"></script>
+<script>DESK.boot()</script>
+</body>
+</html>
