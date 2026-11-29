@@ -141,19 +141,19 @@ register('readme',{title:'Read me.txt',sub:'for the Tomo team',size:[680,700],re
     <div class="cta-row" style="margin-top:18px"><button class="cta" data-open="world">Start with 01 →</button><button class="cta dark" data-open="about">Who’s Sergio?</button></div>
   </div>`}});
 
-register('about',{title:'About Sergio',sub:'the fit',size:[1000,740],render(b){
+register('about',{title:'About Sergio',sub:'the fit',size:[1000,740],fill:true,render(b){
   const faq=[
-   ['Why Tomo?','Because Tomo lives in the most personal interface people already have: their texts. Designing what grows out of that conversation, the views Tomo generates around your life, is the most interesting design problem I can think of right now.'],
-   ['What would I design first?','The layer around the chat. Text stays the input, and Tomo generates small, glanceable views on top of it: your plan, your progress, your group’s decision. Window 01 is a first sketch of that idea.'],
-   ['How do I work?','I design in code. I start with the person’s goal, build something that actually runs (like this site), put it in front of people, and fix whatever feels off. I care about type, motion and copy as much as layout.'],
-   ['What experience do I bring?','At <a href="https://sergioatelier.co/" target="_blank" rel="noopener">Sergio & Co.</a> I design and build digital products directly with businesses. For SAVRON I designed booking and operations workflows and a bilingual voice concierge, so I’ve already designed AI that talks to real customers.'],
-   ['Taste outside of screens?','I’m a Colombian artist, writer and maker. I write, make music and images, and that’s where most of my taste comes from. You can see it at <a href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com</a>.'],
-   ['Your current designs?','Honestly: the character is great and the product is clearly loved. The website undersells both. Window 02 shows how I’d close that gap without losing what’s already working.']
+   ['Why Tomo?','Tomo turns everyday texts into clear, useful, personal interfaces.'],
+   ['What would I design first?','The layer around chat: glanceable plans, progress and decisions.'],
+   ['How do I work?','I design in code, test with people, and refine type, motion and copy.'],
+   ['What experience do I bring?','At <a href="https://sergioatelier.co/" target="_blank" rel="noopener">Sergio & Co.</a>, I built a web app for SAVRON, a barbershop—for the barbers and the shop, with a CRM and memberships.'],
+   ['Taste outside of screens?','I’m a Colombian artist, writer and maker; that work shapes my taste.'],
+   ['Your current designs?','Tomo already has warmth; Window 02 brings more of it to the website.']
   ];
   b.innerHTML=`<div class="about"><div class="about-side">
      <img src="assets/sergio-icon.svg" alt="Illustration of Sergio">
      <h2>Sergio Piñeros</h2>
-     <p>Product designer who builds in code. Artist, writer and maker from Colombia.</p>
+     <p>Product designer who builds in code; Colombian artist, writer and maker.</p>
      <div class="cta-row"><a class="cta" href="mailto:s.dpineros@gmail.com?subject=Hi%20Sergio%20%E2%80%94%20from%20Tomo">Let’s talk</a></div>
      <a class="tiny" href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com ↗</a>
    </div><div class="about-main">
