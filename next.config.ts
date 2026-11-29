@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async rewrites() {
+    return [
+      { source: "/openart", destination: "/openart/index.html" },
+      { source: "/openart/", destination: "/openart/index.html" },
+    ];
+  },
 };
 
 export default nextConfig;
