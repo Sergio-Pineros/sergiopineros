@@ -2,16 +2,18 @@
 .lab{display:grid;grid-template-columns:1fr 360px;height:100%;background:var(--paper);font-family:var(--ui)}
 .lab-main{display:flex;flex-direction:column;gap:16px;padding:18px;min-width:0;overflow:auto}
 .lab-stage{flex:1;min-height:340px;border-radius:24px;background:var(--bg);color:var(--ink2);position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:background .5s,color .5s;
-  background-image:radial-gradient(circle at 22% 12%,rgba(255,255,255,.72),transparent 46%),linear-gradient(155deg,rgba(255,255,255,.2),transparent 52%,rgba(36,42,75,.06))}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:background-color .5s var(--spring),color .5s var(--spring);
+  background-image:radial-gradient(circle at 22% 12%,rgba(255,255,255,.62),transparent 42%),linear-gradient(155deg,rgba(255,255,255,.12),transparent 50%,rgba(36,42,75,.08))}
 .pump-arena{width:min(96%,760px);display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,34px)}
 .stage-core{min-width:0;display:flex;flex-direction:column;align-items:center;gap:22px}
-.lockup{display:flex;align-items:center;justify-content:center;gap:.18em;font-size:clamp(54px,8.6vw,132px);max-width:94%;user-select:none}
-.lab-mascot{width:1.05em;flex:none;display:block}
-.lab-mascot svg{width:100%;height:auto;display:block;filter:url(#labPuff) drop-shadow(0 var(--sh) 0 rgba(0,0,0,.18))}
-.word{font-family:var(--ff);font-weight:var(--wght);line-height:1;letter-spacing:-.01em;white-space:nowrap;display:inline-flex}
-.puffy{-webkit-text-stroke:var(--stroke) currentColor;paint-order:stroke fill;
-  filter:url(#labPuff) drop-shadow(0 var(--depth) 0 rgba(0,0,0,.18)) drop-shadow(0 calc(var(--depth)*2.4) calc(var(--depth)*2) rgba(0,0,0,.14))}
+.lockup{display:flex;align-items:center;justify-content:center;gap:.28em;font-size:clamp(54px,8.6vw,132px);max-width:94%;user-select:none}
+.lab-mascot{width:1.05em;flex:none;display:block;scale:var(--mascot-scale);transform-origin:50% 55%;transition:scale .18s var(--spring)}
+.lab-mascot svg{width:100%;height:auto;display:block;filter:url(#labPuff) drop-shadow(0 var(--sh) var(--shadow-blur) rgba(36,42,75,.22))}
+.word{font-family:var(--ff);font-weight:var(--wght);line-height:1;letter-spacing:calc(-.01em + var(--puff)*.11em);white-space:nowrap;display:inline-flex;transition:font-weight .16s var(--spring),letter-spacing .16s var(--spring)}
+.puffy{-webkit-text-stroke:var(--stroke) currentColor;-webkit-text-stroke-linejoin:round;stroke-linejoin:round;paint-order:stroke fill;
+  scale:var(--word-scale) var(--word-scale-y);translate:0 var(--word-rise);transform-origin:50% 62%;
+  transition:scale .16s var(--spring),translate .16s var(--spring),-webkit-text-stroke-width .16s var(--spring);
+  filter:url(#labPuff) drop-shadow(0 var(--depth) 1px rgba(36,42,75,.1)) drop-shadow(0 var(--shadow-y) var(--shadow-blur) rgba(36,42,75,.24))}
 .lt{display:inline-block;transform-origin:50% 85%;transition:transform .45s var(--spring);pointer-events:none}
 .lt:hover{transform:scale(1.22,1.16) translateY(-6%)}
 .lt.sp{width:.25em}
@@ -27,6 +29,17 @@
 @keyframes labSpin{to{rotate:360deg}}
 .m-bounce .tm-face,.m-float .tm-face{animation:labBlink 4.5s infinite;transform-origin:200px 211px}
 @keyframes labBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.lab-stage.deflating .word{animation:puffLeak .52s ease-in-out infinite}
+.lab-stage.deflating .lab-mascot{animation:mascotLeak .68s ease-in-out infinite}
+@keyframes puffLeak{
+  0%,100%{transform:scale(1) rotate(0)}
+  28%{transform:scale(1.018,.965) rotate(-.45deg)}
+  62%{transform:scale(.988,1.018) rotate(.35deg)}
+}
+@keyframes mascotLeak{
+  0%,100%{transform:scale(1) rotate(0)}
+  45%{transform:scale(1.018,.975) rotate(-1deg)}
+}
 .word[data-word-pump]{min-width:120px;min-height:64px;padding:10px 14px;margin:-10px -14px;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .stage-actions{display:flex;align-items:center;gap:10px}
 .pump{height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--ink2);color:var(--bg);font:700 15px var(--display);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -4px 8px rgba(0,0,0,.12),0 10px 20px rgba(36,42,75,.16);transition:transform .3s var(--spring);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -103,9 +116,9 @@
 .font-b small{font-size:11.5px;color:var(--muted);line-height:1.15}
 .font-b:hover{transform:translateY(-2px)}
 .font-b.on{border-color:var(--ink);background:var(--lemon-2)}
-.pal{display:flex;flex-wrap:wrap;gap:8px}
-.pal-b{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:var(--b);box-shadow:0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--spring)}
-.pal-b i{width:10px;height:10px;border-radius:50%;background:var(--i)}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pal-b{width:100%;height:40px;border-radius:99px;border:3px solid var(--paper);background:var(--b);box-shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.45);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--spring),box-shadow .3s var(--spring)}
+.pal-b i{width:12px;height:12px;border-radius:50%;background:var(--i);box-shadow:0 1px 3px rgba(36,42,75,.18)}
 .pal-b:hover{transform:scale(1.12)}
 .pal-b.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.1)}
 .pump-step h4 em{font-size:11px;letter-spacing:.06em;color:var(--muted)}
@@ -140,6 +153,7 @@
   .lab-ctl{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-bottom:112px}
 }
 @media (prefers-reduced-motion:reduce){
+  .lab-stage.deflating .word,.lab-stage.deflating .lab-mascot{animation:none!important}
   .lab-stage.exploding .lockup .lt{animation:reducedPop .45s ease forwards!important}
   .lab-stage.exploding .lab-mascot,.lab-stage.exploding .striker-bell{animation:none!important}
   .pump-burst i{animation:reducedPop .4s ease forwards}

@@ -27,7 +27,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const letters=w=>[...w].map((ch,i)=>ch===' '?'<span class="lt sp">&nbsp;</span>':`<span class="lt" style="--i:${i}">${esc(ch)}</span>`).join('');
 
 function vars(){const [,bg,ink]=COLORS[s.color];const f=FONTS[s.font];const p=s.puff/100;
-  return `--bg:${bg};--ink2:${ink};--ff:${f[1]};--wght:${f[2]?Math.round(500+p*200):400};--stroke:${(p*.045).toFixed(3)}em;--depth:${(p*.06).toFixed(3)}em;--sh:${(.06+p*.1).toFixed(3)}em`}
+  return `--bg:${bg};--ink2:${ink};--ff:${f[1]};--puff:${p.toFixed(3)};--wght:${f[2]?Math.round(460+p*340):400};--stroke:${(p*.13).toFixed(3)}em;--word-scale:${(1+p*.1).toFixed(3)};--word-scale-y:${(1+p*.14).toFixed(3)};--word-rise:${(-p*.055).toFixed(3)}em;--mascot-scale:${(1+p*.11).toFixed(3)};--depth:${(p*.035).toFixed(3)}em;--shadow-y:${(p*.085).toFixed(3)}em;--shadow-blur:${(p*.085).toFixed(3)}em;--sh:${(.06+p*.13).toFixed(3)}em`}
 function wordSize(w){const n=Math.max(4,w.length);return Math.max(.38,Math.min(1,5.5/n))}
 function meter(extra=''){
   const lit=Math.min(LIGHTS,Math.ceil(streak/(MAX_STREAK/LIGHTS))),bestLevel=Math.min(100,best/MAX_STREAK*100);
@@ -73,31 +73,51 @@ function controls(){return `<div class="lab-ctl">
   <section><h4><span>6</span>Make it move</h4>
    <div class="chips">${MOTION.map(([k,n])=>`<button class="chip sm ${s.motion===k?'on':''}" data-motion="${k}">${n}</button>`).join('')}</div></section>
  </div>`}
-function filterAttrs(){const p=s.puff;return{blur:(1.5+p/14).toFixed(2),scale:(1+p/14).toFixed(2),k3:(p/100*.85).toFixed(2)}}
+function filterAttrs(){const p=s.puff/100;return{
+  blur:(1.2+p*5.2).toFixed(2),
+  scale:(1+p*11).toFixed(2),
+  spec:(.18+p*.82).toFixed(2),
+  shine:(p*.92).toFixed(2),
+  shade:(p*.2).toFixed(2)
+}}
 function render(){const a=filterAttrs();
-  root.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="labPuff" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+  root.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="labPuff" x="-30%" y="-30%" width="160%" height="175%" color-interpolation-filters="sRGB">
      <feGaussianBlur in="SourceAlpha" stdDeviation="${a.blur}" result="b"/>
-     <feSpecularLighting in="b" surfaceScale="${a.scale}" specularConstant=".72" specularExponent="24" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+     <feOffset in="b" dx="-2" dy="-3" result="bo"/>
+     <feComposite in="SourceAlpha" in2="bo" operator="out" result="innerEdge"/>
+     <feFlood flood-color="#242a4b" flood-opacity="${a.shade}" result="shadeColor"/>
+     <feComposite in="shadeColor" in2="innerEdge" operator="in" result="innerShade"/>
+     <feBlend in="SourceGraphic" in2="innerShade" mode="multiply" result="shaded"/>
+     <feSpecularLighting in="b" surfaceScale="${a.scale}" specularConstant="${a.spec}" specularExponent="22" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="55"/></feSpecularLighting>
      <feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
-     <feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3="${a.k3}" k4="0"/></filter></svg>
+     <feComposite in="shaded" in2="spi" operator="arithmetic" k1="0" k2="1" k3="${a.shine}" k4="0"/></filter></svg>
    <div class="lab"><div class="lab-main">${stage()}${mocks()}</div>${controls()}</div>`;
   bind();
   startLeak();
 }
 function refresh(){root.querySelector('.lab-main').innerHTML=stage()+mocks();const a=filterAttrs(),f=root.querySelector('#labPuff');
   f.querySelector('feGaussianBlur').setAttribute('stdDeviation',a.blur);f.querySelector('feSpecularLighting').setAttribute('surfaceScale',a.scale);
-  f.querySelectorAll('feComposite')[1].setAttribute('k3',a.k3);bindStage();updatePuff()}
+  f.querySelector('feSpecularLighting').setAttribute('specularConstant',a.spec);f.querySelector('feFlood').setAttribute('flood-opacity',a.shade);
+  f.querySelectorAll('feComposite')[3].setAttribute('k3',a.shine);bindStage();updatePuff()}
 const SPRING='cubic-bezier(.22,1,.36,1)';
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setVars(el){if(!el)return;const [,bg,ink]=COLORS[s.color],f=FONTS[s.font],p=s.puff/100;
   el.style.setProperty('--bg',bg);el.style.setProperty('--ink2',ink);el.style.setProperty('--ff',f[1]);
-  el.style.setProperty('--wght',f[2]?Math.round(500+p*200):400);el.style.setProperty('--stroke',(p*.045).toFixed(3)+'em');
-  el.style.setProperty('--depth',(p*.06).toFixed(3)+'em');el.style.setProperty('--sh',(.06+p*.1).toFixed(3)+'em')}
+  el.style.setProperty('--puff',p.toFixed(3));el.style.setProperty('--wght',f[2]?Math.round(460+p*340):400);
+  el.style.setProperty('--stroke',(p*.13).toFixed(3)+'em');el.style.setProperty('--word-scale',(1+p*.1).toFixed(3));
+  el.style.setProperty('--word-scale-y',(1+p*.14).toFixed(3));el.style.setProperty('--word-rise',(-p*.055).toFixed(3)+'em');
+  el.style.setProperty('--mascot-scale',(1+p*.11).toFixed(3));el.style.setProperty('--depth',(p*.035).toFixed(3)+'em');
+  el.style.setProperty('--shadow-y',(p*.085).toFixed(3)+'em');el.style.setProperty('--shadow-blur',(p*.085).toFixed(3)+'em');
+  el.style.setProperty('--sh',(.06+p*.13).toFixed(3)+'em')}
 function updatePuff(){
   if(!root?.isConnected)return;
-  setVars(root.querySelector('.lab-stage'));setVars(root.querySelector('.mocks'));
+  const stageEl=root.querySelector('.lab-stage');
+  setVars(stageEl);setVars(root.querySelector('.mocks'));
+  stageEl?.classList.toggle('deflating',!REDUCE&&!exploding&&s.puff>0&&(!lastHit||performance.now()-lastHit>110));
   const a=filterAttrs(),f=root.querySelector('#labPuff');
-  if(f){f.querySelector('feGaussianBlur').setAttribute('stdDeviation',a.blur);f.querySelector('feSpecularLighting').setAttribute('surfaceScale',a.scale);f.querySelectorAll('feComposite')[1].setAttribute('k3',a.k3)}
+  if(f){f.querySelector('feGaussianBlur').setAttribute('stdDeviation',a.blur);f.querySelector('feSpecularLighting').setAttribute('surfaceScale',a.scale);
+    f.querySelector('feSpecularLighting').setAttribute('specularConstant',a.spec);f.querySelector('feFlood').setAttribute('flood-opacity',a.shade);
+    f.querySelectorAll('feComposite')[3].setAttribute('k3',a.shine)}
   root.querySelectorAll('[data-pump-count]').forEach(n=>n.textContent=streak);
   root.querySelectorAll('[data-streak]').forEach(n=>n.textContent=streak);
   root.querySelectorAll('[data-best]').forEach(n=>n.textContent=best);
