@@ -1,0 +1,94 @@
+/* 03 · Brand Lab */
+.lab{display:grid;grid-template-columns:1fr 360px;height:100%;background:var(--paper);font-family:var(--ui)}
+.lab-main{display:flex;flex-direction:column;gap:16px;padding:18px;min-width:0;overflow:auto}
+.lab-stage{flex:1;min-height:340px;border-radius:24px;background:var(--bg);color:var(--ink2);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:background .5s,color .5s;
+  background-image:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 45%),radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px);background-size:auto,18px 18px}
+.lockup{display:flex;align-items:center;justify-content:center;gap:.18em;font-size:clamp(54px,8.6vw,132px);max-width:94%;user-select:none}
+.lab-mascot{width:1.05em;flex:none;display:block}
+.lab-mascot svg{width:100%;height:auto;display:block;filter:url(#labPuff) drop-shadow(0 var(--sh) 0 rgba(0,0,0,.18))}
+.word{font-family:var(--ff);font-weight:var(--wght);line-height:1;letter-spacing:-.01em;white-space:nowrap;display:inline-flex}
+.puffy{-webkit-text-stroke:var(--stroke) currentColor;paint-order:stroke fill;
+  filter:url(#labPuff) drop-shadow(0 var(--depth) 0 rgba(0,0,0,.18)) drop-shadow(0 calc(var(--depth)*2.4) calc(var(--depth)*2) rgba(0,0,0,.14))}
+.lt{display:inline-block;transform-origin:50% 85%;transition:transform .45s var(--spring);cursor:pointer}
+.lt:hover{transform:scale(1.22,1.16) translateY(-6%)}
+.lt.sp{width:.25em}
+.m-bounce .lt{animation:labBounce 2.4s var(--spring) infinite;animation-delay:calc(var(--i)*.09s)}
+.m-bounce .lab-mascot{animation:labBounce 2.4s var(--spring) infinite}
+.m-wiggle .lt{animation:labWiggle 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.2s)}
+.m-wiggle .lab-mascot{animation:labWiggle 1.6s ease-in-out infinite}
+.m-float .lockup{animation:labFloat 4s ease-in-out infinite}
+.m-float .lab-mascot{animation:labSpin 9s linear infinite}
+@keyframes labBounce{0%,60%,100%{translate:0 0}30%{translate:0 -10%}}
+@keyframes labWiggle{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@keyframes labFloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes labSpin{to{rotate:360deg}}
+.m-bounce .tm-face,.m-float .tm-face{animation:labBlink 4.5s infinite;transform-origin:200px 211px}
+@keyframes labBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.stage-actions{display:flex;align-items:center;gap:12px}
+.pump{height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--ink2);color:var(--bg);font:700 15px var(--ui);cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.18);transition:transform .3s var(--spring)}
+.pump:hover{transform:scale(1.06)}.pump:active{transform:scale(.95)}
+.hint{font-family:var(--hand);font-size:22px;opacity:.7}
+/* mockups */
+.mocks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mocks figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.mocks figcaption{font-size:12px;font-weight:600;color:var(--muted)}
+.mocks figure>div{height:120px;width:100%;display:flex;align-items:center;justify-content:center}
+.m-icon{width:96px!important;height:96px!important;border-radius:24px;background:var(--bg);color:var(--ink2);padding:16px;box-sizing:border-box;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 6px 14px rgba(0,0,0,.12);margin:12px auto}
+.m-icon svg{width:100%;height:100%;filter:url(#labPuff)}
+.m-chat{flex-direction:column;gap:5px;align-items:stretch!important;font-size:11.5px}
+.b-in,.b-out{padding:6px 10px;border-radius:14px;max-width:80%;line-height:1.25}
+.b-in{background:#e9e9eb;align-self:flex-start}.b-out{background:#2f8cff;color:#fff;align-self:flex-end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-sticker{width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--ink2);padding:8px;box-sizing:border-box;align-self:flex-start;rotate:-8deg;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.m-sticker svg{width:100%;height:100%}
+.m-poster{background:var(--bg);color:var(--ink2);border-radius:10px;flex-direction:column;gap:2px;position:relative;overflow:hidden;width:86px!important;margin:0 auto}
+.pw{font-family:var(--ff);font-weight:var(--wght);line-height:1;display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:center;max-width:94%;text-align:center}
+.pm{width:34px}.pm svg{width:100%;height:auto}
+.m-poster small{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.m-sheet{position:relative}
+.m-sheet span{width:50px;height:50px;border-radius:50%;padding:9px;box-sizing:border-box;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.15);margin:0 -6px}
+.m-sheet svg{width:100%;height:100%}
+/* controls */
+.lab-ctl{border-left:1px solid var(--line);background:#fff;overflow:auto;padding:16px 18px 40px}
+.lab-top{display:flex;gap:8px;margin-bottom:8px}
+.lab-ctl section{padding:14px 0;border-bottom:1px dashed var(--line)}
+.lab-ctl section:last-child{border:0}
+.lab-ctl h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:9px}
+.lab-ctl h4>span{width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.lab-ctl h4 em{margin-left:auto;font-style:normal;font-family:var(--hand);font-size:20px;color:var(--plum);font-weight:700}
+.lab-ctl .sub{margin:-4px 0 10px 33px;font-size:12.5px;color:var(--muted)}
+.lab .chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 13.5px var(--ui);cursor:pointer;transition:transform .25s var(--spring),background .2s}
+.lab .chip:hover{transform:translateY(-1px)}
+.lab .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lab .chip.sm{height:30px;padding:0 11px;font-size:12.5px}
+.lab .chip.ghost{background:transparent;color:var(--muted)}
+.lab-top .chip:first-child{background:var(--lemon);border-color:#e9d84a}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.faces-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.face-b{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:var(--paper-2);padding:7px;cursor:pointer;transition:transform .3s var(--spring)}
+.face-b svg{width:100%;height:100%;display:block}
+.face-b:hover{transform:scale(1.1) rotate(-6deg)}
+.face-b.on{background:var(--lemon);border-color:var(--ink)}
+.lab-input{width:100%;box-sizing:border-box;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:600 16px var(--ui);margin-bottom:8px;outline:none}
+.lab-input:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--lemon)}
+.font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.font-b{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;border:2px solid transparent;background:var(--paper-2);cursor:pointer;text-align:left;transition:transform .25s var(--spring)}
+.font-b b{font-size:24px;font-weight:600;line-height:1;width:40px}
+.font-b small{font-size:11.5px;color:var(--muted);line-height:1.15}
+.font-b:hover{transform:translateY(-2px)}
+.font-b.on{border-color:var(--ink);background:var(--lemon-2)}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal-b{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:var(--b);box-shadow:0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.pal-b i{width:10px;height:10px;border-radius:50%;background:var(--i)}
+.pal-b:hover{transform:scale(1.12)}
+.pal-b.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.1)}
+.puff-range{width:100%;accent-color:var(--ink)}
+.range-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+@media (max-width:760px){
+  .lab{grid-template-columns:1fr;height:auto;min-height:100%}
+  .lab-main{overflow:visible;padding:12px}
+  .lab-stage{min-height:260px}
+  .lockup{font-size:clamp(40px,13vw,72px)}
+  .mocks{grid-template-columns:repeat(2,1fr)}
+  .lab-ctl{border-left:0;border-top:1px solid var(--line);overflow:visible}
+}
