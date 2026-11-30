@@ -249,12 +249,14 @@ function bind(){
       setTimeout(()=>{popped=null},1200)},700)});
 }
 
-const NOTES=`<p class="kicker">Idea 01 · Why this exists</p><h3>Your progress, as a place.</h3>
- <div class="note"><b>The idea</b><p>Tomo already knows what you care about, because you tell it in your texts. So instead of a streak counter, everything you care for becomes a real object on your island. A plant grows when you water yours. A running path gets a new stone every run. Lakes fill up when you get paid.</p></div>
- <div class="note"><b>Why it matters</b><p>Badges are easy to forget. A place you built is something you want to come back to. And because it comes from your own life, no two worlds look the same.</p></div>
- <div class="note"><b>How it fits Tomo</b><p>Texting stays the main way you talk to Tomo. The world is a view Tomo <i>generates</i> on top of the chat, in real time. Try the texts on the right: each one changes the world right away.</p></div>
- <div class="note"><b>You choose</b><p><span class="tag tag-now">1</span>One island for your whole life, one island per area, or just a wall of medals.<br><span class="tag tag-now">2</span>Background color and biome for each island.<br><span class="tag tag-now">3</span>How to show money: lakes, towers or jars.</p></div>
- <div class="note"><b>Real vs. imagined</b><p>The numbers are made up. Every object maps to something Tomo already does today: reminders, check-ins, calendar, group chats and celebrating wins.</p></div>`;
+const NOTES=`<p class="kicker">Idea 01</p><h3>Your progress, as a place.</h3>
+ <p>If you miss a day, the path just waits for you.</p>
+ <div class="note"><p><span class="tag tag-before">Before</span>Most apps show progress as a counter: streaks, badges, numbers. Easy to forget.</p></div>
+ <div class="note"><p><span class="tag tag-now">Now</span>Everything you tell Tomo becomes an object on your island. Plants grow when you water them. Each run adds a stone. Lakes fill up when you get paid.</p></div>
+ <div class="note"><p><span class="tag tag-why">Why</span>Tomo already knows what you care about from your texts. A place you built is something you want to come back to, and no two look the same. Texting stays the main way in; the world is a view Tomo generates on top of the chat, in real time.</p></div>
+ <div class="note"><b>You choose</b><p>One island for your whole life, one per area, or a wall of medals · background and biome · how money looks (lakes, towers or jars).</p></div>
+ <div class="note"><b>What would scale</b><p>Each object is a trigger (what you text), a state (grows, waits, completes) and a visual rule. That's what Tomo could generate for any life.</p></div>
+ <div class="note"><b>Real vs. imagined</b><p>The numbers are made up. Each object maps to something Tomo does today: reminders, check-ins, calendar, group chats and celebrating wins.</p></div>`;
 
 DESK.register('world',{title:'01 · My Tomo World',sub:'your progress, as a place',size:[1260,800],fill:true,notes:NOTES,render(b){root=b;render()}});
 })();

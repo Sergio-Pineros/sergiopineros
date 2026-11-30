@@ -59,6 +59,7 @@ function mocks(){const [,bg,ink]=COLORS[s.color];const alt=COLORS[(s.color+2)%CO
  </div>`}
 function controls(){return `<div class="lab-ctl">
   <div class="lab-top"><button class="chip" data-shuffle>🎲 Shuffle</button><button class="chip ghost" data-resetlab>Reset to original</button></div>
+  <p class="sub">Try this: Press Shuffle, then tap the letters.</p>
   <section><h4><span>1</span>Pick a face</h4><p class="sub">The shape never changes. Only the expression does.</p>
    <div class="faces-grid">${T.faces.map(f=>`<button class="face-b ${s.face===f?'on':''}" data-face="${f}" title="${T.faceNames[f]}" aria-label="${T.faceNames[f]} face">${T.svg({face:f})}</button>`).join('')}</div></section>
   <section><h4><span>2</span>Write something</h4>
@@ -185,13 +186,10 @@ function bind(){
   c.querySelector('.lab-input').addEventListener('input',e=>{s.word=e.target.value||' ';setOn('[data-word]','word',s.word);refresh()});
   bindStage();
 }
-const NOTES=`<p class="kicker">Idea 03 · The brand rules, made playable</p><h3>Keep the character. Let everything else play.</h3>
- <div class="note"><span class="tag tag-before">Before</span><p>The old lab had a lot of controls at once and it wasn’t clear what each one did, or why.</p></div>
- <div class="note"><span class="tag tag-now">Now</span><p>Six numbered steps, one idea each: face, words, font, color, puff, motion. Every change shows up right away on the big preview and on four real uses: app icon, iMessage sticker, poster, sticker sheet.</p></div>
- <div class="note"><span class="tag tag-why">Why</span><p>Tomo generates a different interface for each person. The brand has to flex the same way without breaking. This lab is those rules, turned into something you can play with.</p></div>
- <div class="note"><b>What never changes</b><p>The flower silhouette and the round eyes. That’s what makes Tomo recognizable from far away, even at 16px.</p></div>
- <div class="note"><b>How the puff works</b><p>Rapid taps add air while it constantly leaks. At 50, the letters pop and start again.</p></div>
- <div class="note"><b>What I’d do next</b><p>Pick 2–3 fonts that stay readable at small sizes, lock the palette, and turn motion into presets (blink, bounce, celebrate) that Tomo can use in the views it generates.</p></div>
- <div class="note"><b>Try this</b><p>Press 🎲 Shuffle, then tap the letters.</p></div>`;
+const NOTES=`<p class="kicker">Idea 03</p><h3>The brand rules, made playable.</h3>
+ <div class="note"><p><span class="tag tag-before">Before</span>The old lab had many controls at once, and it wasn't clear what each did.</p></div>
+ <div class="note"><p><span class="tag tag-now">Now</span>Six numbered steps: face, words, font, color, puff, motion. Every change shows on a big preview and four real uses: app icon, iMessage sticker, poster, sticker sheet.</p></div>
+ <div class="note"><p><span class="tag tag-why">Why</span>Tomo generates a different interface for each person, so the brand has to flex the same way without breaking. What never changes: the flower silhouette and round eyes, recognizable even at 16px.</p></div>
+ <div class="note"><b>What I'd do next</b><p>Pick 2-3 fonts that stay readable at small sizes, lock the palette (with a minimum contrast per color), and turn motion into presets (blink, bounce, celebrate) that Tomo can use in generated views.</p></div>`;
 DESK.register('lab',{title:'03 · Brand Lab',sub:'faces, type, color, puff',size:[1260,820],fill:true,notes:NOTES,render(b){root=b;loadFonts();render()},onClose(){cancelAnimationFrame(decayRaf);clearTimeout(explodeTimer)}});
 })();

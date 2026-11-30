@@ -4,7 +4,7 @@ const T=window.TOMO;
 const COLS=['#fff2b0','#f9deeb','#ddf0da','#deddfb','#d9eefc','#fcfaf0'];
 const KINDS=['tomo','tomo','tomo','heart','cloud','sparkle','check','tomo'];
 const BLOBC={heart:'#f3a8c6',cloud:'#fcfaf0',pie:'#e6ad73'};
-const SAYS=['hi!','yay','thank you!','hehe','wheee','gobble gobble','proud of you','🦃','✨','<3'];
+const SAYS=['hi!','yay','thank you!','hehe','wheee','proud of you','✨','<3'];
 let root,box,raf,bodies=[],W=0,H=0,mouse={x:-999,y:-999},drag=null,last=0,ro;
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -58,9 +58,9 @@ function render(host){
   root.innerHTML=`<div class="play">
     <div class="play-box" aria-label="Sticker playground"><div class="play-msg">
        <p class="hand">psst, the stickers are for you</p>
-       <h1>Happy Thanksgiving,<br>Tomo team <span class="turkey">🦃</span></h1>
+       <h1>Hi, Tomo team</h1>
        <p class="lede">I made you a little desktop. I’d love to make the real thing with you.</p>
-       <div class="play-cta"><a class="cta" href="mailto:s.dpineros@gmail.com?subject=Hi%20from%20Tomo%20%F0%9F%A6%83&body=Hi%20Sergio%2C%20let%E2%80%99s%20grab%20a%20coffee.">Grab a coffee with me ☕</a><a class="cta dark" href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com</a></div>
+       <div class="play-cta"><a class="cta" href="mailto:s.dpineros@gmail.com?subject=Hi%20from%20Tomo&body=Hi%20Sergio%2C%20let%E2%80%99s%20grab%20a%20coffee.">Grab a coffee with me ☕</a><a class="cta dark" href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com</a></div>
      </div>
      <div class="play-tools"><button data-rain>Make it rain</button><button data-shake>Shake</button><button data-tday>Thanksgiving mode</button><button data-clear>Clear</button><span>click anywhere to drop a sticker · drag to throw</span></div>
     </div>
@@ -82,11 +82,9 @@ function render(host){
   setTimeout(()=>{size();rain(innerWidth<=760?7:10)},350);
   cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(step);
 }
-const NOTES=`<p class="kicker">Idea 04 · The footer as a goodbye</p><h3>End on a smile, not a sitemap.</h3>
- <div class="note"><span class="tag tag-before">Before</span><p>The footer had a few interactive faces, but they were all the same and you couldn’t do much with them.</p></div>
- <div class="note"><span class="tag tag-now">Now</span><p>A small sticker playground. There are new characters (hearts, stars, clouds, suns, drops, pie) built from the same rules as the brand lab. Their eyes follow your cursor, and you can throw them, stack them and shake them.</p></div>
- <div class="note"><span class="tag tag-why">Why</span><p>The last thing you see on a page is what you remember. For a product that’s meant to feel like a friend, the goodbye should feel like one too: playful, a little silly, and impossible not to touch.</p></div>
- <div class="note"><b>How it’s built</b><p>About 100 lines of vanilla JS: gravity, bouncing off walls, circles pushing each other, and eyes tracking the cursor. Designed and built directly in code.</p></div>
- <div class="note"><b>Try this</b><p>Press Thanksgiving mode, then Shake.</p></div>`;
+const NOTES=`<p class="kicker">Idea 04</p><h3>The footer as a goodbye.</h3>
+ <div class="note"><p><span class="tag tag-before">Before</span>A few interactive faces, all the same, not much to do.</p></div>
+ <div class="note"><p><span class="tag tag-now">Now</span>A small sticker playground with new characters built from the same rules as the Brand Lab. Eyes follow your cursor; you can throw, stack and shake them.</p></div>
+ <div class="note"><p><span class="tag tag-why">Why</span>The last thing you see is what you remember. For a product meant to feel like a friend, the goodbye should feel like one too.</p></div>`;
 DESK.register('play',{title:'04 · Say hi',sub:'a footer you want to touch',size:[1160,780],fill:true,notes:NOTES,render,onClose(){cancelAnimationFrame(raf);ro&&ro.disconnect()}});
 })();
