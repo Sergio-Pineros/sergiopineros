@@ -97,7 +97,7 @@ h1,h2{font-family:var(--display);letter-spacing:-.035em;line-height:.98;margin:0
 
 .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:28px clamp(20px,5vw,60px);font-size:14px;color:#6b6470;background:#fff}
 .foot p{margin:0}
-.foot .footer-logo{width:100%;gap:clamp(8px,2vw,28px);align-items:center}
+.foot .footer-logo{width:100%;gap:clamp(8px,2vw,28px);align-items:center;color:#000;opacity:.5}
 .foot .footer-logo .sym{width:22%;height:auto;aspect-ratio:1;flex:none}
 .foot .footer-logo img{width:0;flex:1;height:auto;min-width:0}
 
