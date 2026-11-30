@@ -69,7 +69,17 @@ function open(id,fromEl){
   $('.why-btn',win).style.display=def.notes?'':'none';
   const num=order.indexOf(id);
   $('.pager',win).style.display=num<0?'none':'';
-  if(num>=0){$('.count',win).textContent=`${num+1} / ${order.length}`;$('.prev',win).disabled=num===0;$('.next',win).disabled=num===order.length-1}
+  if(num>=0){
+    $('.count',win).textContent=`${num+1} / ${order.length}`;
+    for(const [selector,delta,label] of [['.prev',-1,'Previous idea'],['.next',1,'Next idea']]){
+      const button=$(selector,win);
+      const next=S[order[num+delta]];
+      button.disabled=!next;
+      const name=next?`${label}: ${next.title}`:label;
+      button.setAttribute('aria-label',name);
+      button.title=name;
+    }
+  }
   $('.win-title',win).innerHTML=def.title+(def.sub?`<small>${def.sub}</small>`:'');
   win.setAttribute('aria-label',def.title.replace(/<[^>]+>/g,''));
   const body=$('.win-body',win);body.innerHTML='';body.scrollTop=0;
@@ -128,16 +138,16 @@ function boot(){
 /* ---------- readme + about ---------- */
 register('readme',{title:'Read me.txt',sub:'for the Tomo team',size:[680,700],render(b){
   b.innerHTML=`<div class="readme">
-    <p class="hand">Happy Thanksgiving! 🦃</p>
-    <h1>Hi Tomo team, I made you four small things.</h1>
-    <p>I’m Sergio. I saw the Founding Product Designer role and couldn’t stop thinking about Tomo. Every window here is <b>one idea</b>. Each one works, so click around.</p>
+    <h1>Hi Tomo team 👋</h1>
+    <p>I'm Sergio. I saw the Founding Product Designer role and couldn't stop thinking about Tomo.</p>
+    <p>Tomo makes a different interface for each person. So I made four small things about how that could look, read and feel:</p>
     <ol>
-      <li><button data-open="world"><em>01</em><span>My Tomo World<small>What if your progress was a place, not a streak counter?</small></span></button></li>
-      <li><button data-open="web"><em>02</em><span>Website redesign<small>Same site, easier to read, with before/after and my notes.</small></span></button></li>
-      <li><button data-open="lab"><em>03</em><span>Brand Lab<small>Play with faces, type and color. Make it puffy.</small></span></button></li>
-      <li><button data-open="play"><em>04</em><span>Say hi<small>A footer you can throw around.</small></span></button></li>
+      <li><button data-open="world"><em>01</em><span>My Tomo World<small>your progress as a place, not a streak counter.</small></span></button></li>
+      <li><button data-open="web"><em>02</em><span>Website<small>same site, easier to read, with before/after and notes.</small></span></button></li>
+      <li><button data-open="lab"><em>03</em><span>Brand Lab<small>the rules that let Tomo flex without breaking.</small></span></button></li>
+      <li><button data-open="play"><em>04</em><span>Say hi<small>a footer you can throw around.</small></span></button></li>
     </ol>
-    <p class="tiny">Tip: use ‹ › at the top right to move between ideas, and press <b>Why?</b> in any window to see my reasoning.</p>
+    <p class="tiny">Tip: use ‹ › at the top right to move between ideas. Press <b>Why?</b> in any window to see my reasoning.</p>
     <div class="cta-row" style="margin-top:18px"><button class="cta" data-open="world">Start with 01 →</button><button class="cta dark" data-open="about">Who’s Sergio?</button></div>
   </div>`}});
 
@@ -148,7 +158,7 @@ register('about',{title:'About Sergio',sub:'the fit',size:[1000,740],fill:true,r
    ['How do I work?','I design in code, test with people, and refine type, motion and copy.'],
    ['What experience do I bring?','At <a href="https://sergioatelier.co/" target="_blank" rel="noopener">Sergio & Co.</a>, I built a web app for SAVRON, a barbershop—for the barbers and the shop, with a CRM and memberships.'],
    ['Taste outside of screens?','I’m a Colombian artist, writer and maker; that work shapes my taste.'],
-   ['Your current designs?','Tomo already has warmth; Window 02 brings more of it to the website.']
+   ['Your current designs?','Tomo already has warmth; 02 · Website brings more of it to the website.']
   ];
   b.innerHTML=`<div class="about"><div class="about-side">
      <img src="assets/sergio-icon.svg" alt="Illustration of Sergio">
