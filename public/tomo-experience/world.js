@@ -261,7 +261,6 @@ function bind(){
 
 const NOTES=`<p class="kicker">Idea 01</p><h3>Your progress, as a place.</h3>
  <p>If you miss a day, the path just waits for you.</p>
- <div class="note"><p><span class="tag tag-before">Before</span>A streak counter tells you how many days you showed up. What did you do on those days?</p></div>
  <div class="note"><p><span class="tag tag-now">Now</span>Everything you tell Tomo becomes an object on your island. Plants grow when you water them. Each run adds a stone. Lakes fill up when you get paid.</p></div>
  <div class="note"><p><span class="tag tag-why">Why</span>Tomo already knows what you care about from your texts. A place you built is something you want to come back to, and no two look the same. Texting stays the main way in; in this prototype, each sample text updates the world as you send it.</p></div>
  <div class="note"><b>You choose</b><p>One island for your whole life, one per area, or a wall of medals · background and biome · how money looks (lakes, towers or jars).</p></div>

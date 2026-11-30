@@ -149,10 +149,10 @@ register('readme',{title:'Read me.txt',sub:'for the Tomo team',size:[680,700],re
   b.innerHTML=`<div class="readme">
     <h1>Hi Tomo team 👋</h1>
     <p>I'm Sergio. I saw the Founding Product Designer role and couldn't stop thinking about Tomo.</p>
-    <p>What if Tomo made a different interface for each person? I built four demos to explore how that could look, read and feel:</p>
+    <p>What if Tomo made a little world for everyone? I made four things to explore how that could look, read and feel:</p>
     <ol>
-      <li><button data-open="world"><em>01</em><span>My Tomo World<small>your progress as a place, not a streak counter.</small></span></button></li>
-      <li><button data-open="web"><em>02</em><span>Website<small>same site, easier to read, with before/after and notes.</small></span></button></li>
+      <li><button data-open="world"><em>01</em><span>My Tomo World<small>a little world made from your life.</small></span></button></li>
+      <li><button data-open="web"><em>02</em><span>Website<small>a playful home for the things Tomo does.</small></span></button></li>
       <li><button data-open="lab"><em>03</em><span>Brand Lab<small>the rules that let Tomo flex without breaking.</small></span></button></li>
       <li><button data-open="play"><em>04</em><span>Say hi<small>a footer you can throw around.</small></span></button></li>
     </ol>

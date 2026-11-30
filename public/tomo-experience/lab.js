@@ -187,7 +187,6 @@ function bind(){
   bindStage();
 }
 const NOTES=`<p class="kicker">Idea 03</p><h3>The brand rules, made playable.</h3>
- <div class="note"><p><span class="tag tag-before">Before</span>The old lab had many controls at once, and it wasn't clear what each did.</p></div>
  <div class="note"><p><span class="tag tag-now">Now</span>Six numbered steps: face, words, font, color, puff, motion. Try motion in the large preview, then see how the face and colors work on an app icon, an iMessage sticker, a poster and a sticker sheet.</p></div>
  <div class="note"><p><span class="tag tag-why">Why</span>If each person gets a different interface, what makes it feel like Tomo? I kept the flower silhouette across all four uses. At icon size, that outline does most of the work.</p></div>
  <div class="note"><b>What I'd do next</b><p>Pick 2-3 fonts that stay readable at small sizes, lock the palette (with a minimum contrast per color), and turn motion into presets (blink, bounce, celebrate) that Tomo can use in generated views.</p></div>`;

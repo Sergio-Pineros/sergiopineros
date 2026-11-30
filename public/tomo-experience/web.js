@@ -2,17 +2,17 @@
 (function(){
 let mode='after',device='desktop',frame,stage,notesOn=false;
 const N=[
- ['Headline','“Meet your personal agent.” “Agent” is tech jargon, and it doesn’t say where Tomo lives.','“Your personal AI. In your texts.”','In two seconds you know what Tomo is and where to find it. The yellow underline points at the part that makes Tomo different: it lives in your texts.'],
- ['Subheadline','There was no subheadline, so the headline had to do all the work.','One sentence with three concrete jobs: remembers, keeps you on track, celebrates.','The headline gets your attention and the subheadline convinces you. It’s set at 18–22px so it reads well on a phone.'],
- ['Main button',null,'One yellow button with the same words everywhere: “Text Tomo”. The mascot peeks over it and pops up on hover.','With one action, nobody wonders what to click. The peek adds personality right where people decide.'],
- ['Feature story','The copy and the demo were far apart. You read a claim, then scrolled to find the proof.','Each feature gets its own screen: a title, one sentence, and tabs to jump between features.','The promise and the proof sit side by side. Tabs let people who skim jump straight to what they care about.'],
- ['Phone demo','Small text in the bubbles was hard to read on mobile.','Real iMessage bubbles, 16.5px text, max 76% width. Messages pop in like they’re arriving.','It looks like your own phone, so you can picture Tomo in your life. Readability on mobile was the #1 thing I wanted to fix.'],
- ['Testimonials',null,'Real messages at full size in a loose grid, with a headline that says what they prove.','Real messages from real people are the strongest proof on the page, so they shouldn’t be shrunk into a carousel.'],
- ['Brand details',null,'The character shows up in small moments: peeking over the button, blinking, and as stickers with different faces.','Personality in the details makes an AI feel warm instead of corporate. You can play with this in 03 Brand Lab.']
+ ['Headline','A friendly introduction to Tomo, right in your texts.'],
+ ['Subheadline','A few words about what Tomo can help you do.'],
+ ['Main button','One clear invitation to text Tomo, with a little personality.'],
+ ['Feature story','Explore each way Tomo helps, with a conversation alongside it.'],
+ ['Phone demo','A conversation you can picture in your own life.'],
+ ['Testimonials','Messages from people who have spent time with Tomo.'],
+ ['Brand details','Little moments of character throughout the experience.']
 ];
-const NOTES=`<p class="kicker">Idea 02 · What changed and why</p><h3>Same site, easier to read.</h3>
- <div class="note"><p>I kept what already works: the sky, the character and the iMessage demo. Then I fixed hierarchy, readability and consistency. The numbers match the pins on the page. Tap <b>Show me</b> to jump there.</p></div>
- ${N.map(([t,b,n,w],i)=>`<div class="note"><b>${i+1} · ${t}</b>${b?`<p><span class="tag tag-before">Before</span>${b}</p>`:''}<p><span class="tag tag-now">Now</span>${n}</p><p><span class="tag tag-why">Why</span>${w}</p><p><button class="chip" data-goto="${i}" style="height:30px">Show me →</button></p></div>`).join('')}`;
+const NOTES=`<p class="kicker">Idea 02 · Website</p><h3>A little more Tomo.</h3>
+ <div class="note"><p>A playful place to meet Tomo and see what it can do. Tap <b>Show me</b> to explore.</p></div>
+ ${N.map(([title,description],i)=>`<div class="note"><b>${title}</b><p>${description}</p><p><button class="chip" data-goto="${i}" style="height:30px">Show me →</button></p></div>`).join('')}`;
 
 function load(){
   const src=mode==='after'?'landing.html':'experience.html';
@@ -29,7 +29,7 @@ function setMode(m){if(m===mode)return;mode=m;document.querySelectorAll('.ba but
 
 addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data?.type==='tomo-open-redesign-about'){setMode('after')}});
 
-DESK.register('web',{title:'02 · Website',sub:'same site, easier to read',size:[1260,820],fill:true,notes:NOTES,
+DESK.register('web',{title:'02 · Website',sub:'a little more Tomo',size:[1260,820],fill:true,notes:NOTES,
  render(b,{extra}){
   extra.innerHTML=`<div class="ba" role="group" aria-label="Before or after"><button data-m="before" aria-pressed="${mode==='before'}">Before</button><button data-m="after" aria-pressed="${mode==='after'}">After</button></div>
    <div class="devs" role="group" aria-label="Device size">
