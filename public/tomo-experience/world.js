@@ -12,14 +12,15 @@ const BIOMES={
 const WALLS={sky:'#d9eefc',paper:'#fcfaf0',lemon:'#fff2b0',peach:'#f9deeb',mint:'#ddf0da',lilac:'#deddfb',night:'#242a4b'};
 const AREAS={health:{name:'Health',color:'#71a980'},money:{name:'Money',color:'#6ba9d7'},people:{name:'People',color:'#c77b9f'},growth:{name:'Growth',color:'#777bc4'}};
 const KEY='tomo-world-v1';
-const fresh=()=>({layout:'areas',wall:'sky',money:'lakes',selected:'health',
+const fresh=()=>({layout:'areas',wall:'sky',money:'lakes',hideAmounts:false,selected:'health',
   biomes:{health:'meadow',money:'tropical',people:'autumn',growth:'snow',one:'meadow'},
   d:{streak:12,miles:48,water:24,plants:0,income:4200,savings:800,invest:400,books:7,calls:4,birthdays:6,plans:5}});
 let st;try{st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let root,popped=null,chatLog=[];
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money=n=>'$'+n.toLocaleString('en-US');
+const hiddenAmount='•••';
+const money=n=>st.hideAmounts?hiddenAmount:'$'+n.toLocaleString('en-US');
 
 /* ---------- helpers ---------- */
 function rng(seed){let a=0;for(const c of seed)a=(a*31+c.charCodeAt(0))>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -189,7 +190,7 @@ function controls(){const tgt=st.layout==='one'?'one':st.selected;
     <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome <em>${st.layout==='wall'?'(only for islands)':st.layout==='one'?'for your island':'for '+AREAS[tgt].name+' · tap an island to switch'}</em></h4>
       <div class="chips">${Object.entries(BIOMES).map(([k,b])=>chip('biome',k,`<i class="bdot" style="--a:${b.top};--b:${b.lip}"></i>${b.name}`,st.biomes[tgt]===k,st.layout==='wall'?'disabled':'')).join('')}</div></div>
     <div class="ctl-row"><h4><span>4</span>Show money as</h4>
-      <div class="chips">${chip('money','lakes','💧 Lakes',st.money==='lakes')}${chip('money','charts','📊 Towers',st.money==='charts')}${chip('money','jars','🫙 Jars',st.money==='jars')}</div></div>
+      <div class="chips">${chip('money','lakes','💧 Lakes',st.money==='lakes')}${chip('money','charts','📊 Towers',st.money==='charts')}${chip('money','jars','🫙 Jars',st.money==='jars')}${chip('hide-amounts','true','Hide amounts',st.hideAmounts,`aria-pressed="${st.hideAmounts}"`)}</div></div>
   </div>`}
 const EVENTS=[
   {id:'run',me:'just ran 3 miles 🏃',tomo:d=>`${d.streak} days in a row!! i added a stone to your path 🪨`,apply:d=>{d.streak++;d.miles+=3}},
@@ -201,7 +202,10 @@ const EVENTS=[
 ];
 function chat(){return `<div class="wchat">
    <div class="wchat-head"><span class="wchat-av">${T.svg({face:'happy'})}</span><div><b>Text Tomo</b><small>Each text changes your world, live.</small></div></div>
-   <div class="wchat-log" aria-live="polite">${chatLog.length?chatLog.map(m=>`<div class="wb ${m[0]}">${m[1]}</div>`).join(''):`<div class="wb tomo">hey! this is your world. everything on it comes from things you’ve told me. try texting me something 👇</div>`}</div>
+   <div class="wchat-log" aria-live="polite">${chatLog.length?chatLog.map(([type,message])=>{
+     const copy=st.hideAmounts?message.replace(/\$[\d,]+(?:\.\d+)?/g,hiddenAmount):message;
+     return `<div class="wb ${type}">${copy}</div>`;
+   }).join(''):`<div class="wb tomo">hey! this is your world. everything on it comes from things you’ve told me. try texting me something 👇</div>`}</div>
    <div class="wchat-chips">${EVENTS.map((e,i)=>`<button class="ev" data-ev="${i}">${e.me}</button>`).join('')}</div>
    <button class="wreset" data-reset>Reset world</button></div>`}
 
@@ -235,6 +239,12 @@ function bind(){
   root.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>{st.wall=b.dataset.wall;save();rerender()});
   root.querySelectorAll('[data-biome]').forEach(b=>b.onclick=()=>{const k=st.layout==='one'?'one':st.selected;st.biomes[k]=b.dataset.biome;save();rerender()});
   root.querySelectorAll('[data-money]').forEach(b=>b.onclick=()=>{st.money=b.dataset.money;save();rerender()});
+  root.querySelector('[data-hide-amounts]').onclick=()=>{
+    st.hideAmounts=!st.hideAmounts;
+    save();
+    rerender();
+    root.querySelector('[data-hide-amounts]').focus({preventScroll:true});
+  };
   root.querySelector('[data-reset]').onclick=()=>{st=fresh();chatLog=[];save();rerender()};
   const svg=root.querySelector('.world-svg');
   svg.addEventListener('click',e=>{const o=e.target.closest('.obj');if(o){showCard(o.dataset.item,o);return}
