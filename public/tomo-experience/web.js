@@ -29,7 +29,7 @@ function setMode(m){if(m===mode)return;mode=m;document.querySelectorAll('.ba but
 
 addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data?.type==='tomo-open-redesign-about'){setMode('after')}});
 
-DESK.register('web',{title:'02 · Website redesign',sub:'same site, easier to read',size:[1260,820],fill:true,notes:NOTES,
+DESK.register('web',{title:'02 · Website',sub:'same site, easier to read',size:[1260,820],fill:true,notes:NOTES,
  render(b,{extra}){
   extra.innerHTML=`<div class="ba" role="group" aria-label="Before or after"><button data-m="before" aria-pressed="${mode==='before'}">Before</button><button data-m="after" aria-pressed="${mode==='after'}">After</button></div>
    <div class="devs" role="group" aria-label="Device size">

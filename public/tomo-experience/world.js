@@ -12,14 +12,15 @@ const BIOMES={
 const WALLS={sky:'#d9eefc',paper:'#fcfaf0',lemon:'#fff2b0',peach:'#f9deeb',mint:'#ddf0da',lilac:'#deddfb',night:'#242a4b'};
 const AREAS={health:{name:'Health',color:'#71a980'},money:{name:'Money',color:'#6ba9d7'},people:{name:'People',color:'#c77b9f'},growth:{name:'Growth',color:'#777bc4'}};
 const KEY='tomo-world-v1';
-const fresh=()=>({layout:'areas',wall:'sky',money:'lakes',selected:'health',
+const fresh=()=>({layout:'areas',wall:'sky',money:'lakes',hideAmounts:false,selected:'health',
   biomes:{health:'meadow',money:'tropical',people:'autumn',growth:'snow',one:'meadow'},
   d:{streak:12,miles:48,water:24,plants:0,income:4200,savings:800,invest:400,books:7,calls:4,birthdays:6,plans:5}});
 let st;try{st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let root,popped=null,chatLog=[];
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money=n=>'$'+n.toLocaleString('en-US');
+const hiddenAmount='•••';
+const money=n=>st.hideAmounts?hiddenAmount:'$'+n.toLocaleString('en-US');
 
 /* ---------- helpers ---------- */
 function rng(seed){let a=0;for(const c of seed)a=(a*31+c.charCodeAt(0))>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -189,11 +190,11 @@ function controls(){const tgt=st.layout==='one'?'one':st.selected;
     <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome <em>${st.layout==='wall'?'(only for islands)':st.layout==='one'?'for your island':'for '+AREAS[tgt].name+' · tap an island to switch'}</em></h4>
       <div class="chips">${Object.entries(BIOMES).map(([k,b])=>chip('biome',k,`<i class="bdot" style="--a:${b.top};--b:${b.lip}"></i>${b.name}`,st.biomes[tgt]===k,st.layout==='wall'?'disabled':'')).join('')}</div></div>
     <div class="ctl-row"><h4><span>4</span>Show money as</h4>
-      <div class="chips">${chip('money','lakes','💧 Lakes',st.money==='lakes')}${chip('money','charts','📊 Towers',st.money==='charts')}${chip('money','jars','🫙 Jars',st.money==='jars')}</div></div>
+      <div class="chips">${chip('money','lakes','💧 Lakes',st.money==='lakes')}${chip('money','charts','📊 Towers',st.money==='charts')}${chip('money','jars','🫙 Jars',st.money==='jars')}${chip('hide-amounts','true','Hide amounts',st.hideAmounts,`aria-pressed="${st.hideAmounts}"`)}</div></div>
   </div>`}
 const EVENTS=[
   {id:'run',me:'just ran 3 miles 🏃',tomo:d=>`${d.streak} days in a row!! i added a stone to your path 🪨`,apply:d=>{d.streak++;d.miles+=3}},
-  {id:'money',me:'got paid!! 💸',tomo:()=>'payday 🎉 i moved $420 to savings and $200 to investing like we planned. watch the water flow 💧',apply:d=>{d.savings+=420;d.invest+=200}},
+  {id:'money',me:'got paid!! 💸',tomo:()=>'payday 🎉 your plan sets aside $420 for savings and $200 for investing. watch the water flow 💧',apply:d=>{d.savings+=420;d.invest+=200}},
   {id:'pots',me:'bought a pothos 🪴',tomo:()=>'a new plant baby!! i’ll remind you to water it on fridays 🌱',apply:d=>{d.plants=Math.min(4,d.plants+1)}},
   {id:'books',me:'finished piranesi 📚',tomo:d=>`book #${d.books} this year!! it’s on your tower now`,apply:d=>{d.books++}},
   {id:'house',me:'called mom ☎️',tomo:d=>`${d.calls} sundays in a row 🥹 sending a heart up the chimney`,apply:d=>{d.calls++}},
@@ -201,7 +202,10 @@ const EVENTS=[
 ];
 function chat(){return `<div class="wchat">
    <div class="wchat-head"><span class="wchat-av">${T.svg({face:'happy'})}</span><div><b>Text Tomo</b><small>Each text changes your world, live.</small></div></div>
-   <div class="wchat-log" aria-live="polite">${chatLog.length?chatLog.map(m=>`<div class="wb ${m[0]}">${m[1]}</div>`).join(''):`<div class="wb tomo">hey! this is your world. everything on it comes from things you’ve told me. try texting me something 👇</div>`}</div>
+   <div class="wchat-log" aria-live="polite">${chatLog.length?chatLog.map(([type,message])=>{
+     const copy=st.hideAmounts?message.replace(/\$[\d,]+(?:\.\d+)?/g,hiddenAmount):message;
+     return `<div class="wb ${type}">${copy}</div>`;
+   }).join(''):`<div class="wb tomo">hey! this is your world. everything on it comes from things you’ve told me. try texting me something 👇</div>`}</div>
    <div class="wchat-chips">${EVENTS.map((e,i)=>`<button class="ev" data-ev="${i}">${e.me}</button>`).join('')}</div>
    <button class="wreset" data-reset>Reset world</button></div>`}
 
@@ -235,6 +239,12 @@ function bind(){
   root.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>{st.wall=b.dataset.wall;save();rerender()});
   root.querySelectorAll('[data-biome]').forEach(b=>b.onclick=()=>{const k=st.layout==='one'?'one':st.selected;st.biomes[k]=b.dataset.biome;save();rerender()});
   root.querySelectorAll('[data-money]').forEach(b=>b.onclick=()=>{st.money=b.dataset.money;save();rerender()});
+  root.querySelector('[data-hide-amounts]').onclick=()=>{
+    st.hideAmounts=!st.hideAmounts;
+    save();
+    rerender();
+    root.querySelector('[data-hide-amounts]').focus({preventScroll:true});
+  };
   root.querySelector('[data-reset]').onclick=()=>{st=fresh();chatLog=[];save();rerender()};
   const svg=root.querySelector('.world-svg');
   svg.addEventListener('click',e=>{const o=e.target.closest('.obj');if(o){showCard(o.dataset.item,o);return}
@@ -249,12 +259,14 @@ function bind(){
       setTimeout(()=>{popped=null},1200)},700)});
 }
 
-const NOTES=`<p class="kicker">Idea 01 · Why this exists</p><h3>Your progress, as a place.</h3>
- <div class="note"><b>The idea</b><p>Tomo already knows what you care about, because you tell it in your texts. So instead of a streak counter, everything you care for becomes a real object on your island. A plant grows when you water yours. A running path gets a new stone every run. Lakes fill up when you get paid.</p></div>
- <div class="note"><b>Why it matters</b><p>Badges are easy to forget. A place you built is something you want to come back to. And because it comes from your own life, no two worlds look the same.</p></div>
- <div class="note"><b>How it fits Tomo</b><p>Texting stays the main way you talk to Tomo. The world is a view Tomo <i>generates</i> on top of the chat, in real time. Try the texts on the right: each one changes the world right away.</p></div>
- <div class="note"><b>You choose</b><p><span class="tag tag-now">1</span>One island for your whole life, one island per area, or just a wall of medals.<br><span class="tag tag-now">2</span>Background color and biome for each island.<br><span class="tag tag-now">3</span>How to show money: lakes, towers or jars.</p></div>
- <div class="note"><b>Real vs. imagined</b><p>The numbers are made up. Every object maps to something Tomo already does today: reminders, check-ins, calendar, group chats and celebrating wins.</p></div>`;
+const NOTES=`<p class="kicker">Idea 01</p><h3>Your progress, as a place.</h3>
+ <p>If you miss a day, the path just waits for you.</p>
+ <div class="note"><p><span class="tag tag-before">Before</span>A streak counter tells you how many days you showed up. What did you do on those days?</p></div>
+ <div class="note"><p><span class="tag tag-now">Now</span>Everything you tell Tomo becomes an object on your island. Plants grow when you water them. Each run adds a stone. Lakes fill up when you get paid.</p></div>
+ <div class="note"><p><span class="tag tag-why">Why</span>Tomo already knows what you care about from your texts. A place you built is something you want to come back to, and no two look the same. Texting stays the main way in; in this prototype, each sample text updates the world as you send it.</p></div>
+ <div class="note"><b>You choose</b><p>One island for your whole life, one per area, or a wall of medals · background and biome · how money looks (lakes, towers or jars).</p></div>
+ <div class="note"><b>What would scale</b><p>Each object is a trigger (what you text), a state (grows, waits, completes) and a visual rule. That's what Tomo could generate for any life.</p></div>
+ <div class="note"><b>Real vs. imagined</b><p>Tomo already sends reminders, checks in, connects to calendars and joins group chats. The island is my design concept. Its numbers and money lakes are fictional.</p></div>`;
 
 DESK.register('world',{title:'01 · My Tomo World',sub:'your progress, as a place',size:[1260,800],fill:true,notes:NOTES,render(b){root=b;render()}});
 })();

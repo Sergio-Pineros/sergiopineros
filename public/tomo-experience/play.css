@@ -8,8 +8,6 @@
 .play-msg .play-cta{pointer-events:auto}
 .play-msg .hand{font-family:var(--hand);font-size:26px;color:var(--plum);margin:0 0 6px;rotate:-3deg}
 .play-msg h1{font-family:var(--display);font-size:clamp(40px,6vw,78px);line-height:.98;letter-spacing:-.035em;margin:0 0 14px;color:var(--ink)}
-.turkey{display:inline-block;animation:pWig 1.4s ease-in-out infinite}
-@keyframes pWig{0%,100%{rotate:-6deg}50%{rotate:6deg}}
 .play-msg .lede{font-size:18px;color:#3b3640;margin:0 0 22px;max-width:30em}
 .play-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .stkr{position:absolute;left:0;top:0;z-index:2;cursor:grab;will-change:transform;user-select:none;touch-action:none;filter:drop-shadow(0 12px 12px rgba(48,67,101,.18))}
