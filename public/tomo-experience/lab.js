@@ -24,7 +24,7 @@ try{best=Math.min(MAX_STREAK,Math.max(0,+localStorage.getItem(BEST_KEY)||0))}cat
 function loadFonts(){if(document.getElementById('labFonts'))return;const l=document.createElement('link');l.id='labFonts';l.rel='stylesheet';
   l.href='https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Baloo+2:wght@500..800&family=Bagel+Fat+One&family=Modak&family=Chewy&family=Shrikhand&family=Rubik+Bubbles&family=DM+Serif+Display&family=Space+Grotesk:wght@400..700&display=swap';document.head.appendChild(l)}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const letters=w=>[...w].map((ch,i)=>ch===' '?'<span class="lt sp">&nbsp;</span>':`<span class="lt" style="--i:${i}">${esc(ch)}</span>`).join('');
+const letters=w=>[...w].map((ch,i)=>ch===' '?'<span class="lt sp">&nbsp;</span>':`<span class="lt" data-char="${esc(ch)}" style="--i:${i}">${esc(ch)}</span>`).join('');
 
 function vars(){const [,bg,ink]=COLORS[s.color];const f=FONTS[s.font];const p=s.puff/100;
   return `--bg:${bg};--ink2:${ink};--ff:${f[1]};--puff:${p.toFixed(3)};--wght:${f[2]?Math.round(460+p*340):400};--stroke:${(p*.13).toFixed(3)}em;--word-scale:${(1+p*.1).toFixed(3)};--word-scale-y:${(1+p*.14).toFixed(3)};--word-rise:${(-p*.055).toFixed(3)}em;--mascot-scale:${(1+p*.11).toFixed(3)};--depth:${(p*.035).toFixed(3)}em;--shadow-y:${(p*.085).toFixed(3)}em;--shadow-blur:${(p*.085).toFixed(3)}em;--sh:${(.06+p*.13).toFixed(3)}em`}
