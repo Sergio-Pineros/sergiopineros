@@ -187,7 +187,7 @@ function controls(){const tgt=st.layout==='one'?'one':st.selected;
       <div class="seg">${chip('layout','one','<b>🏝️</b> One island',st.layout==='one')}${chip('layout','areas','<b>🏝️🏝️</b> One per area',st.layout==='areas')}${chip('layout','wall','<b>🏅</b> Medal wall',st.layout==='wall')}</div></div>
     <div class="ctl-row"><h4><span>2</span>Background</h4>
       <div class="swatches">${Object.entries(WALLS).map(([k,c])=>`<button class="sw ${st.wall===k?'on':''}" data-wall="${k}" style="--c:${c}" aria-label="${k} background" title="${k}"></button>`).join('')}</div></div>
-    <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome <em>${st.layout==='wall'?'(only for islands)':st.layout==='one'?'for your island':'for '+AREAS[tgt].name+' · tap an island to switch'}</em></h4>
+    <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome </h4>
       <div class="chips">${Object.entries(BIOMES).map(([k,b])=>chip('biome',k,`<i class="bdot" style="--a:${b.top};--b:${b.lip}"></i>${b.name}`,st.biomes[tgt]===k,st.layout==='wall'?'disabled':'')).join('')}</div></div>
     <div class="ctl-row"><h4><span>4</span>Show money as</h4>
       <div class="chips">${chip('money','lakes','💧 Lakes',st.money==='lakes')}${chip('money','charts','📊 Towers',st.money==='charts')}${chip('money','jars','🫙 Jars',st.money==='jars')}${chip('hide-amounts','true','Hide amounts',st.hideAmounts,`aria-pressed="${st.hideAmounts}"`)}</div></div>
@@ -201,19 +201,19 @@ const EVENTS=[
   {id:'plant',me:'watered monty 💦',tomo:()=>'monty says thank you 🌿 new leaf incoming',apply:d=>{d.water+=4}}
 ];
 function chat(){return `<div class="wchat">
-   <div class="wchat-head"><span class="wchat-av">${T.svg({face:'happy'})}</span><div><b>Text Tomo</b><small>Each text changes your world, live.</small></div></div>
+   <div class="wchat-head"><span class="wchat-av">${T.svg({face:'happy'})}</span><div><b>Text Tomo</b></div></div>
    <div class="wchat-log" aria-live="polite">${chatLog.length?chatLog.map(([type,message])=>{
      const copy=st.hideAmounts?message.replace(/\$[\d,]+(?:\.\d+)?/g,hiddenAmount):message;
      return `<div class="wb ${type}">${copy}</div>`;
-   }).join(''):`<div class="wb tomo">hey! this is your world. everything on it comes from things you’ve told me. try texting me something 👇</div>`}</div>
-   <div class="wchat-chips">${EVENTS.map((e,i)=>`<button class="ev" data-ev="${i}">${e.me}</button>`).join('')}</div>
+   }).join(''):`<div class="wb tomo">hey! tell me when you water monty 🌱</div>`}</div>
+   <div class="wchat-chips">${EVENTS.map((e,i)=>({e,i})).sort((a,b)=>(b.e.id==='plant')-(a.e.id==='plant')).map(({e,i})=>`<button class="ev" data-ev="${i}">${e.me}</button>`).join('')}</div>
    <button class="wreset" data-reset>Reset world</button></div>`}
 
 function render(){
   root.innerHTML=`<div class="world">
     <div class="world-stage" style="background:${WALLS[st.wall]}"><div class="world-scene">${scene()}</div><div class="pop-card" hidden></div>
       <div class="world-hint">Tap anything on the ${st.layout==='wall'?'wall':'islands'} to see what Tomo knows</div></div>
-    <div class="world-side">${controls()}${chat()}</div></div>`;
+    <div class="world-side">${chat()}${controls()}</div></div>`;
   const log=root.querySelector('.wchat-log');log.scrollTop=log.scrollHeight;
   bind();
 }

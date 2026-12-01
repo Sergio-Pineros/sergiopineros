@@ -59,8 +59,7 @@ function mocks(){const [,bg,ink]=COLORS[s.color];const alt=COLORS[(s.color+2)%CO
  </div>`}
 function controls(){return `<div class="lab-ctl">
   <div class="lab-top"><button class="chip" data-shuffle>🎲 Shuffle</button><button class="chip ghost" data-resetlab>Reset to original</button></div>
-  <p class="sub">Try this: Press Shuffle, then tap the letters.</p>
-  <section><h4><span>1</span>Pick a face</h4><p class="sub">The shape never changes. Only the expression does.</p>
+  <section><h4><span>1</span>Pick a face</h4>
    <div class="faces-grid">${T.faces.map(f=>`<button class="face-b ${s.face===f?'on':''}" data-face="${f}" title="${T.faceNames[f]}" aria-label="${T.faceNames[f]} face">${T.svg({face:f})}</button>`).join('')}</div></section>
   <section><h4><span>2</span>Write something</h4>
    <input class="lab-input" maxlength="16" value="${esc(s.word)}" aria-label="Your word">

@@ -96,3 +96,15 @@
   .seg .chip{min-height:42px;flex-direction:row;justify-content:flex-start;padding-inline:12px}
   .wchat{margin:4px 10px 96px}
 }
+/* Clear choices and a conversation-first entry point. */
+.wchat{flex:none;margin:12px 12px 4px}
+.ctl-row h4 span{width:auto;height:auto;background:none;color:var(--muted);border-radius:0;font-size:12px}
+.seg .chip{flex-direction:row;justify-content:center;padding:8px 4px;font-size:13px}
+.seg .chip b{display:none}
+.chip{border-color:transparent;background:transparent;border-radius:8px;padding-inline:9px}
+.chip:hover:not(:disabled){background:#e9e9f1}
+.chip.on,.chip.on:hover:not(:disabled){background:var(--ink);color:#fff}
+.wchat-chips{gap:4px}
+.ev{background:transparent;color:#1768bf;border-radius:8px;padding:7px 8px;text-align:left}
+.ev:first-child{background:#e9f3ff;font-weight:700}
+.ev:hover{background:#e9f3ff;transform:none}

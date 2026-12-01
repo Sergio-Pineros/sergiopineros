@@ -166,7 +166,7 @@ register('readme',{title:'Read me.txt',sub:'for the Tomo team',size:[680,700],re
   b.innerHTML=`<div class="readme">
     <h1>Hi Tomo team 👋</h1>
     <p>I'm Sergio. I think Tomo is a beautiful product, and I had a lot of fun imagining what its world could become.</p>
-    <p>I made this little desktop to explore how personal interfaces could bring the things people share with Tomo to life. Inside are four ideas to play with, each with a few notes on the thinking behind it.</p>
+    <p>Tomo already creates personal interfaces. I imagined what it might feel like if those little moments became a world of your own. Inside are four ideas to explore.</p>
     <p>I'd love to bring my curiosity, design and code to Tomo as a Product Designer. Thanks for taking a look!</p>
     <ol>
       <li><button data-open="world"><em>01</em><span>My Tomo World<small>a little world made from your life.</small></span></button></li>
@@ -191,8 +191,8 @@ register('about',{title:'About Sergio',sub:'the fit',size:[1000,740],fill:true,r
      <img src="assets/sergio-icon.svg" alt="Illustration of Sergio">
      <h2>Sergio Piñeros</h2>
      <p>Product designer who builds in code; Colombian artist, writer and maker.</p>
-     <div class="cta-row"><a class="cta" href="mailto:s.dpineros@gmail.com?subject=Hi%20Sergio%20%E2%80%94%20from%20Tomo">Let’s talk</a></div>
-     <a class="tiny" href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com ↗</a>
+     <div class="cta-row"><a class="cta" href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noopener">Let’s talk</a></div>
+     <a class="tiny" href="https://sergiopineros.com/me" target="_blank" rel="noopener">Portfolio</a>
    </div><div class="about-main">
      <h1>A little about the fit.</h1>
      <div class="faq">${faq.map(([q,a],i)=>`<details ${i<2?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
