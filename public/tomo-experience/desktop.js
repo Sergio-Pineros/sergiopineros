@@ -141,15 +141,33 @@ function boot(){
   });
   addEventListener('resize',()=>{if(!win||!current)return;const {W,H,L,T}=sizeFor(S[current]);Object.assign(win.style,{width:W+'px',height:H+'px',left:L+'px',top:T+'px'})});
   const h=location.hash.slice(1);
-  setTimeout(()=>open(S[h]?h:'readme',$(`.icon[data-open="${S[h]?h:'readme'}"]`)),450);
+  const target=S[h]?h:'readme';
+  if(target!=='readme'||reduceMotion){
+    setTimeout(()=>open(target,$(`.icon[data-open="${target}"]`)),reduceMotion?0:450);
+    return;
+  }
+  const intro=$('#intro'),skip=$('.intro-skip',intro);
+  let finished=false;
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    clearTimeout(timer);
+    intro.hidden=true;
+    open('readme',$('.icon[data-open="readme"]'));
+    $('.win-dot',win)?.focus({preventScroll:true});
+  };
+  intro.hidden=false;
+  skip.addEventListener('click',finish,{once:true});
+  const timer=setTimeout(finish,5200);
 }
 
 /* ---------- readme + about ---------- */
 register('readme',{title:'Read me.txt',sub:'for the Tomo team',size:[680,700],render(b){
   b.innerHTML=`<div class="readme">
     <h1>Hi Tomo team 👋</h1>
-    <p>I'm Sergio. I saw the Founding Product Designer role and couldn't stop thinking about Tomo.</p>
-    <p>What if Tomo made a little world for everyone? I made four things to explore how that could look, read and feel:</p>
+    <p>I'm Sergio. I think Tomo is a beautiful product, and I had a lot of fun imagining what its world could become.</p>
+    <p>I made this little desktop to explore how personal interfaces could bring the things people share with Tomo to life. Inside are four ideas to play with, each with a few notes on the thinking behind it.</p>
+    <p>I'd love to bring my curiosity, design and code to Tomo as a Product Designer. Thanks for taking a look!</p>
     <ol>
       <li><button data-open="world"><em>01</em><span>My Tomo World<small>a little world made from your life.</small></span></button></li>
       <li><button data-open="web"><em>02</em><span>Website<small>a playful home for the things Tomo does.</small></span></button></li>
