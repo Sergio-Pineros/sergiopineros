@@ -20,7 +20,7 @@
     <h1 id="n-headline">Your personal AI.<br>In your <span class="squiggle">texts.<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C40 6 70 22 110 12S180 6 216 14" fill="none" stroke="#ffe14d" stroke-width="9" stroke-linecap="round"/></svg></span></h1>
     <p class="sub" id="n-sub">Text Tomo like a friend. It remembers what matters to you, keeps you on track, and celebrates every win with you.</p>
     <div class="cta-wrap" id="n-cta">
-      <span class="peek" data-face="classic" aria-hidden="true"></span>
+      <span class="peek" data-face="happy" aria-hidden="true"></span>
       <a class="btn" href="https://tomo.ai" target="_blank" rel="noopener">Text Tomo</a>
       <a class="link" href="#how">See how it works ↓</a>
     </div>
@@ -49,8 +49,14 @@
 </section>
 
 <section class="love" id="love">
-  <h2 id="n-love">People really love Tomo.</h2>
-  <p class="sub center">Real messages people sent after a few weeks with Tomo.</p>
+  <div class="love-intro">
+    <div class="love-floating" aria-hidden="true"></div>
+    <div class="love-heading">
+      <h2 id="n-love">People really love Tomo.</h2>
+      <p class="sub center">Real messages people sent after a few weeks with Tomo.</p>
+      <a class="love-read" href="#loveGrid">Read what they say</a>
+    </div>
+  </div>
   <div class="love-grid" id="loveGrid"></div>
 </section>
 
@@ -62,11 +68,10 @@
 </section>
 
 <footer class="foot">
-  <a class="logo" href="#top"><span class="sym" data-face="happy"></span><img src="assets/tomo-wordmark.svg" alt="Tomo"></a>
-  <p>Concept redesign by Sergio Piñeros. Not the official Tomo site.</p>
+  <a class="logo footer-logo" href="#top" aria-label="Tomo, back to top"><span class="sym" data-face="happy"></span><img src="assets/tomo-wordmark.svg" alt=""></a>
 </footer>
 
-<div id="pins" aria-hidden="true"></div>
+<div id="pins"></div>
 <script src="tomo-shapes.js"></script>
 <script src="landing.js"></script>
 </body>

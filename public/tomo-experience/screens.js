@@ -1,6 +1,6 @@
 'use strict';
 const app=document.querySelector('#app');
-let mode='redesign',page='home',notes=false,chapter=-1,manualChapter=null;
+let mode=new URLSearchParams(location.search).get('view')==='original'?'original':'redesign',page='home',notes=false,chapter=-1,manualChapter=null;
 const symbol='<img src="assets/tomo-symbol.svg" alt="">';
 const logo=`<span class="logo">${symbol}<img src="assets/tomo-wordmark.svg" alt="Tomo"></span>`;
 const features=[

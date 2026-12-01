@@ -187,7 +187,7 @@ function controls(){const tgt=st.layout==='one'?'one':st.selected;
       <div class="seg">${chip('layout','one','<b>🏝️</b> One island',st.layout==='one')}${chip('layout','areas','<b>🏝️🏝️</b> One per area',st.layout==='areas')}${chip('layout','wall','<b>🏅</b> Medal wall',st.layout==='wall')}</div></div>
     <div class="ctl-row"><h4><span>2</span>Background</h4>
       <div class="swatches">${Object.entries(WALLS).map(([k,c])=>`<button class="sw ${st.wall===k?'on':''}" data-wall="${k}" style="--c:${c}" aria-label="${k} background" title="${k}"></button>`).join('')}</div></div>
-    <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome <em>${st.layout==='wall'?'(only for islands)':st.layout==='one'?'for your island':'for '+AREAS[tgt].name+' · tap an island to switch'}</em></h4>
+    <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome </h4>
       <div class="chips">${Object.entries(BIOMES).map(([k,b])=>chip('biome',k,`<i class="bdot" style="--a:${b.top};--b:${b.lip}"></i>${b.name}`,st.biomes[tgt]===k,st.layout==='wall'?'disabled':'')).join('')}</div></div>
     <div class="ctl-row"><h4><span>4</span>Show money as</h4>
       <div class="chips">${chip('money','lakes','💧 Lakes',st.money==='lakes')}${chip('money','charts','📊 Towers',st.money==='charts')}${chip('money','jars','🫙 Jars',st.money==='jars')}${chip('hide-amounts','true','Hide amounts',st.hideAmounts,`aria-pressed="${st.hideAmounts}"`)}</div></div>
@@ -201,19 +201,19 @@ const EVENTS=[
   {id:'plant',me:'watered monty 💦',tomo:()=>'monty says thank you 🌿 new leaf incoming',apply:d=>{d.water+=4}}
 ];
 function chat(){return `<div class="wchat">
-   <div class="wchat-head"><span class="wchat-av">${T.svg({face:'happy'})}</span><div><b>Text Tomo</b><small>Each text changes your world, live.</small></div></div>
+   <div class="wchat-head"><span class="wchat-av">${T.svg({face:'happy'})}</span><div><b>Text Tomo</b></div></div>
    <div class="wchat-log" aria-live="polite">${chatLog.length?chatLog.map(([type,message])=>{
      const copy=st.hideAmounts?message.replace(/\$[\d,]+(?:\.\d+)?/g,hiddenAmount):message;
      return `<div class="wb ${type}">${copy}</div>`;
-   }).join(''):`<div class="wb tomo">hey! this is your world. everything on it comes from things you’ve told me. try texting me something 👇</div>`}</div>
-   <div class="wchat-chips">${EVENTS.map((e,i)=>`<button class="ev" data-ev="${i}">${e.me}</button>`).join('')}</div>
+   }).join(''):`<div class="wb tomo">hey! tell me when you water monty 🌱</div>`}</div>
+   <div class="wchat-chips">${EVENTS.map((e,i)=>({e,i})).sort((a,b)=>(b.e.id==='plant')-(a.e.id==='plant')).map(({e,i})=>`<button class="ev" data-ev="${i}">${e.me}</button>`).join('')}</div>
    <button class="wreset" data-reset>Reset world</button></div>`}
 
 function render(){
   root.innerHTML=`<div class="world">
     <div class="world-stage" style="background:${WALLS[st.wall]}"><div class="world-scene">${scene()}</div><div class="pop-card" hidden></div>
       <div class="world-hint">Tap anything on the ${st.layout==='wall'?'wall':'islands'} to see what Tomo knows</div></div>
-    <div class="world-side">${controls()}${chat()}</div></div>`;
+    <div class="world-side">${chat()}${controls()}</div></div>`;
   const log=root.querySelector('.wchat-log');log.scrollTop=log.scrollHeight;
   bind();
 }
@@ -261,12 +261,17 @@ function bind(){
 
 const NOTES=`<p class="kicker">Idea 01</p><h3>Your progress, as a place.</h3>
  <p>If you miss a day, the path just waits for you.</p>
- <div class="note"><p><span class="tag tag-before">Before</span>A streak counter tells you how many days you showed up. What did you do on those days?</p></div>
  <div class="note"><p><span class="tag tag-now">Now</span>Everything you tell Tomo becomes an object on your island. Plants grow when you water them. Each run adds a stone. Lakes fill up when you get paid.</p></div>
  <div class="note"><p><span class="tag tag-why">Why</span>Tomo already knows what you care about from your texts. A place you built is something you want to come back to, and no two look the same. Texting stays the main way in; in this prototype, each sample text updates the world as you send it.</p></div>
  <div class="note"><b>You choose</b><p>One island for your whole life, one per area, or a wall of medals · background and biome · how money looks (lakes, towers or jars).</p></div>
  <div class="note"><b>What would scale</b><p>Each object is a trigger (what you text), a state (grows, waits, completes) and a visual rule. That's what Tomo could generate for any life.</p></div>
  <div class="note"><b>Real vs. imagined</b><p>Tomo already sends reminders, checks in, connects to calendars and joins group chats. The island is my design concept. Its numbers and money lakes are fictional.</p></div>`;
+
+// Use the same Health island and Monty illustration as the interactive world.
+window.renderMontyIntro=()=>`<svg class="intro-island-svg" viewBox="0 0 600 400" role="img" aria-label="Monty's island">
+  <defs><filter id="clayShadow" x="-25%" y="-30%" width="150%" height="170%"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#304365" flood-opacity=".18"/></filter></defs>
+  ${island('intro',300,210,235,85,'meadow','',`<g transform="translate(300 215) scale(1.55)">${plant(-95,-2,24)}${runPath()}</g>`)}
+</svg>`;
 
 DESK.register('world',{title:'01 · My Tomo World',sub:'your progress, as a place',size:[1260,800],fill:true,notes:NOTES,render(b){root=b;render()}});
 })();

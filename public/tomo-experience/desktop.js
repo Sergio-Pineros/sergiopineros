@@ -141,18 +141,37 @@ function boot(){
   });
   addEventListener('resize',()=>{if(!win||!current)return;const {W,H,L,T}=sizeFor(S[current]);Object.assign(win.style,{width:W+'px',height:H+'px',left:L+'px',top:T+'px'})});
   const h=location.hash.slice(1);
-  setTimeout(()=>open(S[h]?h:'readme',$(`.icon[data-open="${S[h]?h:'readme'}"]`)),450);
+  const target=S[h]?h:'readme';
+  if(target!=='readme'||reduceMotion){
+    setTimeout(()=>open(target,$(`.icon[data-open="${target}"]`)),reduceMotion?0:450);
+    return;
+  }
+  const intro=$('#intro'),skip=$('.intro-skip',intro);
+  let finished=false;
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    clearTimeout(timer);
+    intro.hidden=true;
+    open('readme',$('.icon[data-open="readme"]'));
+    $('.win-dot',win)?.focus({preventScroll:true});
+  };
+  $('.intro-island',intro).innerHTML=window.renderMontyIntro();
+  intro.hidden=false;
+  skip.addEventListener('click',finish,{once:true});
+  const timer=setTimeout(finish,5200);
 }
 
 /* ---------- readme + about ---------- */
 register('readme',{title:'Read me.txt',sub:'for the Tomo team',size:[680,700],render(b){
   b.innerHTML=`<div class="readme">
     <h1>Hi Tomo team 👋</h1>
-    <p>I'm Sergio. I saw the Founding Product Designer role and couldn't stop thinking about Tomo.</p>
-    <p>What if Tomo made a different interface for each person? I built four demos to explore how that could look, read and feel:</p>
+    <p>I'm Sergio. I think Tomo is a beautiful product, and I had a lot of fun imagining what its world could become.</p>
+    <p>Tomo already creates personal interfaces. I imagined what it might feel like if those little moments became a world of your own. Inside are four ideas to explore.</p>
+    <p>I'd love to bring my curiosity, design and code to Tomo as a Product Designer. Thanks for taking a look!</p>
     <ol>
-      <li><button data-open="world"><em>01</em><span>My Tomo World<small>your progress as a place, not a streak counter.</small></span></button></li>
-      <li><button data-open="web"><em>02</em><span>Website<small>same site, easier to read, with before/after and notes.</small></span></button></li>
+      <li><button data-open="world"><em>01</em><span>My Tomo World<small>a little world made from your life.</small></span></button></li>
+      <li><button data-open="web"><em>02</em><span>Website<small>a playful home for the things Tomo does.</small></span></button></li>
       <li><button data-open="lab"><em>03</em><span>Brand Lab<small>the rules that let Tomo flex without breaking.</small></span></button></li>
       <li><button data-open="play"><em>04</em><span>Say hi<small>a footer you can throw around.</small></span></button></li>
     </ol>
@@ -173,8 +192,8 @@ register('about',{title:'About Sergio',sub:'the fit',size:[1000,740],fill:true,r
      <img src="assets/sergio-icon.svg" alt="Illustration of Sergio">
      <h2>Sergio Piñeros</h2>
      <p>Product designer who builds in code; Colombian artist, writer and maker.</p>
-     <div class="cta-row"><a class="cta" href="mailto:s.dpineros@gmail.com?subject=Hi%20Sergio%20%E2%80%94%20from%20Tomo">Let’s talk</a></div>
-     <a class="tiny" href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com ↗</a>
+     <div class="cta-row"><a class="cta" href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noopener">Let’s talk</a></div>
+     <a class="tiny" href="https://sergiopineros.com/me" target="_blank" rel="noopener">Portfolio</a>
    </div><div class="about-main">
      <h1>A little about the fit.</h1>
      <div class="faq">${faq.map(([q,a],i)=>`<details ${i<2?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>

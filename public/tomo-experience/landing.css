@@ -97,6 +97,9 @@ h1,h2{font-family:var(--display);letter-spacing:-.035em;line-height:.98;margin:0
 
 .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:28px clamp(20px,5vw,60px);font-size:14px;color:#6b6470;background:#fff}
 .foot p{margin:0}
+.foot .footer-logo{width:100%;gap:clamp(8px,2vw,28px);align-items:center;color:#000;opacity:.5}
+.foot .footer-logo .sym{width:22%;height:auto;aspect-ratio:1;flex:none}
+.foot .footer-logo img{width:0;flex:1;height:auto;min-width:0}
 
 /* notes / pins */
 #pins{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:30}
@@ -135,3 +138,127 @@ body.notes-on .noted{outline:3px dashed rgba(23,21,26,.55);outline-offset:10px;b
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Keep the feature story and its phone visible in a short embedded window. */
+@media (min-width: 761px) and (max-height: 850px) {
+  .story-sticky { padding-block: 76px 24px; gap: 28px; }
+  .story h2 { font-size: clamp(38px, 5vw, 68px); }
+  .story .body { font-size: clamp(17px, 1.6vw, 21px); margin: 12px 0 18px; }
+  .phone { width: min(100%, calc((100vh - 110px) * 9 / 18.6)); }
+  .progress { margin-top: 16px; }
+}
+
+/* Give the phone room to travel into the next section before its heading. */
+.love { padding-top: clamp(240px, 38vh, 340px); }
+@media (max-width: 820px) {
+  .love { padding-top: clamp(200px, 32vh, 280px); }
+}
+
+/* Feature navigation */
+.tabs{flex-direction:column;align-items:flex-start;gap:14px}
+.tab{height:auto;padding:3px 0;background:none;border:0;border-radius:0;color:var(--ink);font-size:17px;font-weight:500;opacity:.58;text-align:left}
+.tab i{width:15px;height:1px;border-radius:0;background:currentColor;transition:width .25s ease}
+.tab[aria-selected=true]{background:none;color:var(--ink);opacity:1}
+.tab[aria-selected=true] i{width:28px;height:2px}
+
+/* Keep each conversation visible and reveal its final message on scroll. */
+.ph-msgs{min-height:0;justify-content:flex-end;gap:3px;padding:8px 10px;font:16px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.msg{flex-shrink:0;font:inherit;line-height:1.2;padding:.35em .65em;border-radius:1em;animation:none}
+.msg .who{font-size:.72em}
+.time{font-size:.72em;margin:2px 0;flex-shrink:0}
+.last-message{visibility:hidden;opacity:0}
+.last-message.revealed{visibility:visible;opacity:1;animation:message-arrive .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes message-arrive{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+
+.annotation-note{position:absolute;width:min(170px,32vw);padding:8px 10px;border-radius:10px;background:#fff9cd;color:#242a4b;box-shadow:0 4px 14px #242a4b22;font:600 13px/1.3 var(--ui);z-index:1}
+.annotation-note.left{transform:translateX(-100%) rotate(-3deg)}
+.annotation-note.right{transform:rotate(3deg)}
+.annotation-note::after{content:'↘';position:absolute;right:-15px;bottom:-15px;font-size:23px;color:#242a4b}
+.annotation-note.right::after{content:'↙';left:-15px;right:auto}
+@media (max-width:820px){
+  .tabs{flex-direction:row;flex-wrap:wrap;overflow:visible;gap:4px 16px}
+  .tab{height:auto;font-size:14px}
+  .story-sticky{gap:8px}
+  .story h2{font-size:clamp(26px,6vw,38px)}
+  .story .body{font-size:15px;margin:6px 0 8px}
+  .phone{width:min(100%,calc((100vh - 250px) * 9 / 18.6));min-width:190px}
+  .annotation-note.left{transform:rotate(-3deg)}
+}
+@media (prefers-reduced-motion:reduce){.last-message.revealed{animation:none}}
+@media (max-width:480px){
+  .story-sticky{padding:64px 14px 10px;gap:5px}
+  .eyebrow{font-size:11px;margin-bottom:3px}
+  .story h2{font-size:26px}
+  .story .body{font-size:14px;line-height:1.25;margin:4px 0}
+  .tabs{gap:1px 12px}
+  .tab{font-size:13px}
+  .phone{width:min(252px,80vw);height:min(52vh,430px);min-width:0;aspect-ratio:auto;border-radius:38px;padding:7px}
+  .phone-in{border-radius:30px}
+  .ph-top{padding:6px 18px 1px;font-size:11px}
+  .isl{width:70px;height:18px}
+  .ph-head{padding:3px 0 4px;gap:0}
+  .ph-av{width:28px;height:28px;padding:5px}
+  .ph-head b{font-size:11px}
+  .ph-back{top:7px;font-size:22px}
+  .ph-input{padding:4px 10px 8px;font-size:12px}
+  .ph-input div{padding:4px 10px;font-size:12px}
+}
+@media (max-width:360px){
+  .phone{height:60vh}
+}
+
+/* A tablet's wide screen keeps the story and phone side by side. */
+@media (min-width:601px) and (max-width:820px){
+  .story-sticky{
+    grid-template-columns:minmax(0,1fr) minmax(220px,300px);
+    align-content:center;
+    align-items:center;
+    gap:20px;
+    padding:76px 24px 18px;
+  }
+  .story h2{font-size:clamp(32px,5vw,42px)}
+  .story .body{font-size:17px}
+  .tabs{flex-direction:column;align-items:flex-start;gap:6px}
+  .phone{width:min(100%,calc((100vh - 105px) * 9 / 18.6));max-width:280px;min-width:0}
+}
+
+/* Leave the final heading and button a quiet area between the stickers. */
+@media (max-width:820px){
+  .final{padding:132px 24px 180px}
+  .final h2{font-size:clamp(38px,10vw,50px);z-index:2}
+  .final .sub,.final .btn{z-index:2}
+  .final .stk{width:48px;height:48px;padding:8px}
+  .final .stk:nth-child(1){left:8%!important;top:8%!important}
+  .final .stk:nth-child(2){left:78%!important;top:10%!important}
+  .final .stk:nth-child(3){left:8%!important;top:78%!important}
+  .final .stk:nth-child(4){left:78%!important;top:76%!important}
+  .final .stk:nth-child(5){left:43%!important;top:86%!important}
+  .final .stk:nth-child(6){left:44%!important;top:5%!important}
+}
+
+/* Testimonials drift gently around the introduction as the page scrolls. */
+.love{padding-inline:0;overflow:hidden}
+.love-intro{--love-shift:0;position:relative;isolation:isolate;display:grid;place-items:center;min-height:750px;padding:120px 22px;background:#f8f5f3}
+.love-heading{position:relative;z-index:2;max-width:700px;text-align:center}
+.love-heading .sub{color:var(--ink)}
+.love-read{display:inline-flex;margin-top:26px;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.love-floating{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.love-float{position:absolute;display:block;width:clamp(145px,20vw,290px);height:auto;border-radius:14px;box-shadow:0 15px 30px #242a4b25;opacity:.85;transform:translateY(calc(var(--love-shift) * var(--drift, 65px))) rotate(var(--angle,0deg));will-change:transform}
+.love-float-0{left:3%;top:6%;--angle:-6deg;--drift:90px}
+.love-float-1{right:3%;top:9%;--angle:5deg;--drift:-60px}
+.love-float-2{left:4%;top:36%;--angle:4deg;--drift:45px}
+.love-float-3{right:4%;top:38%;--angle:-5deg;--drift:90px}
+.love-float-4{left:7%;bottom:8%;--angle:-4deg;--drift:-75px}
+.love-float-5{right:8%;bottom:8%;--angle:5deg;--drift:65px}
+.love-float-6{left:31%;top:4%;width:14%;opacity:.45;--angle:3deg;--drift:55px}
+.love-float-7{right:30%;bottom:4%;width:14%;opacity:.45;--angle:-3deg;--drift:-45px}
+.love-grid{padding-inline:clamp(20px,5vw,60px);padding-bottom:100px;scroll-margin-top:85px}
+@media(max-width:820px){
+ .love-intro{min-height:680px;padding-block:220px}
+ .love-float{width:34%;opacity:.7}
+ .love-float-0,.love-float-1{top:5%}
+ .love-float-2,.love-float-3{top:auto;bottom:4%}
+ .love-float-4,.love-float-5,.love-float-6,.love-float-7{display:none}
+ .love-grid{padding-bottom:60px}
+}
+@media(prefers-reduced-motion:reduce){.love-float{transform:rotate(var(--angle,0deg));will-change:auto}}

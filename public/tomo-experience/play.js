@@ -60,11 +60,11 @@ function render(host){
        <p class="hand">psst, the stickers are for you</p>
        <h1>Hi, Tomo team</h1>
        <p class="lede">I made you a little desktop. I’d love to make the real thing with you.</p>
-       <div class="play-cta"><a class="cta" href="mailto:s.dpineros@gmail.com?subject=Hi%20from%20Tomo&body=Hi%20Sergio%2C%20let%E2%80%99s%20grab%20a%20coffee.">Grab a coffee with me ☕</a><a class="cta dark" href="https://sergiopineros.com" target="_blank" rel="noopener">sergiopineros.com</a></div>
+       <div class="play-cta"><a class="cta" href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noopener">Grab a coffee with me ☕</a><a class="cta dark" href="https://sergiopineros.com/me" target="_blank" rel="noopener">Portfolio</a></div>
      </div>
      <div class="play-tools"><button data-rain>Make it rain</button><button data-shake>Shake</button><button data-tday>Thanksgiving mode</button><button data-clear>Clear</button><span>click anywhere to drop a sticker · drag to throw</span></div>
     </div>
-    <footer class="play-foot"><span class="pf-brand">${T.svg({face:'love'})}<b>Tomo</b><i>×</i>Sergio</span><span>Made with Claude Code, a lot of SVG and gratitude.</span><button data-home>Back to start ↺</button></footer>
+    <footer class="play-foot"><span class="pf-brand">${T.svg({face:'love'})}<b>Tomo</b><i>×</i>Sergio</span><button data-home>Back to start ↺</button></footer>
   </div>`;
   box=root.querySelector('.play-box');bodies=[];size();
   ro=new ResizeObserver(size);ro.observe(box);
@@ -83,7 +83,6 @@ function render(host){
   cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(step);
 }
 const NOTES=`<p class="kicker">Idea 04</p><h3>The footer as a goodbye.</h3>
- <div class="note"><p><span class="tag tag-before">Before</span>A few interactive faces, all the same, not much to do.</p></div>
  <div class="note"><p><span class="tag tag-now">Now</span>A small sticker playground with new characters built from the same rules as the Brand Lab. Eyes follow your cursor; you can throw, stack and shake them.</p></div>
  <div class="note"><p><span class="tag tag-why">Why</span>The last thing you see is what you remember. For a product meant to feel like a friend, the goodbye should feel like one too.</p></div>`;
 DESK.register('play',{title:'04 · Say hi',sub:'a footer you want to touch',size:[1160,780],fill:true,notes:NOTES,render,onClose(){cancelAnimationFrame(raf);ro&&ro.disconnect()}});

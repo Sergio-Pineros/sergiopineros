@@ -38,3 +38,7 @@
   .play-tools button{height:36px}
   .play-foot{flex-wrap:wrap;gap:8px;padding:12px 14px 92px}.play-foot>span:nth-child(2){display:none}
 }
+.play-tools button{background:transparent;box-shadow:none;border-color:transparent;border-radius:8px}
+.play-tools button:hover{background:#ffffffc9}
+.play-tools button[data-tday]{background:transparent}
+.play-tools span{font-size:15px}
