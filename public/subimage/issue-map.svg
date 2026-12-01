@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" fill="none">
+  <defs>
+    <pattern id="grid" width="28" height="16" patternUnits="userSpaceOnUse">
+      <path d="m0 0 28 16m0-16L0 16" stroke="#76857f" stroke-opacity=".16" stroke-width=".7"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="edge"><ellipse cx="280" cy="172" rx="288" ry="168" fill="url(#fade)"/></mask>
+    <g id="tile" stroke="#25372e" stroke-linejoin="round" stroke-width="1.4">
+      <path d="m-52 0 52-30L52 0 0 30Z" fill="currentColor"/>
+      <path d="m-52 0 52 30v14L-52 14Z" fill="currentColor"/>
+      <path d="m0 30 52-30v14L0 44Z" fill="currentColor"/>
+      <path d="m-52 0 52 30v14L-52 14Z" fill="#172820" fill-opacity=".12"/>
+      <path d="m0 30 52-30v14L0 44Z" fill="#172820" fill-opacity=".25"/>
+    </g>
+  </defs>
+  <rect width="560" height="330" fill="url(#grid)" mask="url(#edge)"/>
+  <g stroke="#637969" stroke-linejoin="round" stroke-width="2" stroke-linecap="round">
+    <path d="m119 202 41 24 112-64m0 0 51 30 111-64"/>
+    <path d="m121 223 40 23 114-65m15-7 33 19 114-66" stroke-width="1" stroke-dasharray="2 5"/>
+  </g>
+  <g fill="#f8faf6" stroke="#637969" stroke-width="1.5">
+    <circle cx="160" cy="226" r="3.8"/><circle cx="323" cy="192" r="3.8"/>
+  </g>
+  <use href="#tile" transform="translate(117 191) scale(.89)" color="#f6a7d2"/>
+  <path d="m97 198 9-5 3-11 8 15 6-13 10-6" stroke="#6a284e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#tile" transform="translate(274 142) scale(1.25)" color="#a0b8ff"/>
+  <use href="#tile" transform="translate(274 121) scale(1.25)" color="#b0c6ff"/>
+  <use href="#tile" transform="translate(274 100) scale(1.25)" color="#c2d3ff"/>
+  <g stroke="#364b83" stroke-width="2" stroke-linejoin="round"><path d="m252 99 22-13 22 13-22 13Z"/><path d="m252 106 22 13 22-13"/></g>
+  <use href="#tile" transform="translate(435 111) scale(.89)" color="#98eba9"/>
+  <path d="m421 110 9 9 19-19" stroke="#275438" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#78847b" stroke-width="1"><path d="M117 151v-36h-13"/><path d="M274 209v37"/><path d="M435 68V42h-16"/></g>
+  <g fill="#26382c" font-family="Arial,Helvetica,sans-serif" font-size="17">
+    <text x="30" y="120">Base image</text><text x="274" y="268" text-anchor="middle">demo-backend</text><text x="410" y="47" text-anchor="end">Proposed fix</text>
+  </g>
+</svg>
