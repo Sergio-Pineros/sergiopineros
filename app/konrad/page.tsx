@@ -6,6 +6,7 @@ import "./konrad.css";
 const ROLE_URL =
   "https://www.konrad.com/careers/job/8214177003?gh_jid=8214177003";
 const EMAIL = "mailto:s.dpineros@gmail.com?subject=Konrad%20Group";
+const STUDIO = "https://sergioatelier.co/";
 
 export const metadata: Metadata = {
   title: "For Konrad | Sergio Piñeros",
@@ -74,7 +75,11 @@ export default function KonradPage() {
             <span>products</span>
             <span>clients ship.</span>
           </h1>
-          <p className="kd-hero-line">Product designer. Sergio &amp; Co.</p>
+          <p className="kd-hero-line">
+            <a href={STUDIO} target="_blank" rel="noreferrer">
+              Founder of Sergio &amp; Co.
+            </a>
+          </p>
           <div className="kd-hero-actions">
             <a className="kd-btn" href={EMAIL}>
               Write Sergio
@@ -83,25 +88,6 @@ export default function KonradPage() {
               The work
             </a>
           </div>
-        </div>
-        <div className="kd-hero-art" aria-hidden="true">
-          <figure className="kd-device kd-browser">
-            <div className="kd-chrome">
-              <i />
-              <i />
-              <i />
-              <span>savronmn.com</span>
-            </div>
-            <div className="kd-screen">
-              <Image
-                src="/projects/savron.webp"
-                alt=""
-                width={1360}
-                height={907}
-                priority
-              />
-            </div>
-          </figure>
         </div>
       </section>
 
@@ -129,7 +115,6 @@ export default function KonradPage() {
                   alt="SAVRON Barbershop and Lounge website"
                   width={1360}
                   height={907}
-                  priority
                 />
               </div>
             </figure>
@@ -327,7 +312,7 @@ export default function KonradPage() {
           <p>Independent application. Not affiliated with Konrad Group.</p>
         </div>
         <div className="kd-footer-links">
-          <a href="https://sergioatelier.co/" target="_blank" rel="noreferrer">
+          <a href={STUDIO} target="_blank" rel="noreferrer">
             Sergio &amp; Co.
           </a>
           <a href={ROLE_URL} target="_blank" rel="noreferrer">

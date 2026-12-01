@@ -146,7 +146,7 @@ html:has(.kd-page) body {
   padding: clamp(36px, 6vw, 72px) clamp(20px, 5vw, 56px) clamp(48px, 7vw, 88px);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
 }
@@ -170,15 +170,7 @@ html:has(.kd-page) body {
 .kd-hero-copy {
   position: relative;
   z-index: 1;
-}
-
-.kd-hero-art {
-  position: relative;
-  z-index: 1;
-}
-
-.kd-hero-art .kd-device {
-  transform: rotate(-1.5deg);
+  max-width: 720px;
 }
 
 .kd-hero h1 {
@@ -201,6 +193,12 @@ html:has(.kd-page) body {
   margin-top: 22px;
   color: var(--kd-muted);
   font-size: 16px;
+}
+
+.kd-hero-line a {
+  color: var(--kd-ink);
+  border-bottom: 1px solid var(--kd-blue);
+  padding-bottom: 2px;
 }
 
 .kd-hero-actions {
@@ -800,14 +798,13 @@ html:has(.kd-page) body {
     transition: transform 280ms var(--kd-ease);
   }
 
-  .kd-hero-art .kd-device:hover,
+  .kd-hero-line a:hover {
+    color: var(--kd-blue);
+  }
+
   .kd-project:hover .kd-savron-site,
   .kd-project:hover .kd-nxt-board {
     transform: translateY(-6px);
-  }
-
-  .kd-hero-art .kd-device:hover {
-    transform: rotate(-1.5deg) translateY(-6px);
   }
 
   .kd-project:hover .kd-savron-crm {
@@ -825,12 +822,7 @@ html:has(.kd-page) body {
 
 @media (max-width: 960px) {
   .kd-hero {
-    grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .kd-hero-art .kd-device {
-    transform: none;
   }
 
   .kd-project,

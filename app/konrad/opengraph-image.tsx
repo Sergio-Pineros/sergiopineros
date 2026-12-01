@@ -64,7 +64,7 @@ export default function Image() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", color: "#8D9499", fontSize: 22 }}>
-          <span>Sergio & Co. · SAVRON · NxtSeat</span>
+          <span>Founder of Sergio & Co.</span>
           <span style={{ color: "#429FDD" }}>sergiopineros.com/konrad</span>
         </div>
       </div>
