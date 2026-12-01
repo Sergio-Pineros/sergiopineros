@@ -206,3 +206,32 @@ body.notes-on .noted{outline:3px dashed rgba(23,21,26,.55);outline-offset:10px;b
 @media (max-width:360px){
   .phone{height:60vh}
 }
+
+/* A tablet's wide screen keeps the story and phone side by side. */
+@media (min-width:601px) and (max-width:820px){
+  .story-sticky{
+    grid-template-columns:minmax(0,1fr) minmax(220px,300px);
+    align-content:center;
+    align-items:center;
+    gap:20px;
+    padding:76px 24px 18px;
+  }
+  .story h2{font-size:clamp(32px,5vw,42px)}
+  .story .body{font-size:17px}
+  .tabs{flex-direction:column;align-items:flex-start;gap:6px}
+  .phone{width:min(100%,calc((100vh - 105px) * 9 / 18.6));max-width:280px;min-width:0}
+}
+
+/* Leave the final heading and button a quiet area between the stickers. */
+@media (max-width:820px){
+  .final{padding:132px 24px 180px}
+  .final h2{font-size:clamp(38px,10vw,50px);z-index:2}
+  .final .sub,.final .btn{z-index:2}
+  .final .stk{width:48px;height:48px;padding:8px}
+  .final .stk:nth-child(1){left:8%!important;top:8%!important}
+  .final .stk:nth-child(2){left:78%!important;top:10%!important}
+  .final .stk:nth-child(3){left:8%!important;top:78%!important}
+  .final .stk:nth-child(4){left:78%!important;top:76%!important}
+  .final .stk:nth-child(5){left:43%!important;top:86%!important}
+  .final .stk:nth-child(6){left:44%!important;top:5%!important}
+}
