@@ -151,3 +151,43 @@ body{margin:0}
     @keyframes oa-scroll-reveal { from { opacity:.65; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
   }
 }
+
+
+/* Keep the artwork intact and give the studies a clearer visual hierarchy. */
+.oa-brand { display:inline-flex; align-items:center; flex:none; }
+.oa-brand img { display:block; width:145px; height:auto; }
+.oa-topbar { padding-block:22px; }
+.oa-intro { padding:clamp(70px,10vw,140px) 0 clamp(52px,7vw,96px); }
+.oa-intro::before { display:none; }
+.oa-intro h1 { max-width:14ch; }
+.oa-layout { background:transparent; border:0; padding:0; gap:clamp(24px,4vw,60px); }
+.oa-menu { padding:16px 0; }
+.oa-menu-title { margin:0 0 20px; color:#f7f7f7; }
+#root .oa-tab { border-radius:14px; padding:16px; }
+#root .oa-tab[aria-selected="true"] { background:#222124; border-color:#413c43; }
+.oa-tab-title { font-size:clamp(1.2rem,1.55vw,1.5rem); }
+.oa-tab-subtitle { font-size:16px; color:#dedee2; }
+.oa-stage { background:#171719; border:1px solid #343438; border-radius:20px; padding:clamp(18px,2vw,28px); }
+.oa-stage-header { margin-bottom:20px; gap:18px; }
+.oa-stage-title h2 { font-size:clamp(1.6rem,2.2vw,2.2rem); }
+.oa-stage-title p { max-width:42rem; }
+.oa-demo,.oa-notes { background:#202023; border:0; border-radius:16px; padding:clamp(18px,2vw,26px); }
+.oa-demo .oa-preview { margin:0 auto 16px; max-width:min(100%, 680px); }
+.oa-demo .oa-preview > div { height:auto; width:100%; aspect-ratio:2 / 1; }
+.oa-demo .oa-preview img { width:100%; height:100%; object-fit:contain; object-position:center; animation:none!important; transform:none!important; }
+.oa-notes img { width:100%; max-width:680px; height:auto; max-height:none; aspect-ratio:auto; object-fit:contain; }
+.oa-demo button.bg-ink { color:#fff; }
+.oa-footer { border-top:1px solid #303033; margin-top:48px; }
+@media(max-width:900px) {
+  .oa-layout { gap:20px; }
+  .oa-menu { padding:0; }
+  .oa-menu-title { margin:0 0 12px; }
+}
+@media(max-width:540px) {
+  .oa-brand img { width:120px; }
+  .oa-intro { padding-block:55px; }
+  .oa-layout { padding:0; }
+  .oa-stage { padding:16px; }
+  .oa-demo,.oa-notes { padding:16px; }
+  .oa-demo .oa-preview > div { aspect-ratio:2 / 1; height:auto; }
+}
