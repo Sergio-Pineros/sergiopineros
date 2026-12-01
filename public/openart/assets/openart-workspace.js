@@ -35,7 +35,7 @@ export function createOpenArtWorkspace(React, demos) {
       h("a",{className:"oa-skip",href:"#studies"},"Skip to the prototypes"),
       h("header",{className:"oa-hero"},
         h("div",{className:"oa-topbar"},
-          h("a",{className:"oa-signature",href:"https://www.sergiopineros.com"},"Sergio Piñeros"),
+          h("a",{className:"oa-brand",href:"https://openart.ai/",target:"_blank",rel:"noopener noreferrer","aria-label":"OpenArt"},h("img",{src:"https://openart.ai/pageforge-assets/shared/images/logo_2x.webp",alt:"OpenArt",width:154,height:32})),
           h("nav",{"aria-label":"Portfolio links"},h("a",{href:"https://www.sergiopineros.com"},"Portfolio"),h("a",{href:"https://www.linkedin.com/in/sergio-pineros-c/"},"LinkedIn"))),
         h("div",{className:"oa-intro"},
           h("p",{className:"oa-kicker"},"Independent product design study"),
