@@ -70,7 +70,8 @@ export default function KonradPage() {
             Associate UI/UX Designer <i /> New York
           </p>
           <h1 id="kd-title">
-            I design products
+            <span>I design</span>
+            <span>products</span>
             <span>clients ship.</span>
           </h1>
           <p className="kd-hero-line">Product designer. Sergio &amp; Co.</p>
@@ -268,22 +269,35 @@ export default function KonradPage() {
 
           <div className="kd-stage kd-stage-ui">
             <p className="kd-stage-label">Visual interface</p>
-            <figure className="kd-device kd-phone kd-hearth-phone">
-              <div className="kd-phone-notch" aria-hidden="true" />
-              <div className="kd-screen kd-hearth" aria-hidden="true">
-                <header>
-                  <b>HEARTH</b>
-                  <span>Pass</span>
-                </header>
-                <p>Thursday · 7:30</p>
-                <h3>Floor class</h3>
-                <div className="kd-hearth-pass">
-                  <span>Member</span>
-                  <strong>A. Rios</strong>
+            <div className="kd-ui-row">
+              <figure className="kd-device kd-phone kd-hearth-phone">
+                <div className="kd-phone-notch" aria-hidden="true" />
+                <div className="kd-screen kd-hearth" aria-hidden="true">
+                  <header>
+                    <b>HEARTH</b>
+                    <span>Pass</span>
+                  </header>
+                  <p>Thursday · 7:30</p>
+                  <h3>Floor class</h3>
+                  <div className="kd-hearth-pass">
+                    <span>Member</span>
+                    <strong>A. Rios</strong>
+                  </div>
+                  <div className="kd-hearth-cta">Book again</div>
                 </div>
-                <div className="kd-hearth-cta">Book again</div>
-              </div>
-            </figure>
+              </figure>
+              <ul className="kd-ui-notes">
+                <li>
+                  <span>01</span> Next visit
+                </li>
+                <li>
+                  <span>02</span> Digital pass
+                </li>
+                <li>
+                  <span>03</span> Book again
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
         <p className="kd-caption">Speculative exercise. Not a Konrad project. Sample names only.</p>

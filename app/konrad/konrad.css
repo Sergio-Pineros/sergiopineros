@@ -187,11 +187,13 @@ html:has(.kd-page) body {
   letter-spacing: -0.06em;
   line-height: 0.94;
   margin-top: 22px;
-  max-width: 12ch;
 }
 
 .kd-hero h1 span {
   display: block;
+}
+
+.kd-hero h1 span:last-child {
   color: #d7dde1;
 }
 
@@ -343,6 +345,7 @@ html:has(.kd-page) body {
 
 .kd-nxt-stage {
   min-height: 360px;
+  padding-bottom: 28px;
 }
 
 .kd-nxt-board {
@@ -479,9 +482,7 @@ html:has(.kd-page) body {
 }
 
 .kd-nxt-stage .kd-caption {
-  position: absolute;
-  left: 0;
-  bottom: -8px;
+  margin-top: 16px;
 }
 
 .kd-concept {
@@ -516,7 +517,6 @@ html:has(.kd-page) body {
   background: #0b0e0f;
   border-radius: 16px;
   overflow: hidden;
-  min-height: 360px;
 }
 
 .kd-board > input {
@@ -566,7 +566,7 @@ html:has(.kd-page) body {
 .kd-stage {
   display: none;
   padding: clamp(24px, 4vw, 40px);
-  min-height: 280px;
+  min-height: 220px;
 }
 
 .kd-board:has(#kd-brief:checked) .kd-stage-brief,
@@ -646,7 +646,36 @@ html:has(.kd-page) body {
 }
 
 .kd-stage-ui {
-  justify-items: start;
+  justify-items: stretch;
+}
+
+.kd-ui-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.kd-ui-notes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.kd-ui-notes li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.kd-ui-notes span {
+  color: var(--kd-blue);
+  font-size: 12px;
+  letter-spacing: 0.14em;
 }
 
 .kd-hearth-phone {
