@@ -145,6 +145,9 @@ export default function PrelimPage() {
       <header className="pr-top">
         <Link href="/">Sergio Piñeros</Link>
         <p>How I would design Prelim’s account opening.</p>
+        <a className="pr-studio" href="https://sergioatelier.co/" target="_blank" rel="noreferrer">
+          Founder of Sergio &amp; Co.
+        </a>
       </header>
 
       <section className="pr-block">
@@ -160,6 +163,16 @@ export default function PrelimPage() {
       <section className="pr-block">
         <h2>Application builder</h2>
         <Builder />
+      </section>
+
+      <section className="pr-work">
+        <h2>Work</h2>
+        <a href="https://savronmn.com" target="_blank" rel="noreferrer">
+          SAVRON
+        </a>
+        <a href="https://nxtseat.co" target="_blank" rel="noreferrer">
+          NxtSeat
+        </a>
       </section>
 
       <footer className="pr-foot">
