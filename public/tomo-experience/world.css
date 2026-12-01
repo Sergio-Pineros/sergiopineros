@@ -108,3 +108,20 @@
 .ev{background:transparent;color:#1768bf;border-radius:8px;padding:7px 8px;text-align:left}
 .ev:first-child{background:#e9f3ff;font-weight:700}
 .ev:hover{background:#e9f3ff;transform:none}
+
+/* Softer, more legible world customization. */
+.ctl{padding:16px}
+.ctl-row{padding:13px 0;margin:0;border-top:1px solid var(--line)}
+.ctl-row h4{font-size:14px;gap:9px;margin-bottom:10px}
+.ctl-row h4 span{font-variant-numeric:tabular-nums;color:#777a92}
+.swatches{gap:10px;padding:3px}
+.sw{width:32px;height:32px;border:2px solid #fff;box-shadow:0 2px 6px #242a4b20,inset 0 0 0 1px #242a4b16}
+.sw.on{box-shadow:0 0 0 2px var(--ink),0 3px 8px #242a4b24}
+.ctl .chips{gap:4px}
+.ctl .chip{min-height:34px;height:auto;padding:7px 10px;border:1px solid transparent;border-radius:10px}
+.ctl .chip.on{background:#e2e5fb;border-color:#b4b9e5;color:var(--ink)}
+.ctl .chip.on:hover:not(:disabled){background:#d5dbfa;color:var(--ink)}
+.ctl .seg{background:#eeedf4;padding:4px;border-radius:12px}
+.ctl .seg .chip.on{background:#fff;border-color:#fff;box-shadow:0 2px 6px #242a4b17}
+.ctl .bdot{width:16px;height:16px;flex:none;box-shadow:inset 0 1px 3px #fff9,0 1px 3px #242a4b30}
+@media(max-width:520px){.ctl{padding:12px 14px 28px}.ctl .seg{grid-template-columns:repeat(3,minmax(0,1fr))}.ctl .seg .chip{min-height:42px;justify-content:center;text-align:center;font-size:12px}}

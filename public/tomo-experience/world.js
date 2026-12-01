@@ -49,12 +49,16 @@ function island(id,cx,cy,rx,ry,biomeKey,label,inner){
   for(let i=0;i<3;i++){const a=r()*Math.PI*2;deco+=rock((cx+Math.cos(a)*rx*.86).toFixed(1),(cy+Math.sin(a)*ry*.8).toFixed(1),.6+r()*.5)}
   const sel=st.layout==='areas'&&st.selected===id;
   return `<g class="isle" data-isle="${id}" style="animation-delay:${-r()*5}s" filter="url(#clayShadow)">
+   <defs>
+     <linearGradient id="island-side-${id}" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${b.lip}"/><stop offset=".55" stop-color="${b.under}"/><stop offset="1" stop-color="${b.under2}"/></linearGradient>
+     <radialGradient id="island-top-${id}" cx=".35" cy=".2" r=".85"><stop stop-color="${b.top2}"/><stop offset=".72" stop-color="${b.top}"/><stop offset="1" stop-color="${b.lip}"/></radialGradient>
+   </defs>
    <ellipse cx="${cx}" cy="${cy+ry+dep+38}" rx="${rx*.55}" ry="${ry*.18}" fill="#0b1a3a" opacity=".08"/>
-   <path class="ground" data-isle="${id}" d="M${cx-rx} ${cy+t*.5}C${cx-rx*.86} ${cy+ry+dep*.5} ${cx-rx*.35} ${cy+ry+dep} ${cx+rx*.04} ${cy+ry+dep*1.04}C${cx+rx*.42} ${cy+ry+dep*.94} ${cx+rx*.9} ${cy+ry+dep*.42} ${cx+rx} ${cy+t*.5}Z" fill="${b.under}"/>
+   <path class="ground" data-isle="${id}" d="M${cx-rx} ${cy+t*.5}C${cx-rx*.86} ${cy+ry+dep*.5} ${cx-rx*.35} ${cy+ry+dep} ${cx+rx*.04} ${cy+ry+dep*1.04}C${cx+rx*.42} ${cy+ry+dep*.94} ${cx+rx*.9} ${cy+ry+dep*.42} ${cx+rx} ${cy+t*.5}Z" fill="url(#island-side-${id})"/>
    <path d="M${cx-rx*.55} ${cy+ry*.9}C${cx-rx*.4} ${cy+ry+dep*.6} ${cx-rx*.1} ${cy+ry+dep*.85} ${cx+rx*.05} ${cy+ry+dep*.95}C${cx+rx*.2} ${cy+ry+dep*.6} ${cx+rx*.45} ${cy+ry+dep*.35} ${cx+rx*.6} ${cy+ry*.85}Z" fill="${b.under2}" opacity=".7"/>
    <path d="M${cx-rx*.2} ${cy+ry+dep*.7}l-4 22M${cx+rx*.25} ${cy+ry+dep*.5}l3 18" stroke="${b.under2}" stroke-width="3" stroke-linecap="round"/>
    <path class="ground" data-isle="${id}" d="M${cx-rx} ${cy}A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}L${cx+rx} ${cy+t}A${rx} ${ry} 0 0 1 ${cx-rx} ${cy+t}Z" fill="${b.lip}"/>
-   <ellipse class="ground" data-isle="${id}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${b.top}"/>
+   <ellipse class="ground" data-isle="${id}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#island-top-${id})"/>
    <ellipse cx="${cx-rx*.08}" cy="${cy-ry*.12}" rx="${rx*.78}" ry="${ry*.66}" fill="${b.top2}" opacity=".55" pointer-events="none"/>
    <ellipse cx="${cx-rx*.22}" cy="${cy-ry*.32}" rx="${rx*.48}" ry="${ry*.22}" fill="#fff" opacity=".18" pointer-events="none"/>
    ${sel?`<ellipse cx="${cx}" cy="${cy}" rx="${rx+8}" ry="${ry+6}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" class="sel-ring"/>`:''}
@@ -180,13 +184,13 @@ function scene(){
     ${st.layout==='wall'?'':clouds()}${body}</svg>`}
 
 /* ---------- UI ---------- */
-const chip=(group,val,label,on,extra='')=>`<button class="chip ${on?'on':''}" data-${group}="${val}" ${extra}>${label}</button>`;
+const chip=(group,val,label,on,extra='')=>`<button class="chip ${on?'on':''}" data-${group}="${val}" ${group==='hide-amounts'?'':`aria-pressed="${Boolean(on)}"`} ${extra}>${label}</button>`;
 function controls(){const tgt=st.layout==='one'?'one':st.selected;
   return `<div class="ctl">
     <div class="ctl-row"><h4><span>1</span>How do you want to see your life?</h4>
       <div class="seg">${chip('layout','one','<b>🏝️</b> One island',st.layout==='one')}${chip('layout','areas','<b>🏝️🏝️</b> One per area',st.layout==='areas')}${chip('layout','wall','<b>🏅</b> Medal wall',st.layout==='wall')}</div></div>
     <div class="ctl-row"><h4><span>2</span>Background</h4>
-      <div class="swatches">${Object.entries(WALLS).map(([k,c])=>`<button class="sw ${st.wall===k?'on':''}" data-wall="${k}" style="--c:${c}" aria-label="${k} background" title="${k}"></button>`).join('')}</div></div>
+      <div class="swatches">${Object.entries(WALLS).map(([k,c])=>`<button class="sw ${st.wall===k?'on':''}" data-wall="${k}" style="--c:${c}" aria-pressed="${st.wall===k}" aria-label="${k} background" title="${k}"></button>`).join('')}</div></div>
     <div class="ctl-row ${st.layout==='wall'?'off':''}"><h4><span>3</span>Biome </h4>
       <div class="chips">${Object.entries(BIOMES).map(([k,b])=>chip('biome',k,`<i class="bdot" style="--a:${b.top};--b:${b.lip}"></i>${b.name}`,st.biomes[tgt]===k,st.layout==='wall'?'disabled':'')).join('')}</div></div>
     <div class="ctl-row"><h4><span>4</span>Show money as</h4>
@@ -270,7 +274,7 @@ const NOTES=`<p class="kicker">Idea 01</p><h3>Your progress, as a place.</h3>
 // Use the same Health island and Monty illustration as the interactive world.
 window.renderMontyIntro=()=>`<svg class="intro-island-svg" viewBox="0 0 600 400" role="img" aria-label="Monty's island">
   <defs><filter id="clayShadow" x="-25%" y="-30%" width="150%" height="170%"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#304365" flood-opacity=".18"/></filter></defs>
-  ${island('intro',300,210,235,85,'meadow','',`<g transform="translate(300 215) scale(1.55)">${plant(-95,-2,24)}${runPath()}</g>`)}
+  ${island('intro',300,210,235,85,'meadow','',`<g transform="translate(300 215) scale(1.55)">${plant(-95,-2,24)}</g>`)}
 </svg>`;
 
 DESK.register('world',{title:'01 · My Tomo World',sub:'your progress, as a place',size:[1260,800],fill:true,notes:NOTES,render(b){root=b;render()}});
