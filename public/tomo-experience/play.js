@@ -56,12 +56,13 @@ function rain(n=12){for(let i=0;i<n;i++)setTimeout(()=>{if(box.isConnected)spawn
 function render(host){
   root=host;
   root.innerHTML=`<div class="play">
-    <div class="play-box" aria-label="Sticker playground"><div class="play-msg">
+    <div class="play-field"><div class="play-msg">
        <p class="hand">psst, the stickers are for you</p>
        <h1>Hi, Tomo team</h1>
        <p class="lede">I made you a little desktop. I’d love to make the real thing with you.</p>
        <div class="play-cta"><a class="cta" href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noopener">Grab a coffee with me ☕</a><a class="cta dark" href="https://sergiopineros.com/me" target="_blank" rel="noopener">Portfolio</a></div>
      </div>
+     <div class="play-box" aria-label="Sticker playground"></div>
      <div class="play-tools"><button data-rain>Make it rain</button><button data-shake>Shake</button><button data-tday>Thanksgiving mode</button><button data-clear>Clear</button><span>click anywhere to drop a sticker · drag to throw</span></div>
     </div>
     <footer class="play-foot"><span class="pf-brand">${T.svg({face:'love'})}<b>Tomo</b><i>×</i>Sergio</span><button data-home>Back to start ↺</button></footer>

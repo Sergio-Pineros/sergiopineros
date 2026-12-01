@@ -1,7 +1,8 @@
 /* 04 · Say hi */
 .play{display:flex;flex-direction:column;height:100%;background:var(--sky)}
-.play-box{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:crosshair;
+.play-field{flex:1;position:relative;min-height:0;display:flex;flex-direction:column;overflow:hidden;
   background:radial-gradient(circle at 50% 118%,#fff2b0 0,transparent 54%),linear-gradient(#d9eefc,#edf6fd 68%,#fff7d7)}
+.play-box{flex:1;position:relative;min-height:0;overflow:hidden;touch-action:none;cursor:crosshair}
 .play-box.shook{animation:pShake .45s}
 @keyframes pShake{20%{translate:-8px 3px}40%{translate:7px -4px}60%{translate:-5px 2px}80%{translate:3px 0}}
 .play-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 88px;pointer-events:none;z-index:4}
@@ -30,13 +31,14 @@
 .play-foot button{margin-left:auto;background:none;border:1px solid #4a444f;color:#fff;border-radius:99px;height:30px;padding:0 12px;font:600 12.5px var(--ui);cursor:pointer}
 @media (max-width:760px){
   .play{height:auto;min-height:100%}
-  .play-box{height:calc(100dvh - 162px);min-height:600px;flex:none}
-  .play-msg{justify-content:flex-start;padding:34px 18px 120px}
+  .play-field{min-height:0}
+  .play-box{min-height:130px}
+  .play-msg{position:relative;justify-content:flex-start;padding:24px 18px 10px;flex:none}
   .play-msg h1{font-size:clamp(35px,11vw,48px)}
   .play-msg .lede{font-size:15.5px}
-  .play-tools{right:12px;left:12px;bottom:24px}.play-tools span{display:none}
+  .play-tools{position:static;justify-content:center;padding:6px}.play-tools span{display:none}
   .play-tools button{height:36px}
-  .play-foot{flex-wrap:wrap;gap:8px;padding:12px 14px 92px}.play-foot>span:nth-child(2){display:none}
+  .play-foot{flex-wrap:wrap;gap:8px;padding:12px 14px max(12px,env(safe-area-inset-bottom))}.play-foot>span:nth-child(2){display:none}
 }
 .play-tools button{background:transparent;box-shadow:none;border-color:transparent;border-radius:8px}
 .play-tools button:hover{background:#ffffffc9}
