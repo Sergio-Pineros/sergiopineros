@@ -33,13 +33,13 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontSize: 72,
+              fontSize: 52,
               fontWeight: 500,
               lineHeight: 1.05,
               letterSpacing: "-0.04em",
             }}
           >
-            A study of account opening.
+            How I would design Prelim’s account opening.
           </div>
           <div
             style={{
