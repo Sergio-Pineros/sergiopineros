@@ -156,6 +156,7 @@ function boot(){
     open('readme',$('.icon[data-open="readme"]'));
     $('.win-dot',win)?.focus({preventScroll:true});
   };
+  $('.intro-island',intro).innerHTML=window.renderMontyIntro();
   intro.hidden=false;
   skip.addEventListener('click',finish,{once:true});
   const timer=setTimeout(finish,5200);

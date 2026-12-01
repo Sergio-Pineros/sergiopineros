@@ -267,5 +267,11 @@ const NOTES=`<p class="kicker">Idea 01</p><h3>Your progress, as a place.</h3>
  <div class="note"><b>What would scale</b><p>Each object is a trigger (what you text), a state (grows, waits, completes) and a visual rule. That's what Tomo could generate for any life.</p></div>
  <div class="note"><b>Real vs. imagined</b><p>Tomo already sends reminders, checks in, connects to calendars and joins group chats. The island is my design concept. Its numbers and money lakes are fictional.</p></div>`;
 
+// Use the same Health island and Monty illustration as the interactive world.
+window.renderMontyIntro=()=>`<svg class="intro-island-svg" viewBox="0 0 600 400" role="img" aria-label="Monty's island">
+  <defs><filter id="clayShadow" x="-25%" y="-30%" width="150%" height="170%"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#304365" flood-opacity=".18"/></filter></defs>
+  ${island('intro',300,210,235,85,'meadow','',`<g transform="translate(300 215) scale(1.55)">${plant(-95,-2,24)}${runPath()}</g>`)}
+</svg>`;
+
 DESK.register('world',{title:'01 · My Tomo World',sub:'your progress, as a place',size:[1260,800],fill:true,notes:NOTES,render(b){root=b;render()}});
 })();
