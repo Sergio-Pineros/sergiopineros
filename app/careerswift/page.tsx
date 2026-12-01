@@ -6,6 +6,7 @@ import "./careerswift.css";
 const title = "Role Fit, a Careerswift concept by Sergio Piñeros";
 const description =
   "Independent product design concept for Careerswift. Sergio Piñeros, product designer.";
+const STUDIO = "https://sergioatelier.co/";
 
 export const metadata: Metadata = {
   title,
@@ -44,7 +45,11 @@ export default function CareerswiftPage() {
         <div>
           <span>Who</span>
           <strong>Sergio Piñeros</strong>
-          <p>Product designer, about 1 year</p>
+          <p>
+            <a href={STUDIO} target="_blank" rel="noreferrer">
+              Founder of Sergio &amp; Co.
+            </a>
+          </p>
         </div>
         <div>
           <span>What</span>
@@ -52,15 +57,16 @@ export default function CareerswiftPage() {
           <p>A Careerswift workspace concept</p>
         </div>
         <div>
-          <span>Why</span>
-          <strong>SAVRON and NxtSeat</strong>
-          <p>Shipped operator SaaS</p>
+          <span>Role</span>
+          <strong>Product designer</strong>
+          <p>UX and UI, US remote</p>
         </div>
       </section>
 
       <RoleFit />
 
-      <footer className="cs-end">
+      <section className="cs-work" aria-label="Client products">
+        <p className="cs-work-kicker">Client products</p>
         <div className="cs-why">
           <a href="https://savronmn.com" target="_blank" rel="noreferrer">
             <b>SAVRON</b>
@@ -68,12 +74,16 @@ export default function CareerswiftPage() {
           </a>
           <a href="https://nxtseat.co" target="_blank" rel="noreferrer">
             <b>NxtSeat</b>
-            <span>Booking SaaS for barbers.</span>
+            <span>Booking software for barbers.</span>
           </a>
         </div>
+      </section>
+
+      <footer className="cs-end">
         <nav className="cs-cta" aria-label="Contact">
           <a href="mailto:s.dpineros@gmail.com?subject=Careerswift%20%7C%20Sergio%20Pi%C3%B1eros">Email</a>
           <a className="cs-quiet" href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="cs-quiet" href={STUDIO} target="_blank" rel="noreferrer">Sergio &amp; Co.</a>
           <a className="cs-quiet" href="https://jobs.ashbyhq.com/careerswift.ai/48766185-a27a-4bac-8116-db060aaea5bb" target="_blank" rel="noreferrer">The role</a>
         </nav>
         <p className="cs-fine">Not affiliated with Careerswift. Independent concept by Sergio Piñeros.</p>
