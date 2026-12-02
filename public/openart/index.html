@@ -1,27 +1,56 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/openart/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Three interactive product design studies by Sergio Piñeros."
-    />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Three moments I'd design at OpenArt — Sergio Piñeros</title>
-    <script type="module" crossorigin src="/openart/assets/index-DfJ1Jial.js?v=studio2"></script>
-    <link rel="stylesheet" crossorigin href="/openart/assets/index-BfdcSNfx.css">
-  
-    <link rel="stylesheet" href="/openart/assets/openart-workspace.css?v=3">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151418">
+  <title>Cardboard Orbit · An OpenArt design study by Sergio Piñeros</title>
+  <meta name="description" content="Direct a three-scene short with Sergio Piñeros’s interactive OpenArt design study. Choose the look, shape the cut, and keep the cast consistent.">
+  <meta property="og:title" content="Cardboard Orbit · Sergio Piñeros for OpenArt">
+  <meta property="og:description" content="A little rocket movie you can direct. A hands-on product design study by Sergio Piñeros.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sergiopineros.com/openart">
+  <meta property="og:image" content="https://www.sergiopineros.com/openart/images/scene-launch.webp">
+  <meta property="og:image:alt" content="Linn cheers as a cardboard rocket lifts off in her backyard.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/openart/favicon.svg">
+  <link rel="stylesheet" href="/openart/assets/orbit.css?v=1">
+  <script type="module" src="/openart/assets/orbit.js?v=1"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="blue-hour" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".74 .08 .04 0 .005  .05 .76 .06 0 .005  .08 .15 .83 0 .045  0 0 0 1 0"/></filter></defs></svg>
+  <a class="skip" href="#studies">Skip to the studio</a>
+  <header class="mast wrap">
+    <a href="https://openart.ai/" aria-label="OpenArt" class="brand"><img src="/openart/images/openart-wordmark.webp" width="136" height="30" alt="OpenArt"></a>
+    <span class="mast-rule" aria-hidden="true"></span><span class="mast-label">Product design study</span>
+    <a class="author" href="/">Sergio Piñeros</a>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="project-title">
+      <h1 id="project-title">Cardboard <span>Orbit<span class="period">.</span></span></h1>
+      <div class="pitch"><p>A kid builds a rocket. You direct the film.</p><p>I designed three controls for OpenArt that put the look, the cut, and the cast in a creator’s hands.</p></div>
+    </section>
+    <section id="studies" class="studio wrap" aria-label="Interactive film studio">
+      <div class="rail" role="tablist" aria-label="Studio tools">
+        <button id="tab-first" role="tab" aria-controls="panel" aria-selected="true" data-tab="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM7 3v3m10-3v3M3 10h18"/></svg>First frame</button>
+        <button id="tab-frame" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7v14H3zM14 5h7v9h-7zM14 18h7"/></svg>Shot plan</button>
+        <button id="tab-cast" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="cast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3"/><path d="M3 20c0-4 3-6 7-6 1 0 2 0 3 .5m2 2 2 2 4-5"/></svg>Cast lock</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="tab-first">
+        <div class="desk">
+          <div class="monitor">
+            <div id="viewer" class="viewer"><img class="picture" width="1280" height="720" src="/openart/images/scene-kitchen.webp" alt="Linn tapes a fin onto her cardboard rocket at the kitchen table." fetchpriority="high"></div>
+            <div id="transport" class="transport"></div>
+          </div>
+          <div class="inspector" id="inspector"></div>
+        </div>
+        <div class="strip" id="strip" role="group" aria-label="Select a storyboard scene"></div>
+        <div id="notes" class="notes"></div>
+      </div>
+      <noscript><p>Enable JavaScript to compare looks, edit the storyboard, and play your cut.</p></noscript>
+      <div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
+    </section>
+  </main>
+  <footer class="wrap foot"><div><strong>Sergio Piñeros</strong><span>Product designer · San Francisco</span></div><nav aria-label="More from Sergio"><a href="/">Portfolio</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn</a></nav></footer>
+</body>
 </html>
