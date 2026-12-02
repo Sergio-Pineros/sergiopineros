@@ -1530,20 +1530,266 @@ html:has(.om-page) body {
   }
 }
 
-@media (max-width: 429px) {
-  .om-bezel {
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
+@media (max-width: 1023px) {
+  .om-page {
+    --om-section: 48px;
   }
 
-  .om-island {
+  .om-wrap {
+    width: min(1240px, calc(100% - 40px));
+  }
+
+  .om-top-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 16px;
+    align-items: center;
+    min-height: 0;
+    padding-block: 8px;
+  }
+
+  .om-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .om-concept {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .om-studio {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: fit-content;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .om-spacer {
     display: none;
   }
 
+  .om-field {
+    display: none;
+  }
+
+  .om-hero {
+    display: block;
+    min-height: 0;
+    padding-top: 24px;
+    padding-bottom: 8px;
+  }
+
+  .om-hero-copy,
+  .om-block > .om-wrap:not(.om-screen-layout),
+  .om-screen-copy,
+  .om-product-copy,
+  .om-about .om-wrap,
+  .om-site-card {
+    gap: 16px;
+  }
+
+  .om-h1 {
+    font-size: clamp(32px, 0.8rem + 6vw, 44px);
+    line-height: 1.05;
+    text-wrap: balance;
+    max-width: 12em;
+  }
+
+  .om-block h2 {
+    font-size: clamp(28px, 1rem + 2.4vw, 40px);
+    line-height: 1.15;
+    text-wrap: balance;
+    max-width: 14em;
+  }
+
+  .om-lead,
+  .om-live {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .om-byline a {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    margin-top: 0;
+    font-size: 16px;
+    vertical-align: baseline;
+  }
+
+  .om-note,
+  .om-note-hero,
+  .om-fine {
+    max-width: none;
+  }
+
+  .om-actions,
+  .om-foot-links {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+  }
+
+  .om-screen-layout {
+    gap: 16px;
+  }
+
+  .om-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-block: 0;
+  }
+
+  .om-page .om-pills button {
+    width: 100%;
+    padding: 0 8px;
+  }
+
+  .om-phone-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .om-device {
+    width: 100%;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
   .om-screen {
-    border: 1px solid var(--om-border);
-    border-radius: 20px;
+    height: min(78svh, 640px);
+  }
+
+  .om-scroll .om-seg {
+    padding: 4px;
+    border-radius: var(--om-r-pill);
+    background: #efe8dc;
+    gap: 4px;
+  }
+
+  .om-scroll .om-seg button {
+    background: transparent;
+    box-shadow: none;
+    white-space: nowrap;
+    padding-inline: 8px;
+  }
+
+  .om-scroll .om-seg button[aria-selected="true"] {
+    background: #fff;
+    box-shadow: var(--om-shadow-soft);
+  }
+
+  .om-legend {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .om-legend li {
+    justify-content: space-between;
+  }
+
+  .om-page .om-marker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 8px;
+    row-gap: 6px;
+  }
+
+  .om-m-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .om-m-val {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .om-tag {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .om-track {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .om-site-card {
+    margin-top: 16px;
+    padding: 20px 16px;
+  }
+
+  .om-site-card .om-seg button {
+    padding-inline: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .om-slider {
+    width: 100%;
+  }
+
+  .om-slider input[type="range"] {
+    display: block;
+    width: 100%;
+  }
+
+  .om-product {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .om-proof-grid {
+    display: grid;
+    gap: 32px;
+  }
+
+  .om-proof-grid .om-product {
+    margin-top: 0;
+  }
+
+  .om-pair,
+  .om-brand-pair,
+  .om-nxt {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .om-frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .om-process {
+    margin-top: 16px;
+  }
+
+  .om-week ul {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+  }
+
+  .om-foot {
+    padding-bottom: 32px;
   }
 }
 
