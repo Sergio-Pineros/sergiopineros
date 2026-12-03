@@ -10,6 +10,7 @@ const looks = {
   dusk: { name: "Blue hour", filter: "url(#blue-hour)" },
   silver: { name: "Silver", filter: "grayscale(1) contrast(1.2)" }
 };
+const appearances = [["linn"], ["linn", "neighbor"], ["linn"]];
 const cast = {
   linn: { name: "Linn", file: "cast-girl-face.webp" },
   neighbor: { name: "Neighbor", file: "cast-neighbor.webp" }
@@ -17,7 +18,7 @@ const cast = {
 const decisions = {
   first: ["Why start with the image?", "A model name tells me very little about the picture I’ll get. I’d let creators compare a look on their own frame before asking them to learn the settings.", "What I’d test", "Can a first-time creator pick a look they like and carry it into the next shot without opening a settings panel?"],
   frame: ["Why review the cut first?", "Another second of silence can change the whole joke. I’d let the creator hear that beat in their head, preview it, and see the cost before approving the plan.", "What I’d test", "Can someone shorten the wait, predict the new estimate, and tell when their approval needs to be renewed?"],
-  cast: ["Why lock a reference?", "A creator might want a new camera angle and the exact same Linn. The reference belongs on the shot list, where its scope is visible and reversible.", "What I’d test", "Ask someone to feature the neighbor in one shot. Can they predict which other shots will change before they touch the lock?"]
+  cast: ["Why group shots by character?", "The neighbor appears once. Picking him jumps straight to his shot, where the creator can adjust how long his reaction lasts.", "What I’d test", "Can someone find the neighbor and hold on his reaction for one more second?"]
 };
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const viewer = document.querySelector("#viewer");
@@ -30,7 +31,7 @@ const fromHash = () => tabs.find(tab => "#" + tab.dataset.tab === location.hash)
 const state = {
   tab: fromHash(), scene: 0, look: "sun", cut: 30,
   notes: scenes.map(scene => scene.note), seconds: [3, 4, 3],
-  cast: ["linn", "linn", "linn"], locked: true, approved: false, playing: false
+  character: "linn", approved: false, playing: false
 };
 let timer;
 const duration = () => state.seconds.reduce((a, b) => a + b, 0);
@@ -85,8 +86,8 @@ function drawViewer() {
       viewer.append(el("div", { className: "direction-caption" }, state.notes[state.scene]));
     }
     if (state.tab === "cast" && !state.playing) {
-      const character = cast[state.cast[state.scene]];
-      viewer.append(el("div", { className: "picture-credit" }, photo(character.file, ""), "Reference · " + character.name));
+      const character = cast[state.character];
+      viewer.append(el("div", { className: "picture-credit" }, photo(character.file, ""), "On screen · " + character.name));
     }
   }
 }
@@ -107,7 +108,7 @@ function togglePlay() {
   focusControl("screen-cut");
 }
 function drawTransport() {
-  const play = button(state.playing ? "Stop rough cut" : "Play rough cut", "play", togglePlay, { id: "screen-cut" });
+  const play = button(state.playing ? "Stop rough cut" : "Play full cut", "play", togglePlay, { id: "screen-cut" });
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   icon.setAttribute("viewBox", "0 0 20 20");
   icon.setAttribute("aria-hidden", "true");
@@ -117,7 +118,8 @@ function drawTransport() {
 }
 function drawStrip() {
   strip.replaceChildren(...scenes.map((scene, index) => {
-    const detail = state.tab === "cast" ? cast[state.cast[index]].name : state.seconds[index] + " sec";
+    const detail = state.tab === "cast" ? appearances[index].map(id => cast[id].name).join(" + ") : state.seconds[index] + " sec";
+    if (state.tab === "cast" && !state.playing && !appearances[index].includes(state.character)) return document.createDocumentFragment();
     const clip = button("", "shot", () => {
       stopPlayback(); state.scene = index; draw(); focusControl("shot-" + index);
     }, { id: "shot-" + index, "aria-pressed": index === state.scene, "aria-label": scene.name + ", " + detail });
@@ -128,6 +130,7 @@ function drawStrip() {
 function changeTab(id, moveFocus = false, scroll = false) {
   stopPlayback();
   state.tab = id;
+  if (id === "cast" && !appearances[state.scene].includes(state.character)) state.character = "linn";
   history.replaceState(null, "", "#" + id);
   draw();
   if (moveFocus) focusControl("tab-" + id);
@@ -168,7 +171,7 @@ function planPanel() {
     button("", "primary", () => {
       state.approved = true; updateApproval(); announce("Shot plan approved. No credits spent.");
     }, { id: "approve" }),
-    button("Open cast lock", "aux", () => changeTab("cast", true, true))
+    button("Browse cast", "aux", () => changeTab("cast", true, true))
   ];
 }
 function updateApproval() {
@@ -178,29 +181,24 @@ function updateApproval() {
   approve.disabled = state.approved;
 }
 function castPanel() {
-  const buttons = Object.entries(cast).map(([id, character]) => {
-    const pick = button(character.name, "choice", () => {
+  const buttons = Object.entries(cast).map(([id, person]) => {
+    const pick = button(person.name, "choice", () => {
       stopPlayback();
-      if (state.locked) state.cast.fill(id); else state.cast[state.scene] = id;
-      state.approved = false; draw(); focusControl("cast-" + id);
-      announce(character.name + (state.locked ? " assigned across all scenes." : " assigned to " + scenes[state.scene].name));
-    }, { id: "cast-" + id, "aria-pressed": state.cast[state.scene] === id });
-    pick.prepend(photo(character.file, "", "reference"));
+      state.character = id;
+      state.scene = appearances.findIndex(people => people.includes(id));
+      draw();
+      focusControl("cast-" + id);
+      announce("Showing scenes with " + person.name);
+    }, { id: "cast-" + id, "aria-pressed": state.character === id });
+    pick.prepend(photo(person.file, "", "reference"));
     return pick;
   });
-  const lock = button("Link all scenes", "switch", () => {
-    stopPlayback(); state.locked = !state.locked;
-    if (state.locked) state.cast.fill(state.cast[state.scene]);
-    state.approved = false; draw(); focusControl("link-cast");
-    announce(state.locked ? "All scenes now share the selected reference." : "Each scene can have its own reference.");
-  }, { role: "switch", "aria-checked": state.locked, id: "link-cast", "aria-describedby": "scope" });
-  lock.append(el("span", { className: "knob", "aria-hidden": true }));
-  return [el("h2", {}, "Keep the cast."), el("p", { className: "help" }, "Choose the character reference the next render should follow."),
-    lock, el("p", { className: "footnote", id: "scope" }, state.locked ? "One reference applies to all three scenes." : "Your choice applies only to " + scenes[state.scene].name + ". Linking again copies this reference to every scene."),
-    choices("Character reference", buttons),
-    button("Review the shot plan", "primary", () => changeTab("frame", true, true))];
+  return [el("h2", {}, "Find a character’s scenes."), choices("Show scenes with", buttons),
+    el("p", {className: "footnote"}, state.character === "linn" ? "Linn appears in all three scenes." : "The neighbor appears at the fence in The wait."),
+    button("Edit this shot", "primary", () => changeTab("frame", true, true))];
 }
 function draw() {
+  if (state.tab === "cast" && !state.playing && !appearances[state.scene].includes(state.character)) state.character = "linn";
   for (const tab of tabs) {
     const active = tab.dataset.tab === state.tab;
     tab.setAttribute("aria-selected", active);
