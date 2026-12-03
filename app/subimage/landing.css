@@ -1,0 +1,246 @@
+.si {
+  --bg: #090f15;
+  --panel: #101a23;
+  --line: #2a3c49;
+  --green: #9cf3ba;
+  --pink: #f69aca;
+  --blue: #83a8ff;
+  min-height: 100vh;
+  background: #f7f9f5;
+  color: #15241c;
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  line-height: 1.45;
+  overflow: hidden;
+}
+.si * {
+  box-sizing: border-box;
+}
+.si a {
+  color: inherit;
+  text-decoration: none;
+}
+.si button:focus-visible,
+.si a:focus-visible,
+.si input:focus-visible {
+  outline: 2px solid #83a8ff;
+  outline-offset: 3px;
+}
+.si .top {
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dedfd8;
+  gap: 20px;
+}
+.si .wordmark {
+  width: 132px;
+  height: auto;
+  display: block;
+}
+.si .top nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.si .top nav a:hover {
+  text-decoration: underline;
+}
+.si .si-intro-section {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(36px, 4vw, 64px) 0;
+}
+.si .eyebrow {
+  font:
+    600 13px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.si .intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #42534b;
+}
+.si .intro .eyebrow:before {
+  content: "";
+  width: 23px;
+  height: 2px;
+  background: currentColor;
+}
+.si h1 {
+  font-size: clamp(48px, 6.1vw, 92px);
+  font-weight: 550;
+  line-height: 0.99;
+  letter-spacing: -0.074em;
+  margin: 16px 0 17px;
+}
+.si h1 span {
+  color: #2b654b;
+}
+.si .si-intro-section p {
+  font-size: clamp(16px, 1.24vw, 19px);
+  line-height: 1.5;
+  max-width: 43ch;
+  margin: 0 0 20px;
+  color: #3e4b44;
+}
+.si .hero-map {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  justify-self: center;
+}
+.si .start {
+  display: inline-flex;
+  align-items: center;
+  background: #162a20;
+  color: #fff;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.si .start:hover {
+  background: #28593e;
+}
+.si .story {
+  max-width: 1440px;
+  margin: auto;
+  padding: 50px 5% 65px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.si .story h2 {
+  font-size: clamp(30px, 4.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 10px 0 18px;
+  font-weight: 500;
+}
+.si .story p {
+  font-size: 17px;
+  max-width: 550px;
+}
+.si .principle {
+  border-top: 1px solid #c8d0c7;
+  padding: 17px 0;
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 16px;
+}
+.si .principle b {
+  font-size: 16px;
+}
+.si .principle p {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+.si .swatch {
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--pink);
+  border: 1px solid #17222a4d;
+}
+.si .principle:nth-child(2) .swatch {
+  background: var(--blue);
+}
+.si .principle:nth-child(3) .swatch {
+  background: var(--green);
+}
+.si .contact {
+  background: #c9efcf;
+  padding: 45px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.si .contact h2 {
+  font-size: clamp(27px, 4vw, 52px);
+  margin: 0;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+.si .contact p {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+.si .contact-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.si .contact-links a {
+  padding: 12px 18px;
+  border: 1px solid #17222a;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.si .contact-links a:first-child {
+  background: #17222a;
+  color: white;
+}
+.si footer {
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.si footer a {
+  text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+  .si .top {
+    padding: 16px 5%;
+    gap: 12px;
+  }
+  .si .top nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .si .top nav a:first-child {
+    display: none;
+  }
+  .si .si-intro-section {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 28px 0 12px;
+  }
+  .si .hero-map {
+    width: min(100%, 380px);
+  }
+  .si .top .wordmark {
+    width: 112px;
+  }
+  .si .si-intro-section p {
+    font-size: 17px;
+  }
+  .si .story {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 38px 5%;
+  }
+  .si .contact {
+    padding: 30px 5%;
+  }
+}
