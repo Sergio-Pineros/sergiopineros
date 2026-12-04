@@ -1,48 +1,52 @@
 "use client";
-import { useState } from "react";
+
+import { useState, type CSSProperties } from "react";
 
 const probability = 93;
+const minimum = 80;
+
 export default function Confidence() {
   const [threshold, setThreshold] = useState(90);
-  const passes = threshold <= probability;
+  const ships = threshold <= probability;
+  const thresholdPosition = ((threshold - minimum) / (100 - minimum)) * 100;
+
+  const scaleStyle = {
+    "--threshold": `${thresholdPosition}%`,
+    "--confidence": `${((probability - minimum) / (100 - minimum)) * 100}%`,
+  } as CSSProperties;
+
   return (
-    <div className="ts-console" id="instrument">
-      <div className="ts-output">
-        <span className="ts-meta">Example output / Jev</span>
-        <code>
-          decision: <b>ship</b>
-          <span> · </span>p = 0.93
-        </code>
-      </div>
-      <div className="ts-control">
-        <label htmlFor="ts-threshold">
-          Set the threshold{" "}
-          <output htmlFor="ts-threshold">{(threshold / 100).toFixed(2)}</output>
-        </label>
-        <div className="ts-slider">
-          <input
-            id="ts-threshold"
-            aria-describedby="ts-threshold-help"
-            type="range"
-            min="50"
-            max="100"
-            value={threshold}
-            onChange={(e) => setThreshold(Number(e.target.value))}
-            aria-valuetext={`Threshold ${threshold} percent`}
-          />
+    <div className="ts-demo" style={scaleStyle}>
+      <div className="ts-readout">
+        <div>
+          <span>Jev / Example output</span>
+          <strong>decision: ship</strong>
         </div>
-        <span id="ts-threshold-help" className="ts-sr">
-          The example confidence is 93%. A higher threshold sends the decision
-          for review.
-        </span>
+        <strong className="ts-score" aria-label={`${probability} percent confidence`}>{probability}<span>%</span></strong>
       </div>
-      <div className="ts-outcome">
-        <span className="ts-meta">Workflow action</span>
-        <strong role="status">
-          <span className="ts-status-mark" aria-hidden="true" />{" "}
-          {passes ? "Ship to prod" : "Send for review"}
-        </strong>
+      <div className="ts-scale" aria-hidden="true">
+        <div className="ts-divider" />
+        <div className="ts-signal"><i /></div>
       </div>
+      <div className="ts-axis" aria-hidden="true"><span>80%</span><span>100%</span></div>
+      <div className="ts-control">
+        <label htmlFor="ts-threshold">Confidence threshold <b>{threshold}%</b></label>
+        <input
+          id="ts-threshold"
+          type="range"
+          min={minimum}
+          max={100}
+          value={threshold}
+          aria-valuetext={`${threshold}%`}
+          onChange={(event) => setThreshold(Number(event.target.value))}
+        />
+      </div>
+      <div className="ts-routes" data-ships={ships} aria-hidden="true">
+        <span className="ts-route-light" />
+        <span>Review</span>
+        <span>Ship to prod</span>
+      </div>
+      <span className="ts-sr" role="status">{ships ? "Ship to prod" : "Send for review"}</span>
     </div>
   );
 }
