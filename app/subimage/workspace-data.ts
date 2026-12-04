@@ -2,11 +2,13 @@ export const modules = ["Issues", "Vulnerabilities", "Attack Paths", "Inventory"
 export type Module = typeof modules[number];
 export type Facet = "signal" | "context" | "related" | "steps" | "owner";
 
+type Asset = "demo-backend" | "demo-frontend" | "sync-worker" | "staging-api" | "web-gateway" | "app-storage";
+
 export type Item = {
   id: string;
   score: number;
   title: string;
-  asset: string;
+  asset: Asset;
   signal: string;
   context: string;
   related: string;
@@ -37,7 +39,7 @@ export const views: Record<Module, ModuleView> = {
       owner: { label: "References", node: "Owner", heading: "Ownership & references", description: "Keep ownership and external work in context." },
     },
     items: [
-      { id: "SUB-4011", score: 60, title: "Backend image contains vulnerable dependencies", asset: "demo-backend", signal: "150 related signals", context: "Public ingress", related: "Backend image and API service", owner: "Platform", steps: ["Refresh the pinned base image", "Update affected dependencies", "Rebuild and verify the running image"] },
+      { id: "SUB-4011", score: 60, title: "Backend image contains a vulnerable TLS library", asset: "demo-backend", signal: "1 dependency scan finding", context: "Public HTTPS gateway routes to the API", related: "demo-backend runs backend:v1.4", owner: "Platform", steps: ["Update the TLS dependency in demo/api", "Build and scan a new backend image", "Deploy the new image and verify it’s running"] },
       { id: "SUB-4012", score: 47, title: "Public workload needs exposure review", asset: "demo-frontend", signal: "4 related signals", context: "Public web endpoint", related: "Frontend service and gateway", owner: "Web", steps: ["Review public ingress", "Confirm required routes", "Verify network policy"] },
       { id: "SUB-4013", score: 29, title: "Untracked container images", asset: "sync-worker", signal: "11 resources", context: "Internal worker", related: "Worker image and scheduled job", owner: "Infrastructure", steps: ["Locate image source", "Connect image metadata", "Confirm inventory coverage"] },
     ],
@@ -53,7 +55,7 @@ export const views: Record<Module, ModuleView> = {
       owner: { label: "Owner", node: "Owner", heading: "Patch coordination", description: "Find the team responsible for verifying this update." },
     },
     items: [
-      { id: "VUL-101", score: 60, title: "TLS and cryptography dependencies", asset: "demo-backend", signal: "12 flagged packages", context: "Backend runtime image", related: "API deployment and background jobs", owner: "Platform", steps: ["Review affected packages", "Select verified patched versions", "Run dependency and runtime checks"] },
+      { id: "VUL-101", score: 60, title: "Vulnerable TLS library", asset: "demo-backend", signal: "Flagged in backend:v1.4", context: "Container image backend:v1.4", related: "demo-backend API container", owner: "Platform", steps: ["Review the TLS library finding", "Select a verified patched version", "Scan the rebuilt backend image"] },
       { id: "VUL-102", score: 35, title: "Outdated base image", asset: "demo-frontend", signal: "8 related scan findings", context: "Frontend base image", related: "Web deployment", owner: "Web", steps: ["Review available base images", "Update the image pin", "Rebuild and scan"] },
       { id: "VUL-103", score: 24, title: "Worker dependency scan is out of date", asset: "sync-worker", signal: "Last scan predates deployment", context: "Worker image", related: "Nightly sync job", owner: "Infrastructure", steps: ["Confirm the deployed image digest", "Refresh the dependency scan", "Compare the scan with the active deployment"] },
     ],

@@ -31,6 +31,6 @@
   <path d="m421 110 9 9 19-19" stroke="#275438" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
   <g stroke="#78847b" stroke-width="1"><path d="M117 151v-36h-13"/><path d="M274 209v37"/><path d="M435 68V42h-16"/></g>
   <g fill="#26382c" font-family="Arial,Helvetica,sans-serif" font-size="17">
-    <text x="30" y="120">Base image</text><text x="274" y="268" text-anchor="middle">demo-backend</text><text x="410" y="47" text-anchor="end">Proposed fix</text>
+    <text x="30" y="120">TLS library</text><text x="274" y="268" text-anchor="middle">demo-backend</text><text x="410" y="47" text-anchor="end">Rebuild image</text>
   </g>
 </svg>
