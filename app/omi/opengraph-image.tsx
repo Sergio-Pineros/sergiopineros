@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "For Omi Health: a year two screen by Sergio Piñeros";
+export const alt = "Sergio × Omi Health: For all the years ahead";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +22,7 @@ export default function Image() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#7a6664" }}>
           <span>Sergio Piñeros</span>
-          <span>Independent concept</span>
+          <span>Omi Health · A design exploration</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
@@ -46,16 +46,16 @@ export default function Image() {
               color: "#1d92fc",
             }}
           >
-            <span>What changed</span>
-            <span>since last year?</span>
+            <span>For all the</span>
+            <span>years ahead.</span>
           </div>
           <div style={{ display: "flex", fontSize: 30, color: "#594241" }}>
-            {"A year two screen for Omi Health's Design Engineer role"}
+            {"A little more understanding. A little more care."}
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#7a6664" }}>
-          <span>Design Engineer · Omi Health</span>
-          <span>Not affiliated with Omi Health</span>
+          <span>Designed and built by Sergio Piñeros</span>
+          <span>sergiopineros.com/omi</span>
         </div>
       </div>
     ),
