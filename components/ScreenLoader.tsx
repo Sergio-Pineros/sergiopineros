@@ -155,7 +155,7 @@ function sampleIcon(
   return { lum, cols, rows, ox, oy, cell };
 }
 
-export default function ScreenLoader({ onComplete }: { onComplete: () => void }) {
+export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComplete: () => void; alwaysRun?: boolean }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const doneRef = useRef(false);
@@ -167,7 +167,7 @@ export default function ScreenLoader({ onComplete }: { onComplete: () => void })
   const finish = useCallback((reduced: boolean) => {
     if (doneRef.current) return;
     doneRef.current = true;
-    try { sessionStorage.setItem(SESSION_KEY, "1"); } catch { /* Session storage may be unavailable. */ }
+    try { if (!alwaysRun) sessionStorage.setItem(SESSION_KEY, "1"); } catch { /* Session storage may be unavailable. */ }
     document.body.style.overflow = "";
     // Reveal the site as the overlay starts dissolving — not before.
     onCompleteRef.current();
@@ -183,12 +183,12 @@ export default function ScreenLoader({ onComplete }: { onComplete: () => void })
     );
 
     window.setTimeout(() => setMounted(false), FADE_MS + 20);
-  }, []);
+  }, [alwaysRun]);
 
   useEffect(() => {
     // The intro is part of the first visit, not a delay on every return.
     try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      if (!alwaysRun && sessionStorage.getItem(SESSION_KEY) === "1") {
         doneRef.current = true;
         onCompleteRef.current();
         setMounted(false);
@@ -324,7 +324,7 @@ export default function ScreenLoader({ onComplete }: { onComplete: () => void })
       ro.disconnect();
       document.body.style.overflow = "";
     };
-  }, [finish]);
+  }, [finish, alwaysRun]);
 
   if (!mounted) return null;
 

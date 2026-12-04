@@ -1,9 +1,20 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import ScreenLoader from "@/components/ScreenLoader";
 import NavigationThread from "./NavigationThread";
 import "./navigation.css";
 
 import { modules, optionSummary, views, type Facet, type Module } from "./workspace-data";
+import { FrostedFolderLookbook, type FolderSheet } from "@/components/ui/frosted-folder-lookbook";
+
+const applicationAssets = "/subimage/application";
+const applicationPdf = applicationAssets + "/Sergio_Pineros_SubImage_Application.pdf";
+const applicationSheets: FolderSheet[] = [
+  { title: "Cover letter", image: applicationAssets + "/letter.webp", alt: "My letter to the SubImage team", fit: "contain", href: applicationPdf + "#page=1" },
+  { title: "Early electronics", image: applicationAssets + "/electronics.webp", alt: "A small wheeled robot on a workbench" },
+  { title: "At the shop", image: applicationAssets + "/at-the-shop.webp", alt: "Sergio with his laptop at a barbershop" },
+  { title: "Résumé", image: applicationAssets + "/resume.webp", alt: "My product design experience and education", fit: "contain", href: applicationPdf + "#page=2" },
+];
 
 const facetOrder: Facet[] = ["signal", "context", "related", "steps", "owner"];
 const icons = ["◉", "◇", "⌘", "▤", "▧"];
@@ -47,6 +58,12 @@ function Graph({ asset, module, active, onPick }: {
 }
 
 export default function SubimagePage() {
+  const [intro, setIntro] = useState<"sergio" | "subimage" | "done">("sergio");
+  useEffect(() => {
+    if (intro !== "subimage") return;
+    const timer = window.setTimeout(() => setIntro("done"), 1500);
+    return () => window.clearTimeout(timer);
+  }, [intro]);
   const [mod, setMod] = useState<Module>("Issues");
   const [idx, setIdx] = useState(0);
   const [facet, setFacet] = useState<Facet>(views.Issues.initial);
@@ -86,7 +103,8 @@ export default function SubimagePage() {
     setCopiedFor("");
   }
   const prompt = `Review ${item.asset} for ${item.title}. ${item.steps.join(". ")}. Prepare a checklist for the owning team to review.`;
- return <main className="si"><style>{`
+ return <main className="si">{intro !== "done" && <div className="subimage-loader" role="status" aria-label="Loading Subimage"><img src="/subimage/wordmark.svg" alt="Subimage" /></div>}{intro === "sergio" && <ScreenLoader alwaysRun onComplete={() => setIntro("subimage")} />}<style>{`
+ .subimage-loader{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:#fff}.subimage-loader img{width:min(220px,55vw);height:auto;animation:subimage-appear .55s ease both}@keyframes subimage-appear{from{opacity:0}to{opacity:1}}
  .si{--bg:#090f15;--panel:#101a23;--line:#2a3c49;--green:#9cf3ba;--pink:#f69aca;--blue:#83a8ff;min-height:100vh;background:#f7f9f5;color:#15241c;font-family:var(--font-dm-sans),Arial,sans-serif;line-height:1.45;overflow:hidden}
  .si *{box-sizing:border-box}.si button,.si input{font:inherit}.si button{cursor:pointer}.si a{color:inherit;text-decoration:none}.si button:focus-visible,.si a:focus-visible,.si input:focus-visible{outline:2px solid #83a8ff;outline-offset:3px}.si .top{max-width:1440px;margin:auto;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dedfd8;gap:20px}.si .wordmark{width:132px;height:auto;display:block}.si .bar .wordmark{width:102px;filter:invert(1)}.si .top nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600}.si .top nav a:hover{text-decoration:underline}
  .si .si-intro-section{width:90%;max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding:clamp(36px,4vw,64px) 0}
@@ -101,11 +119,19 @@ export default function SubimagePage() {
  @media(max-width:1050px){.si .workspace,.si .workspace.s2{grid-template-columns:120px minmax(180px,1fr) minmax(170px,1fr)}.si .workspace.s3 .detail{grid-column:2/-1}.si .workspace.s1{grid-template-columns:120px 1fr}.si .rail{grid-row:1/3}.si .si-intro-section{padding-top:42px}.si .detail h2{font-size:23px}}
  @media(max-width:650px){.si .top{padding:16px 5%;gap:12px}.si .top nav{gap:12px;font-size:12px}.si .top nav a:first-child{display:none}.si .si-intro-section{grid-template-columns:1fr;gap:0;padding:28px 0 12px}.si .hero-map{width:min(100%,380px)}.si .top .wordmark{width:112px}.si .si-intro-section p{font-size:17px}.si .demo-wrap{padding:0 3% 15px}.si .demo{padding:8px}.si .workspace,.si .workspace.s1,.si .workspace.s2{display:flex;flex-direction:column;min-height:0;gap:8px}.si .rail{flex-direction:row;flex-wrap:wrap;gap:3px;align-items:center}.si .rail .panel-head,.si .railfoot{display:none}.si .rail button{width:auto;padding:7px;font-size:12px;gap:4px}.si .rail button span:nth-child(2){display:none}.si .bar .wordmark{width:86px}.si .crumb button{padding:7px 4px}.si .si-graph{max-height:180px}.si .bar{gap:8px;padding:6px 4px 10px}.si .crumb{order:3;width:100%}.si .story{grid-template-columns:1fr;gap:16px;padding:38px 5%}.si .contact{padding:30px 5%}.si .demo-foot{font-size:10px}.si .panel{padding:12px}}
  @media(prefers-reduced-motion:reduce){.si .panel{animation:none}.si *{scroll-behavior:auto!important}}
- `}</style>
- <header className="top"><Mark/><nav><a href="#approach">Design approach</a><a href="#demo">Interactive demo</a><a href="/me">About me</a></nav></header>
+
+ .si footer.si-application{display:block;width:100%;max-width:none;margin:0;padding:0;border:0;background:#0b1416;color:#eef7f0}
+ .si-application .ffl-head{letter-spacing:.12em;line-height:1.25;row-gap:.6em}
+ .si-application .ffl-title{font-weight:600;letter-spacing:-.045em;text-transform:none;margin-bottom:.25em}
+ .si-application .ffl-cover{background:linear-gradient(110deg,#7cbbaa99,#214737e8 28%,#153829f5 62%,#45705bd9);box-shadow:inset 0 0 0 1px #aae7c69c,inset 0 0 36px #5ea37b45}
+ .si-application .ffl-foot{justify-content:flex-end}.si-application .ffl-mark{max-width:30%}
+ .si-application .ffl-cap{display:block;text-align:left}.si-application .ffl-name{font-size:1em}
+ .si .si-application a.ffl-document{color:#14261d;background:#a3edbf;font-weight:650}.si .si-application a.ffl-document:hover{background:#c2f6d5}
+ .si .si-application-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:0 18px 26px;font-size:14px;color:#dde7df}.si .si-application-links a:hover{text-decoration:underline}
+`}</style>
+ <header className="top"><Mark/><nav><a href="#approach">Design approach</a><a href="#demo">Interactive demo</a><a href="#application" onClick={() => { const button = document.querySelector<HTMLButtonElement>("#application .ffl-hint"); if (button?.getAttribute("aria-expanded") === "false") button.click(); }}>About me</a></nav></header>
  <section className="si-intro-section">
    <div className="intro">
-     <div className="eyebrow">Product design by Sergio Piñeros</div>
      <h1>Follow the signal.<br/><span>Find the fix.</span></h1>
      <p>Trace a security finding through the cloud graph, then review the changes that could resolve it.</p>
      <a className="start" href="#demo">Explore the workspace</a>
@@ -141,7 +167,25 @@ export default function SubimagePage() {
  </section>}
  </div><div className="demo-foot"><span>Sample infrastructure</span><div className="legend"><span style={{"--c":"#f69aca"} as React.CSSProperties}>Risk</span><span style={{"--c":"#83a8ff"} as React.CSSProperties}>Relationship</span><span style={{"--c":"#9cf3ba"} as React.CSSProperties}>Action</span></div></div>
  </div></section>
- <section id="approach" className="story"><div><div className="eyebrow">The design question</div><h2>Keep the evidence<br/>in view.</h2><p>Subimage already connects security evidence to prioritized issues and remediation. This exploration focuses on keeping that context visible as an engineer moves from a finding to its resolution.</p><p>I wanted an engineer reviewing a fix to be able to look back at the original signal in one click.</p></div><div>{[["Progressive disclosure","Each selection opens the next layer, preserving the path you took."],["A graph that navigates","Select a node to see how the workload connects to a signal, a resource, or a proposed fix."],["Color with a purpose","Pink flags the finding, blue connects its resources, and green marks the next action."]].map(([title,body])=><div className="principle" key={title}><span className="swatch" aria-hidden="true"/><div><b>{title}</b><p>{body}</p></div></div>)}</div></section>
- <section className="contact"><div><h2>I’d love to build with you.</h2><p>Sergio Piñeros · Product designer & creative technologist · San Francisco</p></div><div className="contact-links"><a href="mailto:s.dpineros@gmail.com">Let’s talk</a><a href="/me">Portfolio</a></div></section>
- <footer><span>Independent design exploration by Sergio Piñeros</span><a href="https://www.subimage.io/" target="_blank" rel="noreferrer">Original Subimage product</a></footer></main>
+ <section id="approach" className="story"><div><h2>Keep the evidence<br/>in view.</h2><p>Subimage already connects security evidence to prioritized issues and remediation. This exploration focuses on keeping that context visible as an engineer moves from a finding to its resolution.</p><p>I wanted an engineer reviewing a fix to be able to look back at the original signal in one click.</p></div><div>{[["Progressive disclosure","Each selection opens the next layer, preserving the path you took."],["A graph that navigates","Select a node to see how the workload connects to a signal, a resource, or a proposed fix."],["Color with a purpose","Pink flags the finding, blue connects its resources, and green marks the next action."]].map(([title,body])=><div className="principle" key={title}><span className="swatch" aria-hidden="true"/><div><b>{title}</b><p>{body}</p></div></div>)}</div></section>
+ <footer id="application" className="si-application" aria-label="Application from Sergio Piñeros">
+   <FrostedFolderLookbook
+     title="Sergio Piñeros"
+     subtitle="Product Designer"
+     line="SubImage"
+     wordmark="SP"
+     sheets={applicationSheets}
+     tint="#9cf3ba"
+     background="#0b1416"
+     height="clamp(430px, 68svh, 680px)"
+     openLabel="Open application folder"
+     closeLabel="Close folder"
+     document={{ href: applicationPdf, label: "View résumé & cover letter" }}
+   />
+   <nav className="si-application-links" aria-label="Contact and project links">
+     <a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer">Let’s talk</a>
+     <a href="/me">Portfolio</a>
+     <a href="https://www.subimage.io/" target="_blank" rel="noreferrer">Original SubImage product</a>
+   </nav>
+ </footer></main>
 }
