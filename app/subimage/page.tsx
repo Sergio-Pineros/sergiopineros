@@ -3,38 +3,89 @@ import { useId, useState } from "react";
 import NavigationThread from "./NavigationThread";
 import "./navigation.css";
 
-const modules = ["Issues","Vulnerabilities","Attack Paths","Inventory","Compliance"] as const;
-type Module = typeof modules[number];
-type Item = {id:string;score:number;title:string;asset:string;signal:string;owner:string;steps:string[]};
-const data: Record<Module,Item[]> = {
- Issues:[
- {id:"SUB-4011",score:60,title:"Backend image contains vulnerable dependencies",asset:"demo-backend",signal:"150 related signals",owner:"Platform",steps:["Refresh the pinned base image","Update affected dependencies","Rebuild and verify the running image"]},
- {id:"SUB-4012",score:47,title:"Public workload needs exposure review",asset:"demo-frontend",signal:"4 related signals",owner:"Web",steps:["Review public ingress","Confirm required routes","Verify network policy"]},
- {id:"SUB-4013",score:29,title:"Untracked container images",asset:"sync-worker",signal:"11 resources",owner:"Infrastructure",steps:["Locate image source","Connect image metadata","Confirm inventory coverage"]}],
- Vulnerabilities:[
- {id:"VUL-101",score:60,title:"TLS and cryptography dependencies",asset:"demo-backend",signal:"12 affected packages",owner:"Platform",steps:["Review affected packages","Select verified patched versions","Run dependency and runtime checks"]},
- {id:"VUL-102",score:35,title:"Outdated base image",asset:"demo-frontend",signal:"8 related signals",owner:"Web",steps:["Review available base images","Update image pin","Rebuild and scan"]}],
- "Attack Paths":[{id:"PATH-01",score:70,title:"Internet-facing workload with data access",asset:"demo-backend",signal:"4 connected resources",owner:"Infrastructure",steps:["Review exposure","Review role permissions","Validate the resulting graph"]}],
- Inventory:[{id:"ASSET-01",score:29,title:"Backend container image",asset:"demo-backend",signal:"3 connected resources",owner:"Platform",steps:["Confirm source repository","Review image ownership","Verify inventory metadata"]},{id:"ASSET-02",score:17,title:"Worker service",asset:"sync-worker",signal:"2 connected resources",owner:"Infrastructure",steps:["Review deployment","Confirm image provenance","Verify inventory"]}],
- Compliance:[{id:"RULE-01",score:42,title:"Public access control requires review",asset:"demo-frontend",signal:"2 related resources",owner:"Infrastructure",steps:["Review control evidence","Confirm intended policy","Re-run control check"]}]
-};
-const facets=["Signals","Exposure","Blast radius","Fix","References"] as const;
-type Facet=typeof facets[number];
-const icons=["◉","◇","⌘","▤","▧"];
-const descriptions=["Investigate the evidence behind the finding.","Trace the path from the internet to the workload.","Understand which connected resources might be affected.","Inspect the proposed remediation, step by step.","Keep ownership and external work in context."];
+import { modules, optionSummary, views, type Facet, type Module } from "./workspace-data";
+
+const facetOrder: Facet[] = ["signal", "context", "related", "steps", "owner"];
+const icons = ["◉", "◇", "⌘", "▤", "▧"];
+
 function Mark() {
  return <img className="wordmark" src="/subimage/wordmark.svg" width="256" height="54" alt="Subimage" />;
 }
 
-function Graph({asset,active,onPick}:{asset:string;active:Facet;onPick:(f:Facet)=>void}){
- const patternId = useId();
- const nodes:[Facet,string,number,number,string][]=[["Exposure","Internet",48,28,"#83a8ff"],["Signals","Signals",178,28,"#f69aca"],["Blast radius","Resources",48,112,"#83a8ff"],["Fix","Fix",178,112,"#9cf3ba"]];
- return <svg className="si-graph" viewBox="0 0 226 148" role="group" aria-label="Interactive issue relationship map"><defs><pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#2b3b48"/></pattern></defs><rect width="226" height="148" fill={`url(#${patternId})`}/>{nodes.map(([f,l,x,y,c])=><g key={f}><path d={`M ${x} ${y} Q ${x} 74 113 74`} stroke={active===f?c:"#40515f"} strokeWidth={active===f?2:1} fill="none"/><g role="button" tabIndex={0} aria-label={l} onClick={()=>onPick(f)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onPick(f)}}} style={{cursor:"pointer"}}><rect x={x-37} y={y-12} width="74" height="24" rx="4" fill={active===f?"#263645":"#111b24"} stroke={c} strokeOpacity={active===f?1:.5}/><text x={x} y={y+4} textAnchor="middle" fill={c} fontSize="10">{l}</text></g></g>)}<rect x="56" y="61" width="114" height="26" rx="4" fill="#182631" stroke="#f69aca"/><text x="113" y="77" textAnchor="middle" fill="#f4e8f1" fontSize="10">{asset}</text></svg>
+function Graph({ asset, module, active, onPick }: {
+  asset: string;
+  module: Module;
+  active: Facet;
+  onPick: (facet: Facet) => void;
+}) {
+  const patternId = useId();
+  const { options } = views[module];
+  const nodes: [Facet, number, number, string][] = [
+    ["context", 48, 28, "#83a8ff"],
+    ["signal", 178, 28, "#f69aca"],
+    ["related", 48, 112, "#83a8ff"],
+    ["steps", 178, 112, "#9cf3ba"],
+  ];
+  return (
+    <svg className="si-graph" viewBox="0 0 226 148" role="group" aria-label={module + " relationship map"}>
+      <defs><pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#2b3b48" /></pattern></defs>
+      <rect width="226" height="148" fill={`url(#${patternId})`} />
+      {nodes.map(([key, x, y, color]) => (
+        <g key={key}>
+          <path d={`M ${x} ${y} Q ${x} 74 113 74`} stroke={active === key ? color : "#40515f"} strokeWidth={active === key ? 2 : 1} fill="none" />
+          <g role="button" tabIndex={0} aria-label={options[key].label} onClick={() => onPick(key)}
+            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(key); } }} style={{ cursor: "pointer" }}>
+            <rect x={x - 37} y={y - 12} width="74" height="24" rx="4" fill={active === key ? "#263645" : "#111b24"} stroke={color} strokeOpacity={active === key ? 1 : .5} />
+            <text x={x} y={y + 4} textAnchor="middle" fill={color} fontSize="10">{options[key].node}</text>
+          </g>
+        </g>
+      ))}
+      <rect x="56" y="61" width="114" height="26" rx="4" fill="#182631" stroke="#f69aca" />
+      <text x="113" y="77" textAnchor="middle" fill="#f4e8f1" fontSize="10">{asset}</text>
+    </svg>
+  );
 }
-export default function SubimagePage(){
- const [mod,setMod]=useState<Module>("Issues"); const [idx,setIdx]=useState(0); const [facet,setFacet]=useState<Facet>("Fix"); const [query,setQuery]=useState(""); const [stage,setStage]=useState(3); const [done,setDone]=useState<number[]>([]); const [copied,setCopied]=useState(false); const [preview,setPreview]=useState(false);
- const item=data[mod][idx]||data[mod][0]; const filtered=data[mod].filter(x=>(x.title+" "+x.asset+" "+x.id).toLowerCase().includes(query.toLowerCase())); const chooseModule=(m:Module)=>{setMod(m);setIdx(0);setQuery("");setStage(1);setFacet("Signals");setDone([]);setPreview(false);setCopied(false)}; const chooseItem=(i:number)=>{setIdx(i);setStage(2);setFacet("Signals");setDone([]);setPreview(false);setCopied(false)}; const chooseFacet=(f:Facet)=>{setFacet(f);setStage(3);setCopied(false)}; const reset=()=>{setMod("Issues");setIdx(0);setFacet("Fix");setStage(3);setQuery("");setDone([]);setPreview(false);setCopied(false)};
- const prompt="Review "+item.asset+" for "+item.title+". "+item.steps.join(". ")+". Propose changes for human review; do not deploy automatically.";
+
+export default function SubimagePage() {
+  const [mod, setMod] = useState<Module>("Issues");
+  const [idx, setIdx] = useState(0);
+  const [facet, setFacet] = useState<Facet>(views.Issues.initial);
+  const [query, setQuery] = useState("");
+  const [stage, setStage] = useState(3);
+  const [done, setDone] = useState<number[]>([]);
+  const [preview, setPreview] = useState(false);
+  const [copiedFor, setCopiedFor] = useState("");
+  const view = views[mod];
+  const item = view.items[idx];
+  const option = view.options[facet];
+  const filter = query.toLowerCase().trim();
+  const filtered = view.items.filter(row => [row.title, row.asset, row.id].join(" ").toLowerCase().includes(filter));
+
+  function clearReview() {
+    setDone([]);
+    setPreview(false);
+    setCopiedFor("");
+  }
+  function chooseModule(next: Module) {
+    setMod(next);
+    setIdx(0);
+    setFacet(views[next].initial);
+    setQuery("");
+    setStage(3);
+    clearReview();
+  }
+  function chooseItem(index: number) {
+    setIdx(index);
+    setFacet(view.initial);
+    setStage(2);
+    clearReview();
+  }
+  function chooseFacet(next: Facet) {
+    setFacet(next);
+    setStage(3);
+    setCopiedFor("");
+  }
+  const prompt = `Review ${item.asset} for ${item.title}. ${item.steps.join(". ")}. Prepare a checklist for the owning team to review.`;
  return <main className="si"><style>{`
  .si{--bg:#090f15;--panel:#101a23;--line:#2a3c49;--green:#9cf3ba;--pink:#f69aca;--blue:#83a8ff;min-height:100vh;background:#f7f9f5;color:#15241c;font-family:var(--font-dm-sans),Arial,sans-serif;line-height:1.45;overflow:hidden}
  .si *{box-sizing:border-box}.si button,.si input{font:inherit}.si button{cursor:pointer}.si a{color:inherit;text-decoration:none}.si button:focus-visible,.si a:focus-visible,.si input:focus-visible{outline:2px solid #83a8ff;outline-offset:3px}.si .top{max-width:1440px;margin:auto;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dedfd8;gap:20px}.si .wordmark{width:132px;height:auto;display:block}.si .bar .wordmark{width:102px;filter:invert(1)}.si .top nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600}.si .top nav a:hover{text-decoration:underline}
@@ -62,22 +113,31 @@ export default function SubimagePage(){
    <img className="hero-map" src="/subimage/issue-map.svg" width="560" height="330" alt="A base image finding connects to the demo-backend workload and its proposed fix."/>
  </section>
  <section id="demo" className="demo-wrap"><div className="demo">
- <div className="bar"><Mark/><nav className="crumb" aria-label="Investigation path"><button onClick={()=>setStage(1)}>{mod}</button>{stage>=2&&<><span aria-hidden="true" /><button onClick={()=>setStage(2)}>{item.id}</button></>}{stage>=3&&<><span aria-hidden="true" /><b aria-current="step">{facet}</b></>}</nav><span className="live">DEMO DATA</span><button className="reset" onClick={reset}>Reset view</button></div>
+ <div className="bar"><Mark/><nav className="crumb" aria-label="Investigation path"><button onClick={()=>setStage(1)}>{mod}</button>{stage>=2&&<><span aria-hidden="true" /><button onClick={()=>setStage(2)}>{item.id}</button></>}{stage>=3&&<><span aria-hidden="true" /><b aria-current="step">{option.label}</b></>}</nav><span className="live">DEMO DATA</span><button className="reset" onClick={() => chooseModule(mod)}>Reset view</button></div>
  <div className={"workspace s"+stage}>
  {stage >= 2 && <NavigationThread stage={stage} selection={item.id + facet} query={query} />}
- <aside className="panel rail"><div className="panel-head">Workspace</div>{modules.map((m,i)=><button key={m} className={m===mod?"selected":""} onClick={()=>chooseModule(m)}><span>{icons[i]}</span>{m}{m===mod&&<span>●</span>}</button>)}</aside>
+ <aside className="panel rail"><div className="panel-head">Workspace</div>{modules.map((m,i)=><button key={m} aria-pressed={m === mod} className={m===mod?"selected":""} onClick={()=>chooseModule(m)}><span>{icons[i]}</span>{m}{m===mod&&<span>●</span>}</button>)}</aside>
  <section className={"panel issue-list "+(stage===1?"active":"")}>
  {stage >= 2 && <button type="button" className="thread-context" data-port="issue" onClick={() => setStage(1)} aria-label={"Change selected item: " + item.title}>
    <small>{item.id}</small><strong>{item.title}</strong><span className="edit">Change</span>
  </button>}
- <div className="panel-head">{mod}<small>{data[mod].length} items</small></div><input className="search" aria-label="Search items" placeholder="Search workspace..." value={query} onChange={e=>{setQuery(e.target.value);setStage(1)}}/>{filtered.map(x=><button key={x.id} data-port={x.id === item.id ? "issue" : undefined} aria-pressed={x.id === item.id} className={"issue "+(x.id===item.id?"selected":"")} onClick={()=>chooseItem(data[mod].indexOf(x))}><span className="score">{x.score}</span><span><strong>{x.title}</strong><small>{x.signal} · {x.id}</small><span className="tag">● Review available</span></span></button>)}{!filtered.length&&<p>No matching items.</p>}{stage===1&&filtered.some(x=>x.id===item.id)&&<><div className="map-title">Relationship preview</div><Graph asset={item.asset} active={facet} onPick={chooseFacet}/></>}</section>
+ <div className="panel-head">{mod}<small>{view.items.length} items</small></div><input className="search" aria-label="Search items" placeholder="Search workspace..." value={query} onChange={e=>{setQuery(e.target.value);setStage(1)}}/>{filtered.map(x=><button key={x.id} data-port={x.id === item.id ? "issue" : undefined} aria-pressed={x.id === item.id} className={"issue "+(x.id===item.id?"selected":"")} onClick={()=>chooseItem(view.items.indexOf(x))}><span className="score">{x.score}</span><span><strong>{x.title}</strong><small>{x.signal} · {x.id}</small><span className="tag">● Review available</span></span></button>)}{!filtered.length&&<p>No matching items.</p>}{stage===1&&filtered.some(x=>x.id===item.id)&&<><div className="map-title">Relationship preview</div><Graph module={mod} asset={item.asset} active={facet} onPick={chooseFacet}/></>}</section>
  {stage>=2&&<section className={"panel facet-list "+(stage===2?"active":"")}>
- {stage === 3 && <button type="button" className="thread-context" data-port="option" onClick={() => setStage(2)} aria-label={"Change selected option: " + facet}>
-   <small>{item.asset}</small><strong>{facet}</strong><span className="edit">Change</span>
+ {stage === 3 && <button type="button" className="thread-context" data-port="option" onClick={() => setStage(2)} aria-label={"Change selected option: " + option.label}>
+   <small>{item.asset}</small><strong>{option.label}</strong><span className="edit">Change</span>
  </button>}
- <div className="panel-head thread-heading"><i data-port="options" aria-hidden="true" />Issue options <small>{item.id}</small></div>{facets.map((f,i)=><button key={f} data-port={f === facet && stage === 3 ? "option" : undefined} aria-pressed={f === facet && stage === 3} className={"facet "+(f===facet&&stage===3?"selected":"")} onClick={()=>chooseFacet(f)}><span>{f}<small>{[item.signal,"Public ingress","Connected assets","Proposed plan",item.owner+" team"][i]}</small></span><span>›</span></button>)}<div className="map-title">Explore relationships</div><Graph asset={item.asset} active={facet} onPick={chooseFacet}/></section>}
- {stage>=3&&<section className="panel detail active" key={facet+item.id}><div className="panel-head">{facet}<small>{item.id}</small></div><h2 className="thread-heading"><i data-port="detail" aria-hidden="true" />{facet==="Fix"?"Remediation workflow":facet==="Signals"?"Why this issue matters":facet==="Exposure"?"Trace the exposure":facet==="Blast radius"?"Understand the impact":"Ownership & references"}</h2><p>{descriptions[facets.indexOf(facet)]}</p><div className="metrics"><div><small>Priority</small><b>{item.score} / 100</b></div><div><small>Owner</small><b style={{color:"#83a8ff"}}>{item.owner}</b></div><div><small>Next step</small><b>Review</b></div></div>
- {facet==="Fix"?<><div className="panel-head">Proposed changes <small>{done.length}/{item.steps.length} reviewed</small></div>{item.steps.map((s,i)=><label key={s} className={"step "+(done.includes(i)?"checked":"")}><input type="checkbox" checked={done.includes(i)} onChange={()=>{setDone(d=>d.includes(i)?d.filter(n=>n!==i):[...d,i]);setPreview(false)}}/><span><small>STEP 0{i+1}</small><strong>{s}</strong><small>{done.includes(i)?"Reviewed":"Awaiting review"}</small></span></label>)}<div className="actions"><button className="action primary" onClick={()=>setPreview(v=>!v)}>{preview?"Hide preview":"Preview resolution"}</button><button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(prompt);setCopied(true)}catch{setCopied(false);setPreview(true)}}}>{copied?"Prompt copied":"Copy agent prompt"}</button></div>{preview&&<div className="result"><strong>{done.length===item.steps.length?"All steps reviewed":"Review in progress"}</strong><p style={{margin:"6px 0",color:"inherit"}}>This is a proposed change, not a verified fix. Re-scan the deployed workload before closing the issue.</p><details><summary>Agent prompt</summary><p style={{color:"inherit",overflowWrap:"anywhere"}}>{prompt}</p></details></div>}</>:<><Graph asset={item.asset} active={facet} onPick={chooseFacet}/><div className="detail-row"><span>Resource</span><b>{item.asset}</b></div><div className="detail-row"><span>{facet==="Signals"?"Evidence":facet==="References"?"Assigned team":"Context"}</span><b>{facet==="Signals"?item.signal:facet==="References"?item.owner:facet==="Exposure"?"Public ingress":"Connected assets"}</b></div><div className="actions"><button className="action primary" onClick={()=>chooseFacet("Fix")}>Inspect proposed fix</button></div></>}
+ <div className="panel-head thread-heading"><i data-port="options" aria-hidden="true" />{view.menu} <small>{item.id}</small></div>
+ {facetOrder.map(key => {
+   const selected = key === facet && stage === 3;
+   return <button key={key} data-port={selected ? "option" : undefined} aria-pressed={selected} className={"facet " + (selected ? "selected" : "")} onClick={() => chooseFacet(key)}>
+     <span>{view.options[key].label}<small>{optionSummary(item, key)}</small></span><span aria-hidden="true">›</span>
+   </button>;
+ })}
+ <div className="map-title">Explore relationships</div><Graph module={mod} asset={item.asset} active={facet} onPick={chooseFacet}/></section>}
+ {stage>=3&&<section className="panel detail active" key={facet+item.id}><div className="panel-head">{option.label}<small>{item.id}</small></div>
+ <h2 className="thread-heading"><i data-port="detail" aria-hidden="true" />{option.heading}</h2><p>{option.description}</p><div className="metrics"><div><small>Priority</small><b>{item.score} / 100</b></div><div><small>Owner</small><b style={{color:"#83a8ff"}}>{item.owner}</b></div><div><small>Next step</small><b>Review</b></div></div>
+ {facet==="steps"?<><div className="panel-head">{mod === "Issues" ? "Proposed changes" : "Review steps"} <small>{done.length}/{item.steps.length} reviewed</small></div>{item.steps.map((s,i)=><label key={s} className={"step "+(done.includes(i)?"checked":"")}><input type="checkbox" checked={done.includes(i)} onChange={()=>{setDone(d=>d.includes(i)?d.filter(n=>n!==i):[...d,i]);setPreview(false)}}/><span><small>STEP 0{i+1}</small><strong>{s}</strong><small>{done.includes(i)?"Reviewed":"Awaiting review"}</small></span></label>)}<div className="actions"><button className="action primary" onClick={()=>setPreview(v=>!v)}>{preview?"Hide preview":view.previewLabel}</button><button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(prompt);setCopiedFor(item.id)}catch{setCopiedFor("");setPreview(true)}}}>{copiedFor === item.id?"Prompt copied":"Copy agent prompt"}</button></div>{preview&&<div className="result"><strong>{done.length===item.steps.length?"All steps reviewed":"Review in progress"}</strong><p style={{margin:"6px 0",color:"inherit"}}>{view.previewNote}</p><details><summary>Agent prompt</summary><p style={{color:"inherit",overflowWrap:"anywhere"}}>{prompt}</p></details></div>}</>:<><Graph module={mod} asset={item.asset} active={facet} onPick={chooseFacet}/><div className="detail-row"><span>Resource</span><b>{item.asset}</b></div><div className="detail-row"><span>{option.label}</span><b>{optionSummary(item, facet)}</b></div>
+ <div className="actions"><button className="action primary" onClick={() => chooseFacet("steps")}>{view.reviewLink}</button></div></>}
  </section>}
  </div><div className="demo-foot"><span>Sample infrastructure</span><div className="legend"><span style={{"--c":"#f69aca"} as React.CSSProperties}>Risk</span><span style={{"--c":"#83a8ff"} as React.CSSProperties}>Relationship</span><span style={{"--c":"#9cf3ba"} as React.CSSProperties}>Action</span></div></div>
  </div></section>
