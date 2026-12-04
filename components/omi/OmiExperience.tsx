@@ -67,7 +67,7 @@ export default function OmiExperience() {
   const pendingAppFocus = useRef(false);
   const stateSelectId = useId();
   const completedCount = completed.filter(Boolean).length;
-  const activeFeature = tab === "overview" ? "results" : tab;
+  const activeFeature = tab;
 
   useEffect(() => {
     if (!retrying) return;
@@ -169,7 +169,7 @@ export default function OmiExperience() {
                     <div className="ox-loading-flower" aria-hidden="true"><span /><span /><span /><span /></div>
                     <h3>A little moment.</h3><p>Getting Juniper’s story together.</p>
                     <div className="ox-skeleton" aria-hidden="true"><span /><span /><span /></div>
-                    {!retrying && <button className="ox-soft-button" onClick={() => { preserveAppFocus(); setPreviewState("ready"); }}>Show results</button>}
+                    {!retrying && <button className="ox-soft-button" onClick={() => navigate("results")}>Show results</button>}
                   </> : previewState === "empty" ? <>
                     <div className="ox-state-emblem"><Heart size={34} strokeWidth={1.3} /></div>
                     <h3>A beginning,<br />just for Juniper.</h3><p>Her first results will live here. For now, get to know her home.</p>
