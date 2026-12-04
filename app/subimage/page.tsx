@@ -12,7 +12,6 @@ const applicationPdf = applicationAssets + "/Sergio_Pineros_SubImage_Application
 const applicationSheets: FolderSheet[] = [
   { title: "Cover letter", image: applicationAssets + "/letter.webp", alt: "My letter to the SubImage team", fit: "contain", href: applicationPdf + "#page=1" },
   { title: "Early electronics", image: applicationAssets + "/electronics.webp", alt: "A small wheeled robot on a workbench" },
-  { title: "At the shop", image: applicationAssets + "/at-the-shop.webp", alt: "Sergio with his laptop at a barbershop" },
   { title: "Résumé", image: applicationAssets + "/resume.webp", alt: "My product design experience and education", fit: "contain", href: applicationPdf + "#page=2" },
 ];
 
