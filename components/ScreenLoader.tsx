@@ -7,11 +7,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // (sample an image into a cell grid, pulse the threshold, reduced-motion
 // fallback). Tuned here for Sergio's icon and brand palette.
 
-const INK = "#9d86bc";
-const INK_DEEP = "#7f6899";
+const INK = [157, 134, 188] as const;
+const INK_DEEP = [127, 104, 153] as const;
+const DARK_PURPLE = [62, 31, 92] as const;
+const BLACK = [0, 0, 0] as const;
 const PAPER = "#ffffff";
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 const HOLD_MS = 1100;
+const WORDMARK_START_MS = 1100;
+const TRANSITION_MS = 500;
+const SEQUENCE_MS = 2100;
+const WORDMARK_HOLD_MS = 400;
 const SESSION_KEY = "sergio-portfolio-intro-seen";
 const FADE_MS = 500;
 const ICON_SRC = "/icon.svg";
@@ -28,6 +34,13 @@ type SampledGrid = {
   oy: number;
   cell: number;
 };
+
+type RGB = readonly [number, number, number];
+
+function mixInk(from: RGB, to: RGB, progress: number) {
+  const channels = from.map((channel, index) => Math.round(channel + (to[index] - channel) * progress));
+  return `rgb(${channels.join(", ")})`;
+}
 
 function luma(r: number, g: number, b: number) {
   return 0.299 * r + 0.587 * g + 0.114 * b;
@@ -82,11 +95,12 @@ async function loadIconImage(src: string): Promise<HTMLImageElement> {
 function sampleIcon(
   img: HTMLImageElement,
   width: number,
-  height: number
+  height: number,
+  isWordmark = false
 ): SampledGrid {
-  const cell = width < 480 ? 7 : width < 960 ? 8 : 9;
+  const cell = isWordmark ? Math.max(2.5, Math.min(5.5, width / 125)) : width < 480 ? 7 : width < 960 ? 8 : 9;
   const coverage = width < 480 ? 0.72 : width < 960 ? 0.58 : 0.46;
-  const cw = width * coverage;
+  const cw = isWordmark ? Math.min(width * 0.86, 650) : width * coverage;
   const ch = height * coverage;
   const srcW = img.naturalWidth || img.width || 772;
   const srcH = img.naturalHeight || img.height || 700;
@@ -109,6 +123,10 @@ function sampleIcon(
 
   const data = octx.getImageData(0, 0, cols, rows).data;
   const count = cols * rows;
+  if (isWordmark) {
+    const lum = Float32Array.from({ length: count }, (_, index) => data[index * 4 + 3] / 255);
+    return { lum, cols, rows, ox, oy, cell };
+  }
   const values: number[] = [];
   const opaque: number[] = [];
 
@@ -155,7 +173,7 @@ function sampleIcon(
   return { lum, cols, rows, ox, oy, cell };
 }
 
-export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComplete: () => void; alwaysRun?: boolean }) {
+export default function ScreenLoader({ onComplete, wordmarkSrc }: { onComplete?: () => void; wordmarkSrc?: string }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const doneRef = useRef(false);
@@ -167,13 +185,12 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
   const finish = useCallback((reduced: boolean) => {
     if (doneRef.current) return;
     doneRef.current = true;
-    try { if (!alwaysRun) sessionStorage.setItem(SESSION_KEY, "1"); } catch { /* Session storage may be unavailable. */ }
-    document.body.style.overflow = "";
+    try { if (!wordmarkSrc) sessionStorage.setItem(SESSION_KEY, "1"); } catch { /* Session storage may be unavailable. */ }
     // Reveal the site as the overlay starts dissolving — not before.
-    onCompleteRef.current();
+    onCompleteRef.current?.();
 
     overlayRef.current?.animate(
-      reduced
+      reduced || wordmarkSrc
         ? [{ opacity: 1 }, { opacity: 0 }]
         : [
             { opacity: 1, transform: "scale(1)" },
@@ -183,14 +200,15 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
     );
 
     window.setTimeout(() => setMounted(false), FADE_MS + 20);
-  }, [alwaysRun]);
+  }, [wordmarkSrc]);
 
   useEffect(() => {
+    if (!mounted) return;
     // The intro is part of the first visit, not a delay on every return.
     try {
-      if (!alwaysRun && sessionStorage.getItem(SESSION_KEY) === "1") {
+      if (!wordmarkSrc && sessionStorage.getItem(SESSION_KEY) === "1") {
         doneRef.current = true;
-        onCompleteRef.current();
+        onCompleteRef.current?.();
         setMounted(false);
         return;
       }
@@ -202,19 +220,25 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
 
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (wordmarkSrc && (reduced || !ctx)) {
+      setMounted(false);
+      return;
+    }
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     if (!ctx) {
       const fallback = window.setTimeout(() => finish(true), HOLD_MS);
       return () => {
         window.clearTimeout(fallback);
-        document.body.style.overflow = "";
+        document.body.style.overflow = previousOverflow;
       };
     }
 
     let frame = 0;
     let cancelled = false;
     let grid: SampledGrid | null = null;
+    let wordmarkGrid: SampledGrid | null = null;
     let startedAt = 0;
     const timers: number[] = [];
 
@@ -228,14 +252,7 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
       return { width, height };
     };
 
-    const draw = (now: number) => {
-      if (!grid) return;
-      const { width, height } = { width: canvas.clientWidth, height: canvas.clientHeight };
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = PAPER;
-      ctx.fillRect(0, 0, width, height);
-
-      const elapsed = Math.max(0, now - startedAt);
+    const drawDots = (grid: SampledGrid, elapsed: number, color: string, coreColor: string) => {
       const reveal = reduced ? 1 : Math.min(1, elapsed / 720);
       const eased = 1 - Math.pow(1 - reveal, 3);
       const gate = (1 - eased) * 0.9;
@@ -246,7 +263,7 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
       const { lum, cols, rows, ox, oy, cell } = grid;
       const radius = cell * 0.36;
 
-      ctx.fillStyle = INK;
+      ctx.fillStyle = color;
       ctx.beginPath();
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
@@ -262,7 +279,7 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
       ctx.fill();
 
       // A deeper lavender pass on the densest cells keeps the mark from washing out on white.
-      ctx.fillStyle = INK_DEEP;
+      ctx.fillStyle = coreColor;
       ctx.beginPath();
       const highlight = radius * 0.55;
       for (let y = 0; y < rows; y++) {
@@ -280,41 +297,67 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
       ctx.fill();
     };
 
+    const draw = (now: number) => {
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      const elapsed = Math.max(0, now - startedAt);
+      const darken = wordmarkSrc ? Math.min(1, elapsed / WORDMARK_START_MS) : 0;
+      const transition = wordmarkGrid ? Math.min(1, Math.max(0, (elapsed - WORDMARK_START_MS) / TRANSITION_MS)) : 0;
+
+      if (grid && transition < 1) {
+        ctx.globalAlpha = 1 - transition;
+        drawDots(grid, elapsed, mixInk(INK, DARK_PURPLE, darken), mixInk(INK_DEEP, DARK_PURPLE, darken));
+      }
+      if (wordmarkGrid && transition > 0) {
+        ctx.globalAlpha = transition;
+        const ink = mixInk(DARK_PURPLE, BLACK, transition);
+        drawDots(wordmarkGrid, elapsed, ink, ink);
+      }
+      ctx.globalAlpha = 1;
+    };
+
     const loop = (now: number) => {
       if (cancelled || doneRef.current) return;
       draw(now);
       if (!reduced) frame = requestAnimationFrame(loop);
     };
 
-    const resample = (img: HTMLImageElement) => {
+    let icon: HTMLImageElement | null = null;
+    let wordmark: HTMLImageElement | null = null;
+    const resample = () => {
+      if (!icon || cancelled) return;
       const { width, height } = syncCanvas();
-      grid = sampleIcon(img, width, height);
-      if (!startedAt) startedAt = performance.now();
+      grid = sampleIcon(icon, width, height);
+      if (wordmark) wordmarkGrid = sampleIcon(wordmark, width, height, true);
       draw(performance.now());
     };
 
-    timers.push(window.setTimeout(() => finish(reduced), HOLD_MS));
-
-    let icon: HTMLImageElement | null = null;
-    const ro = new ResizeObserver(() => {
-      if (!icon || cancelled) return;
-      resample(icon);
-    });
+    const ro = new ResizeObserver(resample);
     ro.observe(canvas);
 
-    loadIconImage(ICON_SRC)
-      .then((img) => {
+    const initialTimer = window.setTimeout(() => finish(reduced), wordmarkSrc ? SEQUENCE_MS : HOLD_MS);
+    timers.push(initialTimer);
+
+    const wordmarkImage = wordmarkSrc ? loadIconImage(wordmarkSrc).catch(() => null) : Promise.resolve(null);
+    Promise.all([loadIconImage(ICON_SRC), wordmarkImage])
+      .then(([image, nextWordmark]) => {
         if (cancelled || doneRef.current) return;
-        icon = img;
-        resample(img);
-        if (reduced) {
-          draw(performance.now());
-        } else {
-          frame = requestAnimationFrame(loop);
+        icon = image;
+        wordmark = nextWordmark;
+        startedAt = performance.now();
+        resample();
+        if (wordmarkSrc) {
+          window.clearTimeout(initialTimer);
+          if (wordmark) {
+            // Commit the final logo even if the browser skipped animation frames.
+            timers.push(window.setTimeout(() => draw(startedAt + SEQUENCE_MS), SEQUENCE_MS - WORDMARK_HOLD_MS));
+          }
+          timers.push(window.setTimeout(() => finish(false), wordmark ? SEQUENCE_MS : HOLD_MS));
         }
+        if (!reduced) frame = requestAnimationFrame(loop);
       })
       .catch(() => {
-        // Stay on the white overlay until the 1.5s hold elapses.
+        if (!cancelled) finish(reduced);
       });
 
     return () => {
@@ -322,9 +365,9 @@ export default function ScreenLoader({ onComplete, alwaysRun = false }: { onComp
       cancelAnimationFrame(frame);
       timers.forEach((id) => window.clearTimeout(id));
       ro.disconnect();
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
-  }, [finish, alwaysRun]);
+  }, [finish, mounted, wordmarkSrc]);
 
   if (!mounted) return null;
 

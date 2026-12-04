@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import ScreenLoader from "@/components/ScreenLoader";
 import NavigationThread from "./NavigationThread";
 import "./navigation.css";
@@ -58,12 +58,6 @@ function Graph({ asset, module, active, onPick }: {
 }
 
 export default function SubimagePage() {
-  const [intro, setIntro] = useState<"sergio" | "subimage" | "done">("sergio");
-  useEffect(() => {
-    if (intro !== "subimage") return;
-    const timer = window.setTimeout(() => setIntro("done"), 1500);
-    return () => window.clearTimeout(timer);
-  }, [intro]);
   const [mod, setMod] = useState<Module>("Issues");
   const [idx, setIdx] = useState(0);
   const [facet, setFacet] = useState<Facet>(views.Issues.initial);
@@ -103,8 +97,9 @@ export default function SubimagePage() {
     setCopiedFor("");
   }
   const prompt = `Review ${item.asset} for ${item.title}. ${item.steps.join(". ")}. Prepare a checklist for the owning team to review.`;
- return <main className="si">{intro !== "done" && <div className="subimage-loader" role="status" aria-label="Loading Subimage"><img src="/subimage/wordmark.svg" alt="Subimage" /></div>}{intro === "sergio" && <ScreenLoader alwaysRun onComplete={() => setIntro("subimage")} />}<style>{`
- .subimage-loader{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:#fff}.subimage-loader img{width:min(220px,55vw);height:auto;animation:subimage-appear .55s ease both}@keyframes subimage-appear{from{opacity:0}to{opacity:1}}
+ return <main className="si">
+ <ScreenLoader wordmarkSrc="/subimage/wordmark.svg" />
+ <style>{`
  .si{--bg:#090f15;--panel:#101a23;--line:#2a3c49;--green:#9cf3ba;--pink:#f69aca;--blue:#83a8ff;min-height:100vh;background:#f7f9f5;color:#15241c;font-family:var(--font-dm-sans),Arial,sans-serif;line-height:1.45;overflow:hidden}
  .si *{box-sizing:border-box}.si button,.si input{font:inherit}.si button{cursor:pointer}.si a{color:inherit;text-decoration:none}.si button:focus-visible,.si a:focus-visible,.si input:focus-visible{outline:2px solid #83a8ff;outline-offset:3px}.si .top{max-width:1440px;margin:auto;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dedfd8;gap:20px}.si .wordmark{width:132px;height:auto;display:block}.si .bar .wordmark{width:102px;filter:invert(1)}.si .top nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600}.si .top nav a:hover{text-decoration:underline}
  .si .si-intro-section{width:90%;max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding:clamp(36px,4vw,64px) 0}
