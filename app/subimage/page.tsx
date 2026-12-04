@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import ScreenLoader from "@/components/ScreenLoader";
 import NavigationThread from "./NavigationThread";
 import ResourceMap from "./ResourceMap";
@@ -24,6 +24,47 @@ function Mark() {
 }
 
 export default function SubimagePage() {
+  const applicationRef = useRef<HTMLElement>(null);
+  const cancelFolderArrival = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelFolderArrival.current?.(), []);
+
+  function openFolderAtArrival(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    cancelFolderArrival.current?.();
+
+    const footer = applicationRef.current;
+    const scroller = document.scrollingElement;
+    const toggle = footer?.querySelector<HTMLButtonElement>("button.ffl-hint");
+    if (!footer || !scroller || toggle?.getAttribute("aria-expanded") !== "false") return;
+
+    const listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
+    const arrivalFrame = requestAnimationFrame(checkArrival);
+    const timeout = window.setTimeout(cancel, 2200);
+    cancelFolderArrival.current = cancel;
+
+    function cancel() {
+      listeners.abort();
+      cancelAnimationFrame(arrivalFrame);
+      window.clearTimeout(timeout);
+      cancelFolderArrival.current = null;
+    }
+
+    function checkArrival() {
+      if (!footer || !scroller || !toggle) return;
+      const footerTop = scroller.scrollTop + footer.getBoundingClientRect().top;
+      const destination = Math.min(footerTop, scroller.scrollHeight - scroller.clientHeight);
+      if (Math.abs(destination - scroller.scrollTop) > 20) return;
+      cancel();
+      if (toggle.getAttribute("aria-expanded") === "false") toggle.click();
+    }
+
+    document.addEventListener("scroll", checkArrival, options);
+    document.addEventListener("scrollend", cancel, options);
+    window.addEventListener("wheel", cancel, options);
+    window.addEventListener("touchstart", cancel, options);
+  }
+
   const [mod, setMod] = useState<Module>("Issues");
   const [idx, setIdx] = useState(0);
   const [facet, setFacet] = useState<Facet>(views.Issues.initial);
@@ -85,12 +126,11 @@ export default function SubimagePage() {
  .si-application .ffl-head{letter-spacing:.12em;line-height:1.25;row-gap:.6em}
  .si-application .ffl-title{font-weight:600;letter-spacing:-.045em;text-transform:none;margin-bottom:.25em}
  .si-application .ffl-cover{background:linear-gradient(110deg,#7cbbaa99,#214737e8 28%,#153829f5 62%,#45705bd9);box-shadow:inset 0 0 0 1px #aae7c69c,inset 0 0 36px #5ea37b45}
- .si-application .ffl-foot{justify-content:flex-end}.si-application .ffl-mark{max-width:30%}
  .si-application .ffl-cap{display:block;text-align:left}.si-application .ffl-name{font-size:1em}
  .si .si-application a.ffl-document{color:#14261d;background:#a3edbf;font-weight:650}.si .si-application a.ffl-document:hover{background:#c2f6d5}
  .si .si-application-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:0 18px 26px;font-size:14px;color:#dde7df}.si .si-application-links a:hover{text-decoration:underline}
 `}</style>
- <header className="top"><Mark/><nav><a href="#approach">Design approach</a><a href="#demo">Interactive demo</a><a href="#application" onClick={() => { const button = document.querySelector<HTMLButtonElement>("#application .ffl-hint"); if (button?.getAttribute("aria-expanded") === "false") button.click(); }}>About me</a></nav></header>
+ <header className="top"><Mark/><nav><a href="#approach">Design approach</a><a href="#demo">Interactive demo</a><a href="#application" onClick={openFolderAtArrival}>About me</a></nav></header>
  <section className="si-intro-section">
    <div className="intro">
      <h1>Follow the signal.<br/><span>Find the fix.</span></h1>
@@ -130,12 +170,11 @@ export default function SubimagePage() {
  </div><div className="demo-foot"><span>Sample infrastructure</span><div className="legend"><span style={{"--c":"#f69aca"} as React.CSSProperties}>Risk</span><span style={{"--c":"#83a8ff"} as React.CSSProperties}>Relationship</span><span style={{"--c":"#9cf3ba"} as React.CSSProperties}>Action</span></div></div>
  </div></section>
  <section id="approach" className="story"><div><h2>Keep the evidence<br/>in view.</h2><p>Subimage already connects security evidence to prioritized issues and remediation. This exploration focuses on keeping that context visible as an engineer moves from a finding to its resolution.</p><p>I wanted an engineer reviewing a fix to be able to look back at the original signal in one click.</p></div><div>{[["Progressive disclosure","Each selection opens the next layer, preserving the path you took."],["A graph that navigates","Select a resource to see where it runs, what it uses, or where it was built."],["Color with a purpose","Pink marks the finding and green marks what you’re inspecting."]].map(([title,body])=><div className="principle" key={title}><span className="swatch" aria-hidden="true"/><div><b>{title}</b><p>{body}</p></div></div>)}</div></section>
- <footer id="application" className="si-application" aria-label="Application from Sergio Piñeros">
+ <footer ref={applicationRef} id="application" className="si-application" aria-label="Application from Sergio Piñeros">
    <FrostedFolderLookbook
      title="Sergio Piñeros"
      subtitle="Product Designer"
      line="SubImage"
-     wordmark="SP"
      sheets={applicationSheets}
      tint="#9cf3ba"
      background="#0b1416"
