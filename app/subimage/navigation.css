@@ -1,0 +1,113 @@
+.si .workspace {
+  position: relative;
+  isolation: isolate;
+  column-gap: clamp(18px, 1.6vw, 30px);
+}
+.si .workspace .panel { animation-name: si-panel-appear; }
+@keyframes si-panel-appear { from { opacity: .55; } to { opacity: 1; } }
+.si-navigation-thread {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: #93f3ce;
+}
+.si-thread-segment path {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #78f4caa1);
+  stroke-dasharray: 1;
+  animation: si-thread-draw .32s ease-out both;
+}
+.si-thread-segment + .si-thread-segment path { animation-delay: .09s; }
+.si-thread-segment circle { fill: #c8ffe8; stroke: #68cdaa; stroke-width: 1; }
+@keyframes si-thread-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.si .workspace .facet.selected {
+  background: #172e2c;
+  color: #c5ffe3;
+  border-color: #8ef2c7;
+  box-shadow: inset 0 0 10px #7af5c010;
+}
+.si .workspace .detail.active { border-color: #64bc9d; }
+.si .workspace .thread-heading { position: relative; }
+.si .workspace i[data-port] {
+  width: 0;
+  height: 0;
+  position: absolute;
+  top: 50%;
+  left: -13px;
+}
+.si .workspace .thread-context { display: none; }
+.si .bar .crumb { gap: 0; }
+.si .bar .crumb span[aria-hidden] {
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-inline: 6px;
+  background: #649785;
+}
+.si .bar .crumb b { color: #a2f4ce; }
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .si .demo .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.2fr); }
+  .si .demo .workspace.s1 { grid-template-columns: minmax(0, 1fr); }
+  .si .demo .workspace.s2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .si .demo .workspace .rail {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .si .workspace .rail .panel-head { margin: 0; }
+  .si .workspace .rail button { width: auto; }
+  .si .demo .workspace.s3 .detail { grid-column: auto; }
+}
+
+@media (max-width: 800px) {
+  .si .demo .workspace {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 10px;
+    padding-left: 18px;
+  }
+  .si .demo .workspace .rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3px;
+    align-items: center;
+    margin-left: -18px;
+  }
+  .si .workspace .rail .panel-head { display: none; }
+  .si .workspace .rail button { width: auto; padding: 7px; }
+  .si .demo .workspace .issue-list, .si .demo .workspace .facet-list { display: block; }
+  .si .demo :is(.s2, .s3) .issue-list, .si .demo .s3 .facet-list { padding: 0; }
+  .si .demo :is(.s2, .s3) .issue-list > :not(.thread-context),
+  .si .demo .s3 .facet-list > :not(.thread-context) { display: none; }
+  .si .demo :is(.s2, .s3) .issue-list > .thread-context,
+  .si .demo .s3 .facet-list > .thread-context {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 10px;
+    width: 100%;
+    text-align: left;
+    border-radius: inherit;
+    padding: 10px 13px;
+    color: #edf4f2;
+    background: #17222d;
+  }
+  .si .thread-context small { grid-column: 1; color: var(--pink); font: 12px/1.4 ui-monospace, monospace; }
+  .si .facet-list .thread-context small { color: #a2f4ce; }
+  .si .thread-context strong { grid-column: 1; font-size: 15px; line-height: 1.35; }
+  .si .thread-context .edit { grid-column: 2; grid-row: 1 / 3; color: #c4d8d1; font-size: 13px; text-decoration: underline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .si-thread-segment path, .si .workspace .panel { animation: none; }
+}
