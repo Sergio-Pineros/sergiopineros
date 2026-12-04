@@ -20,6 +20,7 @@
 .ox-feature-mark svg { width: 23px; height: 23px; stroke-width: 1.4; }
 .ox-feature-text { display: flex; flex: 1; flex-direction: column; gap: 9px; }
 .ox-feature-title { font-size: 20px; line-height: 1.3; }
+.ox-feature-title-short { display: none; }
 .ox-feature-copy { font-size: 16px; line-height: 1.5; color: #6d5b56; display: none; max-width: 350px; }
 .ox-feature.is-active .ox-feature-copy { display: block; animation: ox-enter .3s both; }
 .ox-feature.is-active .ox-feature-title, .ox-feature.is-active .ox-feature-mark, .ox-feature:hover .ox-feature-title { color: #1279d2; }
@@ -191,3 +192,28 @@
 @media (max-width: 500px) { .ox-section { padding: 65px 0; scroll-margin-top: 78px; } .ox-layout { width: calc(100% - 40px); gap: 28px; } .ox-editorial h2 { font-size: 46px; } .ox-eyebrow { font-size: 14px; } .ox-intro { font-size: 17px; line-height: 1.5; max-width: 335px; } .ox-feature { padding: 20px 0 !important; gap: 13px; } .ox-feature-title { font-size: 18px; } .ox-feature-copy { font-size: 16px; } .ox-feature-mark { flex-basis: 22px; } .ox-feature-mark svg { width: 21px; height: 21px; } .ox-state-control { grid-template-columns: 1fr; gap: 10px; } .ox-state-control > p { font-size: 16px; } .ox-select-wrap { flex-direction: row; align-items: center; gap: 12px; margin-top: 5px; } .ox-stage { margin-inline: -9px; padding: 20px 12px 17px; border-radius: 23px; } .ox-stage-caption { padding-inline: 7px; margin-bottom: 19px; align-items: flex-start; } .ox-stage-caption > span:last-child { max-width: 160px; line-height: 1.4; } .ox-phone { height: 714px; border-width: 5px; border-radius: 36px; } .ox-stage-footer { margin-top: 20px !important; } .ox-app-header { padding-inline: 17px; } .ox-screen { padding-inline: 17px; } }
 @media (max-width: 359px) { .ox-layout { width: calc(100% - 32px); } .ox-editorial h2 { font-size: 42px; } .ox-stage { padding-inline: 8px; margin-inline: -8px; } .ox-stage-caption { flex-direction: column; gap: 6px; } .ox-stage-caption > span:last-child { max-width: none; } .ox-app-header { padding-inline: 14px; } .ox-screen { padding-inline: 14px; } .ox-screen h3 { font-size: 31px; } .ox-screen-title-row h3 { font-size: 28px; } .ox-marker { gap: 9px; } .ox-marker-change { width: 23px; } .ox-feature-title { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .ox-section *, .ox-section *::before, .ox-section *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Keep the working app close to its controls on small screens. */
+@media (max-width: 900px) {
+  .ox-layout { row-gap: 22px; }
+  .ox-editorial { display: contents; }
+  .ox-editorial > .ox-eyebrow { order: 1; }
+  .ox-editorial h2 { order: 2; margin-top: 0; }
+  .ox-intro { order: 3; margin-top: 0 !important; }
+  .ox-features { order: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 4px; padding: 5px; border: 0; border-radius: 99px; background: #eee8dc; }
+  .ox-feature { justify-content: center; align-items: center; gap: 8px; min-height: 45px; padding: 10px 7px !important; border: 0 !important; border-radius: 99px; text-align: center; }
+  .ox-feature.is-active { background: #fffdf7; box-shadow: 0 2px 6px #5942410a; }
+  .ox-feature-text { flex: initial; }
+  .ox-feature-title { font-size: 16px; }
+  .ox-feature-title-full, .ox-feature-copy, .ox-feature.is-active .ox-feature-copy, .ox-feature-plus { display: none; }
+  .ox-feature-title-short { display: inline; }
+  .ox-feature-mark { flex-basis: 18px; padding-top: 0; display: flex; }
+  .ox-feature-mark svg { width: 18px; height: 18px; }
+  .ox-stage { order: 5; margin-top: 0; }
+  .ox-state-control { order: 6; margin-top: 8px; padding-top: 26px; border-top: 1px solid #ded8cd; }
+}
+@media (max-width: 500px) {
+  .ox-layout { row-gap: 20px; }
+  .ox-feature-title { font-size: 15px; }
+  .ox-state-control { row-gap: 12px; }
+}

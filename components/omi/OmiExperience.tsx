@@ -15,10 +15,10 @@ const markers: Marker[] = [
   { id: "sdma", name: "SDMA", category: "Kidneys", unit: "µg/dL", previous: 11, current: 13, description: "Seeing both years together gives your vet more context for the next conversation." },
 ];
 
-const features: { id: AppTab; title: string; copy: string }[] = [
-  { id: "results", title: "Understand the changes", copy: "Last year and this year, side by side. Every number has a little context." },
-  { id: "plan", title: "Make a little progress", copy: "A clear next step. A small sense of progress. Care that fits into everyday life." },
-  { id: "chat", title: "Keep the conversation going", copy: "A place for the questions that come after the results." },
+const features: { id: AppTab; title: string; shortTitle: string; copy: string }[] = [
+  { id: "results", title: "Understand the changes", shortTitle: "Results", copy: "Last year and this year, side by side. Every number has a little context." },
+  { id: "plan", title: "Make a little progress", shortTitle: "Plan", copy: "A clear next step. A small sense of progress. Care that fits into everyday life." },
+  { id: "chat", title: "Keep the conversation going", shortTitle: "Ask Omi", copy: "A place for the questions that come after the results." },
 ];
 
 const tasks = [
@@ -123,8 +123,8 @@ export default function OmiExperience() {
   ];
 
   return (
-    <section id="experience" className="ox-section" aria-labelledby="ox-heading">
-      <div className="ox-layout">
+    <section className="ox-section" aria-labelledby="ox-heading">
+      <div id="experience" className="ox-layout">
         <div className="ox-editorial">
           <p className="ox-eyebrow">THE EVERYDAY EXPERIENCE</p>
           <h2 id="ox-heading">Their whole story.<br />In one place.</h2>
@@ -133,7 +133,7 @@ export default function OmiExperience() {
             {features.map((feature, i) => (
               <button key={feature.id} className={`ox-feature ${activeFeature === feature.id ? "is-active" : ""}`} onClick={() => navigate(feature.id)} aria-pressed={activeFeature === feature.id}>
                 <span className="ox-feature-mark" aria-hidden="true">{i === 0 ? <Activity /> : i === 1 ? <Heart /> : <MessageCircle />}</span>
-                <span className="ox-feature-text"><span className="ox-feature-title">{feature.title}</span><span className="ox-feature-copy">{feature.copy}</span></span>
+                <span className="ox-feature-text"><span className="ox-feature-title"><span className="ox-feature-title-full">{feature.title}</span><span className="ox-feature-title-short">{feature.shortTitle}</span></span><span className="ox-feature-copy">{feature.copy}</span></span>
                 <span className="ox-feature-plus" aria-hidden="true"><Plus /></span>
               </button>
             ))}
