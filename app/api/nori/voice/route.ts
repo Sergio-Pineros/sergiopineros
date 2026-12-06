@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (requests >= 30) return new Response(null, {status:429});
   requests++;
   try {
-    const response = await fetch("https://api.deepgram.com/v1/listen?model=nova-3&language=multi&smart_format=true", {
+    const response = await fetch("https://api.deepgram.com/v1/listen?model=nova-3&language=multi&smart_format=true&keyterm=towel&keyterm=lavender&keyterm=sage", {
       method: "POST", headers: { Authorization: "Token " + key, "Content-Type": "audio/wav" }, body: audio, signal: AbortSignal.timeout(12000), cache: "no-store"
     });
     if (!response.ok) return new Response(null, {status:502});
