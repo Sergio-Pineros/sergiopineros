@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw, AudioLines, Volume2, VolumeX } from "lucide-react";
+import Voice from "./Voice";
 import "./nori.css";
 
 type Phase = "ready" | "listen" | "choose" | "work" | "done";
 type Basket = "Lavender" | "Sage";
-const status = { ready: "Ready", listen: "Listening", choose: "Waiting for you", work: "Moving", done: "Complete" };
+const status = { ready: "Ready", listen: "Your turn", choose: "Waiting for you", work: "Moving", done: "Complete" };
 
-export default function Nori() {
+export default function Nori({deepgram}: {deepgram:boolean}) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [basket, setBasket] = useState<Basket>("Lavender");
   const [sound, setSound] = useState(false);
+  const voiceMuted = useRef(false);
   const audio = useRef<AudioContext | null>(null);
   const art = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
@@ -29,7 +31,7 @@ export default function Nori() {
       controls.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
     }
   }, [phase]);
-  useEffect(() => () => { void audio.current?.close(); }, []);
+  useEffect(() => () => { void audio.current?.close(); window.speechSynthesis?.cancel(); }, []);
   function chime(on = sound, pitch = 440) {
     if (!on || !window.AudioContext) return;
     const ctx = audio.current ??= new AudioContext();
@@ -48,6 +50,21 @@ export default function Nori() {
   }
   function advance(next: Phase) { look(0); chime(); setPhase(next); }
   const line = { ready: "Say hello to Nori.", listen: "What can I help with?", choose: "Which basket?", work: "Putting the towel away…", done: "All tucked away." }[phase];
+  function spoken(input:string) {
+    const words=input.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    let response="";
+    if (phase === "choose") {
+      const lavender=/\b(lavender|lavanda|purple|morad[ao]|lila|left|izquierda)\b/.test(words);
+      const sage=/\b(sage|green|verde|salvia|right|derecha)\b/.test(words);
+      if (lavender === sage) return false;
+      setBasket(lavender ? "Lavender" : "Sage"); advance("work"); look(lavender ? -10 : 10,4);
+      response=lavender ? "Lavender basket. On it." : "Sage basket. On it.";
+    } else if (/\b(towels?|toallas?)\b/.test(words)) { advance("choose"); response="Which basket? Lavender or sage?"; }
+    else if (phase==="ready" && /\b(hey|hi|hello|hola|nori)\b/.test(words)) { advance("listen"); response="What can I help with?"; }
+    else return false;
+    if ("speechSynthesis" in window && !voiceMuted.current) { const reply=new SpeechSynthesisUtterance(response); reply.lang="en-US"; window.speechSynthesis.speak(reply); setSound(true); }
+    return true;
+  }
   return <main className="nori-page" data-phase={phase}>
     <header className="nori-mast"><span className="nori-sign"><i aria-hidden="true"/><b>nori</b></span><span>Expression study <b>/</b> A3</span></header>
     <section className="nori-stage" aria-label="Nori expression simulator" onPointerMove={e => {
@@ -67,8 +84,9 @@ export default function Nori() {
       </div>
     </section>
     <section className="nori-console" aria-label="Conversation controls">
-      <div className="nori-status"><span><i/>{status[phase]}</span><button aria-label={sound ? "Mute sound" : "Enable sound"} aria-pressed={sound} onClick={() => { chime(!sound, 560); setSound(!sound); }}>{sound ? <Volume2/> : <VolumeX/>}</button></div>
+      <div className="nori-status"><span><i/>{status[phase]}</span><button aria-label={sound ? "Mute sound" : "Enable sound"} aria-pressed={sound} onClick={() => { voiceMuted.current=sound; if(sound) window.speechSynthesis?.cancel(); chime(!sound, 560); setSound(!sound); }}>{sound ? <Volume2/> : <VolumeX/>}</button></div>
       <div aria-live="polite" aria-atomic="true"><h2>{line}</h2>{phase === "done" && <p>One towel in the {basket.toLowerCase()} basket.</p>}</div>
+      {phase !== "work" && phase !== "done" && <Voice key={phase} deepgram={deepgram} onText={spoken} hint={phase==="choose" ? "Say lavender or sage." : "Try “Put the towel away.”"}/>}
       <div className="nori-actions" ref={controls}>
         {phase === "ready" && <button onClick={() => advance("listen")}><AudioLines/> Hey Nori <ArrowRight/></button>}
         {phase === "listen" && <button onClick={() => advance("choose")}>Put the towel away <ArrowRight/></button>}
