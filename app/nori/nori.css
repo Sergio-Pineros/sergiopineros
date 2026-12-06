@@ -38,3 +38,32 @@
 @media(max-width:600px){.nori-mast{height:64px}.nori-stage{height:clamp(305px,52svh,440px);border-radius:18px}.nori-art{height:auto;width:min(86%,395px);bottom:7%}.nori-stage h1{margin-top:24px;font-size:clamp(59px,15vw,80px)}.nori-orbit{width:78%;bottom:4%}.nori-console{padding-top:22px}.nori-status button{right:0}.nori-console h2{margin:13px 0 19px}}
 @media(prefers-reduced-motion:reduce){.nori-page *{animation:none!important;transition:none!important}.nori-eyes{transform:none}}
 .nori-voice button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#e6ecd9;color:#2d3823;border:1px solid #bac7a6;border-radius:28px;padding:10px 22px;min-height:44px;font:inherit;font-weight:600}.nori-voice button[aria-pressed=true]{background:#d8cce8;border-color:#a998bd}.nori-voice button:disabled{opacity:.72}.nori-voice p:empty{display:none}.nori-voice p{margin:10px 0 0}.nori-voice{margin:0 0 12px}
+.nori-actions{flex-wrap:wrap}
+.nori-actions .nori-example{background:#f4f3eb;border:1px solid #d8d8cb;color:#363b2e;font-size:16px;min-height:44px;padding:8px 14px;gap:8px}
+.nori-actions .nori-example:hover{background:#e8ebdf}
+.nori-props{position:absolute;inset:0;pointer-events:none;container-type:inline-size}
+.nori-bin,.nori-cloth{position:absolute;bottom:5%;height:clamp(24px,4vw,54px);width:clamp(45px,7vw,90px);border-radius:5px 5px 26% 26%;box-shadow:inset 1px -4px 7px #3f354333,0 5px 6px #423b4a25}
+.nori-bin{left:calc(18% - clamp(22.5px,3.5vw,45px));border-top:5px solid #887699;background:repeating-linear-gradient(90deg,#b5a0c5 0 4px,#bdaace 4px 7px)}
+.nori-bin.sage{left:calc(82% - clamp(22.5px,3.5vw,45px));border-color:#7c927a;background:repeating-linear-gradient(90deg,#9eb399 0 4px,#acc1a6 4px 7px)}
+.nori-cloth{left:calc(50% - clamp(15px,2.5vw,33px));bottom:9%;width:clamp(30px,5vw,66px);height:clamp(12px,2vw,27px);border-radius:7px 6px 5px 7px;background:repeating-linear-gradient(0deg,#e2cfac 0 3px,#f4e6ca 3px 8px);--target:-32cqw}
+[data-basket=Sage] .nori-cloth{--target:32cqw}
+[data-phase=work] .nori-cloth{animation:nori-tuck 2.4s cubic-bezier(.4,0,.2,1) both}
+[data-phase=done] .nori-cloth{transform:translate(var(--target),-30%)}
+@keyframes nori-tuck{0%,10%{transform:translate(0,0)}32%{transform:translate(0,-240%) rotate(-8deg)}72%{transform:translate(var(--target),-210%) rotate(5deg)}90%,100%{transform:translate(var(--target),-30%)}}
+.nori-lamp{position:absolute;width:clamp(50px,9vw,105px);aspect-ratio:.68;bottom:6%;left:76%}
+.nori-stem{position:absolute;inset:17% 46% 4%;border-radius:5px;background:linear-gradient(90deg,#6c644f,#ccc5ac,#897f65)}
+.nori-stem:after{content:"";position:absolute;bottom:-3%;left:-250%;width:600%;height:9%;border-radius:50%;background:#9e9377;box-shadow:0 3px 3px #54475a50}
+.nori-shade{position:absolute;inset:0 0 55%;clip-path:polygon(22% 2%,78% 2%,100% 100%,0 100%);border-radius:7%;background:repeating-linear-gradient(85deg,#ffe4a7 0 5px,#f6d392 5px 8px)}
+.nori-glow{position:absolute;inset:-70% -120%;background:radial-gradient(ellipse,#fff0aaad,transparent 67%);border-radius:50%}
+[data-phase=work] .nori-glow,[data-phase=work] .nori-shade{animation:nori-switch 2.3s both}
+@keyframes nori-switch{0%,34%{filter:brightness(.67) saturate(.4)}38%{opacity:.8}50%,100%{filter:none}}
+[data-phase=work] .nori-glow{animation-name:nori-light}
+@keyframes nori-light{0%,34%{opacity:0}49%,100%{opacity:1}}
+[data-scene=lamp][data-phase=work] .nori-head{transform:rotate(7deg) translateX(3%)}
+[data-scene=look][data-phase=work] .nori-head{animation:nori-survey 2.7s ease-in-out both}
+[data-scene=look][data-phase=work] .nori-eyes{animation:nori-glance 2.7s ease-in-out both}
+@keyframes nori-survey{0%,100%{transform:perspective(700px) rotateY(0)}20%,37%{transform:perspective(700px) rotateY(-30deg) rotate(-5deg)}64%,80%{transform:perspective(700px) rotateY(30deg) rotate(5deg)}}
+@keyframes nori-glance{0%,100%{transform:none}14%,37%{transform:translateX(-12%)}60%,80%{transform:translateX(12%)}}
+.nori-progress i{animation-duration:2.8s}
+@media(max-width:600px){.nori-actions{gap:7px}.nori-actions .nori-example{font-size:16px;padding:8px 12px}.nori-lamp{left:79%}}
+@media(prefers-reduced-motion:reduce){[data-phase=work] .nori-cloth{transform:translate(var(--target),-30%)}}
