@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Nori />;
+  return <Nori deepgram={Boolean(process.env.NORI_DEEPGRAM_API_KEY)} />;
 }
