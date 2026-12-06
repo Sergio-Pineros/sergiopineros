@@ -67,3 +67,10 @@
 .nori-progress i{animation-duration:2.8s}
 @media(max-width:600px){.nori-actions{gap:7px}.nori-actions .nori-example{font-size:16px;padding:8px 12px}.nori-lamp{left:79%}}
 @media(prefers-reduced-motion:reduce){[data-phase=work] .nori-cloth{transform:translate(var(--target),-30%)}}
+.nori-mast a{font-weight:500;color:#364529;text-decoration:none;padding:10px 0}
+.nori-mast a:hover,.nori-folder nav a:hover{text-decoration:underline}
+.nori-stage{background:radial-gradient(ellipse at 50% 56%,#f2f5e6,transparent 58%),linear-gradient(145deg,#d7e4be,#e4e8da 60%,#bac7aa)}
+.nori-stage h1{font-family:var(--font-dm-sans,Arial),sans-serif;font-weight:550;color:#21291d}.nori-stage h1 span{color:#6c8d35}
+.nori-folder{width:100%;max-width:1440px;overflow:hidden;border-radius:24px;margin:clamp(48px,10vh,120px) auto 0;background:#172014;color:#f5f7ed}
+.nori-folder nav{display:flex;justify-content:center;gap:26px;padding:0 20px 28px;font-size:17px}
+.nori-folder .ffl-cover{background:linear-gradient(110deg,#a0b781ba,#4e6339e8 32%,#334829f5 78%,#6e844ecc)}
