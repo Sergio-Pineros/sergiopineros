@@ -1,16 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, RotateCcw, AudioLines, Volume2, VolumeX } from "lucide-react";
+import { LampDesk, ScanEye, Shirt, Volume2, VolumeX } from "lucide-react";
 import Voice from "./Voice";
 import "./nori.css";
 
 type Phase = "ready" | "listen" | "choose" | "work" | "done";
 type Basket = "Lavender" | "Sage";
+const scenes = {
+  towel: { phrase: "Put the towel away", icon: Shirt, moving: "Putting the towel away…", done: "All tucked away." },
+  lamp: { phrase: "Turn on the lamp", icon: LampDesk, moving: "Switching on the lamp…", done: "The light is on." },
+  look: { phrase: "Look around", icon: ScanEye, moving: "Taking a look around…", done: "Back to you." },
+} as const;
+type Scene = keyof typeof scenes;
 const status = { ready: "Ready", listen: "Your turn", choose: "Waiting for you", work: "Moving", done: "Complete" };
 
 export default function Nori({deepgram}: {deepgram:boolean}) {
   const [phase, setPhase] = useState<Phase>("ready");
+  const [scene,setScene] = useState<Scene>("towel");
   const [basket, setBasket] = useState<Basket>("Lavender");
   const [sound, setSound] = useState(false);
   const voiceMuted = useRef(false);
@@ -23,7 +30,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
   };
   useEffect(() => {
     if (phase !== "work") return;
-    const timer = window.setTimeout(() => setPhase("done"), 1900);
+    const timer = window.setTimeout(() => setPhase("done"), 2800);
     return () => clearTimeout(timer);
   }, [phase]);
   useEffect(() => {
@@ -49,24 +56,35 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     }).catch(() => {});
   }
   function advance(next: Phase) { look(0); chime(); setPhase(next); }
-  const line = { ready: "Say hello to Nori.", listen: "What can I help with?", choose: "Which basket?", work: "Putting the towel away…", done: "All tucked away." }[phase];
+  function play(action:Scene, destination?:Basket) {
+    setScene(action);
+    if (action === "towel" && !destination) { advance("choose"); return; }
+    if (destination) setBasket(destination);
+    advance("work");
+    if(destination) look(destination === "Sage" ? 10 : -10,4);
+  }
+  const line = { ready: "What should Nori do?", listen: "What can I help with?", choose: "Which basket?", work: scenes[scene].moving, done: scenes[scene].done }[phase];
   function spoken(input:string) {
     const words=input.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     let response="";
     const towel=/\b(towels?|toallas?)\b/.test(words);
     const lavender=/\b(lavender|lavanda|purple|morad[ao]|lila|left|izquierda)\b/.test(words);
     const sage=/\b(sage|green|verde|salvia|right|derecha)\b/.test(words);
-    if (phase === "choose" || (towel && lavender !== sage)) {
+    if (/\b(lamp|light|lampara|luz)\b/.test(words) && /\b(on|light up|enciende|enciendas|prende|prendas|encender)\b/.test(words)) {
+      play("lamp"); response="Turning on the lamp.";
+    } else if (/\b(look around|scan the room|mira alrededor|mira a tu alrededor|busca alrededor)\b/.test(words)) {
+      play("look"); response="Taking a look around.";
+    } else if (phase === "choose" || (towel && lavender !== sage)) {
       if (lavender === sage) return false;
-      setBasket(lavender ? "Lavender" : "Sage"); advance("work"); look(lavender ? -10 : 10,4);
+      play("towel",lavender ? "Lavender" : "Sage");
       response=lavender ? "Lavender basket. On it." : "Sage basket. On it.";
-    } else if (towel) { advance("choose"); response="Which basket? Lavender or sage?"; }
-    else if (phase==="ready" && /\b(hey|hi|hello|hola|nori)\b/.test(words)) { advance("listen"); response="What can I help with?"; }
+    } else if (towel) { play("towel"); response="Which basket? Lavender or sage?"; }
+    else if ((phase==="ready" || phase==="done") && /\b(hey|hi|hello|hola|nori)\b/.test(words)) { advance("listen"); response="What can I help with?"; }
     else return false;
     if ("speechSynthesis" in window && !voiceMuted.current) { const reply=new SpeechSynthesisUtterance(response); reply.lang="en-US"; window.speechSynthesis.speak(reply); setSound(true); }
     return true;
   }
-  return <main className="nori-page" data-phase={phase}>
+  return <main className="nori-page" data-phase={phase} data-scene={scene} data-basket={basket}>
     <header className="nori-mast"><span className="nori-sign"><i aria-hidden="true"/><b>nori</b></span><span>Expression study <b>/</b> A3</span></header>
     <section className="nori-stage" aria-label="Nori expression simulator" onPointerMove={e => {
       if (e.pointerType === "touch" || phase !== "ready") return;
@@ -83,17 +101,23 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
             <div className="nori-grille"/><i className="nori-screw le"/><i className="nori-screw ri"/>
           </div></div>
       </div>
+      {(phase==="choose" || phase==="work" || phase==="done") && <div className="nori-props" aria-hidden="true">
+        {scene==="towel" && <><i className="nori-cloth"/><i className="nori-bin lavender"/><i className="nori-bin sage"/></>}
+        {scene==="lamp" && <div className="nori-lamp"><i className="nori-glow"/><i className="nori-stem"/><i className="nori-shade"/></div>}
+      </div>}
     </section>
     <section className="nori-console" aria-label="Conversation controls">
       <div className="nori-status"><span><i/>{status[phase]}</span><button aria-label={sound ? "Mute sound" : "Enable sound"} aria-pressed={sound} onClick={() => { voiceMuted.current=sound; if(sound) window.speechSynthesis?.cancel(); chime(!sound, 560); setSound(!sound); }}>{sound ? <Volume2/> : <VolumeX/>}</button></div>
-      <div aria-live="polite" aria-atomic="true"><h2>{line}</h2>{phase === "done" && <p>One towel in the {basket.toLowerCase()} basket.</p>}</div>
-      {phase !== "work" && phase !== "done" && <Voice key={phase} deepgram={deepgram} onText={spoken} hint={phase==="choose" ? "Say lavender or sage." : "Try “Put the towel away.”"}/>}
+      <div aria-live="polite" aria-atomic="true"><h2>{line}</h2>{phase === "done" && scene==="towel" && <p>One towel in the {basket.toLowerCase()} basket.</p>}</div>
+      {phase !== "work" && <Voice key={phase+scene} deepgram={deepgram} onText={spoken} hint={phase==="choose" ? "Say lavender or sage." : "Try “Put the towel away.”"}/>}
       <div className="nori-actions" ref={controls}>
-        {phase === "ready" && <button onClick={() => advance("listen")}><AudioLines/> Hey Nori <ArrowRight/></button>}
-        {phase === "listen" && <button onClick={() => advance("choose")}>Put the towel away <ArrowRight/></button>}
-        {phase === "choose" && (["Lavender","Sage"] as const).map((b,i) => <button className="nori-choice" key={b} onFocus={() => look(i ? 10 : -10)} onPointerEnter={() => look(i ? 10 : -10)} onClick={() => { setBasket(b); advance("work"); look(i ? 10 : -10, 4); }}><i data-color={b}/>{b}</button>)}
+        {(phase==="ready" || phase==="listen" || phase==="done") && (Object.keys(scenes) as Scene[]).map(id=>{
+          const {icon:Icon,phrase}=scenes[id];
+          return <button className="nori-example" key={id} onClick={()=>play(id)}><Icon/>{phrase}</button>;
+        })}
+        {phase === "choose" && (["Lavender","Sage"] as const).map((b,i) => <button className="nori-choice" key={b} onFocus={() => look(i ? 10 : -10)} onPointerEnter={() => look(i ? 10 : -10)} onClick={() => { play("towel",b); }}><i data-color={b}/>{b}</button>)}
         {phase === "work" && <div className="nori-progress" aria-hidden="true"><i/></div>}
-        {phase === "done" && <button onClick={() => advance("ready")}><RotateCcw/> Try again</button>}
+
       </div>
     </section>
   </main>;
