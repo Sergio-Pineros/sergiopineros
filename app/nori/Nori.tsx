@@ -53,13 +53,14 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
   function spoken(input:string) {
     const words=input.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     let response="";
-    if (phase === "choose") {
-      const lavender=/\b(lavender|lavanda|purple|morad[ao]|lila|left|izquierda)\b/.test(words);
-      const sage=/\b(sage|green|verde|salvia|right|derecha)\b/.test(words);
+    const towel=/\b(towels?|toallas?)\b/.test(words);
+    const lavender=/\b(lavender|lavanda|purple|morad[ao]|lila|left|izquierda)\b/.test(words);
+    const sage=/\b(sage|green|verde|salvia|right|derecha)\b/.test(words);
+    if (phase === "choose" || (towel && lavender !== sage)) {
       if (lavender === sage) return false;
       setBasket(lavender ? "Lavender" : "Sage"); advance("work"); look(lavender ? -10 : 10,4);
       response=lavender ? "Lavender basket. On it." : "Sage basket. On it.";
-    } else if (/\b(towels?|toallas?)\b/.test(words)) { advance("choose"); response="Which basket? Lavender or sage?"; }
+    } else if (towel) { advance("choose"); response="Which basket? Lavender or sage?"; }
     else if (phase==="ready" && /\b(hey|hi|hello|hola|nori)\b/.test(words)) { advance("listen"); response="What can I help with?"; }
     else return false;
     if ("speechSynthesis" in window && !voiceMuted.current) { const reply=new SpeechSynthesisUtterance(response); reply.lang="en-US"; window.speechSynthesis.speak(reply); setSound(true); }
