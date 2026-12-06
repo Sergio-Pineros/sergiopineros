@@ -101,5 +101,5 @@ export default function Voice({ deepgram, hint, onText }: { deepgram:boolean; hi
     }
   }
   return <div className="nori-voice"><button type="button" onClick={record} disabled={state==="opening" || state==="working"} aria-pressed={state==="listening"}>{state==="listening"?<Square size={18}/>:<Mic size={18}/>}{{idle:"Talk to Nori",opening:"Opening mic…",listening:"Finish recording",working:"Transcribing…"}[state]}</button>
-    <p role="status">{message || (state==="listening" ? hint : "")}</p></div>;
+    <p role="status">{message || (state==="listening" ? hint : deepgram && state==="idle" ? "Deepgram transcribes each mic turn." : "")}</p></div>;
 }
