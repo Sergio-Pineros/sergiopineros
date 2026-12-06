@@ -74,3 +74,7 @@
 .nori-folder{width:100%;max-width:1440px;overflow:hidden;border-radius:24px;margin:clamp(48px,10vh,120px) auto 0;background:#172014;color:#f5f7ed}
 .nori-folder nav{display:flex;justify-content:center;gap:26px;padding:0 20px 28px;font-size:17px}
 .nori-folder .ffl-cover{background:linear-gradient(110deg,#a0b781ba,#4e6339e8 32%,#334829f5 78%,#6e844ecc)}
+.nori-folder nav {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LampDesk, ScanEye, Shirt, Volume2, VolumeX } from "lucide-react";
 import ScreenLoader from "@/components/ScreenLoader";
-import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
+import { FrostedFolderLookbook, type FolderSheet } from "@/components/ui/frosted-folder-lookbook";
 import Voice from "./Voice";
 import "./nori.css";
 
@@ -15,12 +15,14 @@ const scenes = {
   look: { phrase: "Look around", icon: ScanEye, moving: "Taking a look around…", done: "Back to you." },
 } as const;
 type Scene = keyof typeof scenes;
-const folderSheets = [{
-  title: "Early electronics",
-  image: "/subimage/application/electronics.webp",
-  alt: "A small wheeled robot on a workbench",
-  href: "/subimage/application/electronics.webp",
-}];
+const application = "/nori/application";
+const resume = application + "/Sergio_Pineros_Nori_Resume.pdf";
+const letter = application + "/Sergio_Pineros_Nori_Cover_Letter.pdf";
+const folderSheets: FolderSheet[] = [
+  { title: "Cover letter", image: application + "/letter.webp", alt: "Cover letter for Nori Robotics", href: letter, fit: "contain" },
+  { title: "Early electronics", image: "/subimage/application/electronics.webp", alt: "A small wheeled robot on a workbench", href: "/subimage/application/electronics.webp" },
+  { title: "Résumé", image: application + "/resume.webp", alt: "Sergio Piñeros’s Design Engineer résumé", href: resume, fit: "contain" },
+];
 const status = { ready: "Ready", listen: "Your turn", choose: "Waiting for you", work: "Moving", done: "Complete" };
 
 export default function Nori({deepgram}: {deepgram:boolean}) {
@@ -144,7 +146,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     </section>
     <footer ref={folder} id="nori-folder" className="nori-folder">
       <FrostedFolderLookbook title="Sergio Piñeros" subtitle="Design & electronics" line="San Francisco" sheets={folderSheets} tint="#96bd3c" background="#172014" paper="#f3f4e9" height="clamp(420px,68svh,700px)" openLabel="Open my folder" closeLabel="Close folder" />
-      <nav aria-label="More about Sergio"><a href="https://sergioatelier.co/sergio">Portfolio ↗</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn ↗</a></nav>
+      <nav aria-label="More about Sergio"><a href={resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a><a href={letter} target="_blank" rel="noopener noreferrer">Cover letter ↗</a><a href="https://sergioatelier.co/sergio">Portfolio ↗</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn ↗</a></nav>
     </footer>
   </main>;
 }
