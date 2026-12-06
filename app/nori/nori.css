@@ -1,0 +1,39 @@
+.nori-page{min-height:100svh;box-sizing:border-box;background:#f9f8f3;color:#252821;font-family:var(--font-dm-sans,Arial),Arial,sans-serif;padding:0 clamp(16px,4.4vw,78px) 28px;display:flex;align-items:center;flex-direction:column}
+.nori-page *{box-sizing:border-box}.nori-mast,.nori-stage,.nori-console{width:100%;max-width:1440px}
+.nori-mast{height:76px;display:flex;align-items:center;justify-content:space-between;font-size:15px;letter-spacing:-.02em}
+.nori-mast>span:last-child b{padding:0 8px;color:#87887d;font-weight:400}
+.nori-sign{display:flex;align-items:center;gap:9px}.nori-sign b{font:700 32px/1 Arial,sans-serif;letter-spacing:-.085em}
+.nori-sign i{width:23px;height:22px;background:repeating-linear-gradient(90deg,#272a24 0 4px,transparent 4px 6px);border-radius:50%;transform:rotate(22deg)}
+.nori-stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(300px,54svh,540px);border-radius:24px;background:radial-gradient(ellipse at 48% 62%,#ece7ff 0%,transparent 48%),linear-gradient(155deg,#c2b5de,#e3ddec 51%,#c8bdd9);display:grid;justify-items:center;align-content:start}
+.nori-stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.55' filter='url(%23g)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.nori-stage h1{position:relative;z-index:1;margin:clamp(12px,2.6vh,30px) 0 0;font:400 clamp(64px,8.5vw,132px)/1 var(--font-baskervville,Georgia),Georgia,serif;letter-spacing:-.085em;color:#302837}
+.nori-stage h1 span{color:#716185}
+.nori-art{position:absolute;bottom:4%;height:62%;aspect-ratio:1.42;--look:0px;--lift:0px;filter:drop-shadow(0 2px 1px #6b607331)}
+.nori-orbit{width:min(59%,620px);height:15%;border:1px solid #a89cb645;border-radius:50%;position:absolute;bottom:1.5%;background:radial-gradient(ellipse,#776f8654,transparent 62%);box-shadow:0 0 0 22px #dfd9e530,0 0 0 23px #b9adca33}
+.nori-post,.nori-foot,.nori-head,.nori-shell,.nori-ear,.nori-camera,.nori-glass,.nori-grille,.nori-screw{position:absolute}
+.nori-post{bottom:7%;left:43%;width:14%;height:35%;border-radius:10%;background:linear-gradient(90deg,#6c6b72,#c9cace 15%,#eeeeeb 35%,#a6a5ad 70%,#636166);box-shadow:inset 0 -4px 5px #76727a}
+.nori-foot{bottom:0;left:27%;width:46%;height:14%;border-radius:50%;background:radial-gradient(ellipse at 50% 28%,#9c98a0,#dcd9df 54%,#f4f3ee 70%,#b6b4b7 74%);box-shadow:0 4px 0 #98949e,0 7px 0 -1px #6b6572,0 13px 12px #675b7355}
+.nori-head{inset:0 2% 21%;transform-origin:50% 86%;transform:perspective(800px) rotateX(-3deg) rotate(-3deg);transition:transform .65s cubic-bezier(.22,.75,.25,1)}
+.nori-shell{inset:0 3%;border-radius:27% 27% 24% 24% / 36% 36% 31% 31%;background:linear-gradient(145deg,#fffef8 6%,#eeefeb 34%,#bbbcc2 73%,#e1dfe0);box-shadow:inset 1px 2px 3px white,inset -4px -6px 6px #918f96,1px 5px 0 #a8a6ab,2px 8px 1px #706d75,2px 14px 12px -9px #514953}
+.nori-ear{top:37%;height:32%;width:11%;border-radius:36%;background:linear-gradient(#dbdade,#8f8c94 22%,#c2bfc6 83%,#928c97);box-shadow:inset -2px -1px 3px #64606b}.nori-art .le{left:0}.nori-art .ri{right:0}
+.nori-camera{width:4%;aspect-ratio:1;top:3.4%;left:48%;border-radius:50%;background:radial-gradient(circle at 40% 37%,#a9c6db 0 7%,#394856 14%,#151b22 38%,#59606a 43%,#292b30 62%,#77787b 74%);box-shadow:0 1px 1px white}
+.nori-glass{inset:12% 6% 14%;overflow:hidden;border-radius:25% 25% 23% 23% / 35% 35% 34% 34%;background:linear-gradient(145deg,#4c5154 0%,#20262a 24%,#13191e 58%,#303638 100%);box-shadow:0 2px 2px #fff,inset 0 0 0 3px #34363a,inset 1px 4px 5px #040509}
+.nori-glass:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff2,transparent 37%);pointer-events:none}
+.nori-pixels{position:absolute;inset:0;background-image:radial-gradient(#070d1280 .65px,transparent 1px);background-size:3px 3px}
+.nori-eyes{height:100%;display:flex;align-items:center;justify-content:center;gap:19%;transform:translate(var(--look),var(--lift));transition:transform .23s ease-out}
+.nori-eyes i{width:12%;height:35%;border-radius:45%;background:#dffba7;box-shadow:0 0 15px #c6ff8261,inset 0 0 5px #f6ffd8;animation:nori-blink 5.1s infinite;transition:border-radius .3s,height .3s,translate .3s}
+@keyframes nori-blink{0%,45%,49%,100%{scale:1 1}47%{scale:1 .09}}
+.nori-grille{bottom:5%;left:42%;width:16%;height:4%;background:radial-gradient(circle,#5c5e61 1px,transparent 1.4px) 0 0/4px 4px}
+.nori-screw{bottom:8%;width:1.4%;aspect-ratio:1;border-radius:50%;background:linear-gradient(125deg,#a7a6aa 40%,#626269 45% 55%,#c7c7c8 60%)}.nori-screw.le{left:14%}.nori-screw.ri{right:14%}
+[data-phase=listen] .nori-head{transform:rotate(1deg) translateY(-2%)}[data-phase=choose] .nori-head{transform:rotate(7deg)}[data-phase=choose] .nori-eyes i:last-child{height:27%;translate:0 -12%}
+[data-phase=work] .nori-head{transform:perspective(700px) rotateX(-13deg) rotate(-4deg)}[data-phase=done] .nori-eyes i{background:transparent;border-top:8px solid #dcffab;border-radius:50%;height:21%;box-shadow:none;animation:none}
+.nori-console{max-width:650px;text-align:center;position:relative;padding:23px 16px 8px}
+.nori-status{display:flex;align-items:center;justify-content:center;min-height:28px;color:#55594d;font-size:16px}.nori-status span{display:flex;align-items:center;gap:8px}.nori-status i{width:8px;height:8px;background:#83a25b;border-radius:50%}
+.nori-page button{font-family:inherit;cursor:pointer}.nori-status button{position:absolute;right:8px;top:16px;display:grid;place-items:center;border:1px solid #d4d5cb;border-radius:50%;width:44px;height:44px;background:transparent;color:#44483d}.nori-status svg{width:18px}
+.nori-console h2{margin:8px 0 16px;font:500 clamp(27px,3.2vw,43px)/1.16 var(--font-dm-sans,Arial),Arial,sans-serif;letter-spacing:-.058em;color:#282a23}.nori-console p{margin:-7px 0 14px;font-size:16px}
+.nori-actions{display:flex;gap:10px;justify-content:center;align-items:center;min-height:52px}.nori-actions button{border:1px solid #22271f;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;border-radius:32px;padding:0 23px;background:#292e25;color:#f5f8eb;font-size:17px;font-weight:500;transition:transform .2s,background .2s}.nori-actions svg{width:19px}.nori-actions button:hover{transform:translateY(-2px);background:#414a37}.nori-actions button:active{transform:scale(.97)}
+.nori-actions .nori-choice{background:#fffefa;color:#303329;border-color:#d4d4c8}.nori-actions .nori-choice:hover{background:#f0efe8}.nori-choice i{width:24px;height:17px;border-radius:4px 4px 7px 7px;background:repeating-linear-gradient(90deg,#b09bc5 0 3px,#c7b5d8 3px 5px);border-top:3px solid #9e8ab2}.nori-choice i[data-color=Sage]{filter:hue-rotate(174deg)}
+.nori-page button:focus-visible{outline:3px solid #8466aa;outline-offset:4px}
+.nori-progress{width:140px;height:4px;border-radius:4px;background:#d1d0c7;overflow:hidden}.nori-progress i{display:block;height:100%;background:#858d74;transform-origin:left;animation:nori-load 1.9s linear}@keyframes nori-load{from{transform:scaleX(0)}}
+@media(max-width:600px){.nori-mast{height:64px}.nori-stage{height:clamp(305px,52svh,440px);border-radius:18px}.nori-art{height:auto;width:min(86%,395px);bottom:7%}.nori-stage h1{margin-top:24px;font-size:clamp(59px,15vw,80px)}.nori-orbit{width:78%;bottom:4%}.nori-console{padding-top:22px}.nori-status button{right:0}.nori-console h2{margin:13px 0 19px}}
+@media(prefers-reduced-motion:reduce){.nori-page *{animation:none!important;transition:none!important}.nori-eyes{transform:none}}
