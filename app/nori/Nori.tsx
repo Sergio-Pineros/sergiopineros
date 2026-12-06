@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LampDesk, ScanEye, Shirt, Volume2, VolumeX } from "lucide-react";
+import ScreenLoader from "@/components/ScreenLoader";
+import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
 import Voice from "./Voice";
 import "./nori.css";
 
@@ -13,6 +15,12 @@ const scenes = {
   look: { phrase: "Look around", icon: ScanEye, moving: "Taking a look around…", done: "Back to you." },
 } as const;
 type Scene = keyof typeof scenes;
+const folderSheets = [{
+  title: "Early electronics",
+  image: "/subimage/application/electronics.webp",
+  alt: "A small wheeled robot on a workbench",
+  href: "/subimage/application/electronics.webp",
+}];
 const status = { ready: "Ready", listen: "Your turn", choose: "Waiting for you", work: "Moving", done: "Complete" };
 
 export default function Nori({deepgram}: {deepgram:boolean}) {
@@ -85,7 +93,8 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     return true;
   }
   return <main className="nori-page" data-phase={phase} data-scene={scene} data-basket={basket}>
-    <header className="nori-mast"><span className="nori-sign"><i aria-hidden="true"/><b>nori</b></span><span>Expression study <b>/</b> A3</span></header>
+    <ScreenLoader wordmarkSrc="/nori/mark.svg" />
+    <header className="nori-mast"><span className="nori-sign"><img src="/nori/mark.svg" width="32" height="35" alt="" /><b>nori A3</b></span><a href="#nori-folder">About me ↓</a></header>
     <section className="nori-stage" aria-label="Nori expression simulator" onPointerMove={e => {
       if (e.pointerType === "touch" || phase !== "ready") return;
       const r = e.currentTarget.getBoundingClientRect();
@@ -120,5 +129,9 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
 
       </div>
     </section>
+    <footer id="nori-folder" className="nori-folder">
+      <FrostedFolderLookbook title="Sergio Piñeros" subtitle="Design & electronics" line="San Francisco" sheets={folderSheets} tint="#96bd3c" background="#172014" paper="#f3f4e9" height="clamp(420px,68svh,700px)" openLabel="Open my folder" closeLabel="Close folder" />
+      <nav aria-label="More about Sergio"><a href="https://sergioatelier.co/sergio">Portfolio ↗</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn ↗</a></nav>
+    </footer>
   </main>;
 }
