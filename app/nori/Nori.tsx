@@ -101,7 +101,9 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     const towel=/\b(towels?|toallas?)\b/.test(words);
     const lavender=/\b(lavender|lavanda|purple|morad[ao]|lila|left|izquierda)\b/.test(words);
     const sage=/\b(sage|green|verde|salvia|right|derecha)\b/.test(words);
-    if (/\b(cocina(?:r)?|termina|prepara)\b/.test(words) && /\b(cena|pizza)\b/.test(words) || /\b(finish|cook|make|bring)\b/.test(words) && /\b(dinner|pizza)\b/.test(words)) {
+    const spanishDinner = /\b(cocina(?:r)?|termina|prepara)\b/.test(words) && /\b(cena|pizza)\b/.test(words);
+    const englishDinner = /\b(finish(?:ed)?|cook(?:ing|ed)?|make|bring)\b/.test(words) && /\b(dinner|pizza)\b/.test(words);
+    if (spanishDinner || englishDinner) {
       play("dinner"); response="Dinner is on its way.";
     } else if (/\b(lamp|light|lampara|luz)\b/.test(words) && /\b(on|light up|enciende|enciendas|prende|prendas|encender)\b/.test(words)) {
       play("lamp"); response="Turning on the lamp.";
