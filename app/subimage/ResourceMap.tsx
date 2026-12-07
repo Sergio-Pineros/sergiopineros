@@ -133,11 +133,10 @@ export default function ResourceMap({ item }: { item: Item }) {
   }
 
   return (
-    <section className="resource-map" aria-labelledby="resource-map-title">
+    <section id="resource-map" className="resource-map" aria-labelledby="resource-map-title">
       <div className="resource-map-body">
         <header>
           <h2 id="resource-map-title">Resource map</h2>
-          <p>Select a node to see what it does.</p>
         </header>
         <div className="resource-route">
           {resources.map((resource, index) => (

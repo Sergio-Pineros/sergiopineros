@@ -1,7 +1,8 @@
 .si .resource-map {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(230px, 28%);
-  margin: 0 0 14px;
+  margin: 16px 0 0;
+  scroll-margin-top: 16px;
   overflow: hidden;
   border: 1px solid #d8ddcf;
   border-radius: 8px;
