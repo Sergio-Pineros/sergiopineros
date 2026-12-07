@@ -2,7 +2,7 @@
 .nori-page *{box-sizing:border-box}.nori-mast,.nori-stage,.nori-console{width:100%;max-width:1440px}
 .nori-mast{height:76px;display:flex;align-items:center;justify-content:space-between;font-size:15px;letter-spacing:-.02em}
 .nori-mast>span:last-child b{padding:0 8px;color:#87887d;font-weight:400}
-.nori-sign{display:flex;align-items:center;gap:9px}.nori-sign b{font:700 32px/1 Arial,sans-serif;letter-spacing:-.085em}
+.nori-sign{display:flex;align-items:center;gap:9px}.nori-sign b{font:400 32px/1 var(--font-nori-display),sans-serif;letter-spacing:normal}
 .nori-sign i{width:23px;height:22px;background:repeating-linear-gradient(90deg,#272a24 0 4px,transparent 4px 6px);border-radius:50%;transform:rotate(22deg)}
 .nori-stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(300px,54svh,540px);border-radius:24px;background:radial-gradient(ellipse at 48% 62%,#ece7ff 0%,transparent 48%),linear-gradient(155deg,#c2b5de,#e3ddec 51%,#c8bdd9);display:grid;justify-items:center;align-content:start}
 .nori-stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.55' filter='url(%23g)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
