@@ -109,7 +109,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
   }
   return <main className="nori-page" data-phase={phase} data-scene={scene} data-basket={basket}>
     <ScreenLoader wordmarkSrc="/nori/mark.svg" />
-    <header className="nori-mast"><span className="nori-sign"><img src="/nori/mark.svg" width="32" height="35" alt="" /><b>nori A3</b></span><a href="#nori-folder" onClick={openOnArrival}>About me</a></header>
+    <header className="nori-mast"><span className="nori-sign"><img src="/nori/mark.svg" width="32" height="35" alt="" /><b>nori</b></span><a href="#nori-folder" onClick={openOnArrival}>About me</a></header>
     <section className="nori-stage" aria-label="Nori expression simulator" onPointerMove={e => {
       if (e.pointerType === "touch" || phase !== "ready") return;
       const r = e.currentTarget.getBoundingClientRect();
