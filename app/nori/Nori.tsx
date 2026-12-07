@@ -109,7 +109,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
   }
   return <main className="nori-page" data-phase={phase} data-scene={scene} data-basket={basket}>
     <ScreenLoader wordmarkSrc="/nori/mark.svg" />
-    <header className="nori-mast"><span className="nori-sign"><img src="/nori/mark.svg" width="32" height="35" alt="" /><b>nori A3</b></span><a href="#nori-folder" onClick={openOnArrival}>About me ↓</a></header>
+    <header className="nori-mast"><span className="nori-sign"><img src="/nori/mark.svg" width="32" height="35" alt="" /><b>nori A3</b></span><a href="#nori-folder" onClick={openOnArrival}>About me</a></header>
     <section className="nori-stage" aria-label="Nori expression simulator" onPointerMove={e => {
       if (e.pointerType === "touch" || phase !== "ready") return;
       const r = e.currentTarget.getBoundingClientRect();
@@ -146,7 +146,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     </section>
     <footer ref={folder} id="nori-folder" className="nori-folder">
       <FrostedFolderLookbook title="Sergio Piñeros" subtitle="Design & electronics" line="San Francisco" sheets={folderSheets} tint="#96bd3c" background="#172014" paper="#f3f4e9" height="clamp(420px,68svh,700px)" openLabel="Open my folder" closeLabel="Close folder" />
-      <nav aria-label="More about Sergio"><a href={resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a><a href={letter} target="_blank" rel="noopener noreferrer">Cover letter ↗</a><a href="https://sergioatelier.co/sergio">Portfolio ↗</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn ↗</a></nav>
+      <nav aria-label="More about Sergio"><a href={resume} target="_blank" rel="noopener noreferrer">Résumé</a><a href={letter} target="_blank" rel="noopener noreferrer">Cover letter</a><a href="https://sergioatelier.co/sergio">Portfolio</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn</a></nav>
     </footer>
   </main>;
 }
