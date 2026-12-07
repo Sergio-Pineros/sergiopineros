@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { LampDesk, ScanEye, Shirt, Volume2, VolumeX } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { LampDesk, ScanEye, Shirt, Pizza, Volume2, VolumeX } from "lucide-react";
 import ScreenLoader from "@/components/ScreenLoader";
 import { FrostedFolderLookbook, type FolderSheet } from "@/components/ui/frosted-folder-lookbook";
+import dynamic from "next/dynamic";
+import Expressions, { RobotFace } from "./Expressions";
 import Voice from "./Voice";
 import "./nori.css";
+
+const Dinner = dynamic(() => import("./Dinner"), { ssr: false });
 
 type Phase = "ready" | "listen" | "choose" | "work" | "done";
 type Basket = "Lavender" | "Sage";
 const scenes = {
+  dinner: { phrase: "Termina de cocinar la cena", icon: Pizza, moving: "Dinner is on its way…", done: "Pizza’s ready." },
   towel: { phrase: "Put the towel away", icon: Shirt, moving: "Putting the towel away…", done: "All tucked away." },
   lamp: { phrase: "Turn on the lamp", icon: LampDesk, moving: "Switching on the lamp…", done: "The light is on." },
   look: { phrase: "Look around", icon: ScanEye, moving: "Taking a look around…", done: "Back to you." },
@@ -30,6 +35,8 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
   const [scene,setScene] = useState<Scene>("towel");
   const [basket, setBasket] = useState<Basket>("Lavender");
   const [sound, setSound] = useState(false);
+  const [dinnerRun,setDinnerRun] = useState(0);
+  const finishDinner = useCallback(() => setPhase("done"), []);
   const folder = useRef<HTMLElement>(null);
   const arrival = useRef<IntersectionObserver | null>(null);
   useEffect(() => () => arrival.current?.disconnect(), []);
@@ -52,10 +59,10 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     art.current?.style.setProperty("--lift", y + "px");
   };
   useEffect(() => {
-    if (phase !== "work") return;
+    if (phase !== "work" || scene === "dinner") return;
     const timer = window.setTimeout(() => setPhase("done"), 2800);
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [phase,scene]);
   useEffect(() => {
     if (phase !== "ready" && (document.activeElement === document.body || controls.current?.contains(document.activeElement))) {
       controls.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
@@ -81,6 +88,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
   function advance(next: Phase) { look(0); chime(); setPhase(next); }
   function play(action:Scene, destination?:Basket) {
     setScene(action);
+    if(action === "dinner") setDinnerRun(n=>n+1);
     if (action === "towel" && !destination) { advance("choose"); return; }
     if (destination) setBasket(destination);
     advance("work");
@@ -93,7 +101,9 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     const towel=/\b(towels?|toallas?)\b/.test(words);
     const lavender=/\b(lavender|lavanda|purple|morad[ao]|lila|left|izquierda)\b/.test(words);
     const sage=/\b(sage|green|verde|salvia|right|derecha)\b/.test(words);
-    if (/\b(lamp|light|lampara|luz)\b/.test(words) && /\b(on|light up|enciende|enciendas|prende|prendas|encender)\b/.test(words)) {
+    if (/\b(cocina(?:r)?|termina|prepara)\b/.test(words) && /\b(cena|pizza)\b/.test(words) || /\b(finish|cook|make|bring)\b/.test(words) && /\b(dinner|pizza)\b/.test(words)) {
+      play("dinner"); response="Dinner is on its way.";
+    } else if (/\b(lamp|light|lampara|luz)\b/.test(words) && /\b(on|light up|enciende|enciendas|prende|prendas|encender)\b/.test(words)) {
       play("lamp"); response="Turning on the lamp.";
     } else if (/\b(look around|scan the room|mira alrededor|mira a tu alrededor|busca alrededor)\b/.test(words)) {
       play("look"); response="Taking a look around.";
@@ -117,14 +127,8 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
     }} onPointerLeave={() => { if (phase === "ready") look(0); }}>
       <h1>Hey, Nori<span>.</span></h1>
       <div className="nori-orbit" aria-hidden="true"/>
-      <div className="nori-art" ref={art} aria-hidden="true">
-        <div className="nori-foot"/><div className="nori-post"/>
-        <div className="nori-head"><i className="nori-ear le"/><i className="nori-ear ri"/>
-          <div className="nori-shell"><div className="nori-camera"/><div className="nori-glass">
-            <div className="nori-eyes"><i/><i/></div><div className="nori-pixels"/></div>
-            <div className="nori-grille"/><i className="nori-screw le"/><i className="nori-screw ri"/>
-          </div></div>
-      </div>
+      <RobotFace artRef={art}/>
+      {scene==="dinner" && (phase==="work" || phase==="done") && <Dinner key={dinnerRun} onComplete={finishDinner}/>}
       {(phase==="choose" || phase==="work" || phase==="done") && <div className="nori-props" aria-hidden="true">
         {scene==="towel" && <><i className="nori-cloth"/><i className="nori-bin lavender"/><i className="nori-bin sage"/></>}
         {scene==="lamp" && <div className="nori-lamp"><i className="nori-glow"/><i className="nori-stem"/><i className="nori-shade"/></div>}
@@ -144,6 +148,7 @@ export default function Nori({deepgram}: {deepgram:boolean}) {
 
       </div>
     </section>
+    <Expressions/>
     <footer ref={folder} id="nori-folder" className="nori-folder">
       <FrostedFolderLookbook title="Sergio Piñeros" subtitle="Design & electronics" line="San Francisco" sheets={folderSheets} tint="#96bd3c" background="#172014" paper="#f3f4e9" height="clamp(420px,68svh,700px)" openLabel="Open my folder" closeLabel="Close folder" />
       <nav aria-label="More about Sergio"><a href={resume} target="_blank" rel="noopener noreferrer">Résumé</a><a href={letter} target="_blank" rel="noopener noreferrer">Cover letter</a><a href="https://sergioatelier.co/sergio">Portfolio</a><a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn</a></nav>
