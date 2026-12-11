@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
-import { Mail, BookOpenText } from "lucide-react";
+import { BookOpenText } from "lucide-react";
 import { InstagramIcon, LinkedInIcon } from "@/components/SocialIcons";
 import { ThemeProvider } from "next-themes";
 import ScreenLoader from "@/components/ScreenLoader";
@@ -77,15 +77,16 @@ export default function Portfolio() {
               <div className="footer__logotype" role="img" aria-label="Sergio Piñeros" />
             </div>
             <nav className="footer__actions" aria-label="Contact and social links">
-              <a href="mailto:hello@sergioatelier.co" className="footer__pill footer__pill--icon" aria-label="Email" title="Email">
-                <Mail size={21} aria-hidden="true" />
+              <a href="https://sergioatelier.co/" className="footer__pill" aria-label="Sergio & Co. creative studio" target="_blank" rel="noopener noreferrer" style={{ background: "var(--color-ink)", borderColor: "var(--color-ink)", color: "#fff" }}>
+                <Image src="/linq/sergio-co.svg" alt="Sergio & Co." width={118} height={26} style={{ width: 118, height: "auto", filter: "brightness(0) invert(1)" }} />
               </a>
+              <a href="https://sergioatelier.co/sergio" className="footer__pill" target="_blank" rel="noopener noreferrer">Product</a>
               <a href="https://www.linkedin.com/in/sergio-pineros-c/" className="footer__pill footer__pill--icon" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <LinkedInIcon size={21} />
               </a>
-              {CREATIVE_LINKS.map((link, i) => (
-                <a key={link.href} href={link.href} className="footer__pill footer__pill--icon" aria-label={i === 2 ? "Sergio & Co. creative studio" : link.label} title={i === 2 ? "Sergio & Co." : link.label} target="_blank" rel="noopener noreferrer">
-                  {i === 0 ? <BookOpenText size={21} aria-hidden="true" /> : i === 1 ? <InstagramIcon size={21} /> : <span className="footer__studio-mark" aria-hidden="true" />}
+              {CREATIVE_LINKS.slice(0, 2).map((link, i) => (
+                <a key={link.href} href={link.href} className="footer__pill footer__pill--icon" aria-label={link.label} title={link.label} target="_blank" rel="noopener noreferrer">
+                  {i === 0 ? <BookOpenText size={21} aria-hidden="true" /> : <InstagramIcon size={21} />}
                 </a>
               ))}
             </nav>
