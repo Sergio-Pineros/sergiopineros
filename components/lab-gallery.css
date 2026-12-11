@@ -1,0 +1,25 @@
+.lab-gallery { min-height: 100%; padding: 24px; color: var(--os-text); }
+.lab-gallery__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; font-size: 14px; color: var(--os-muted); }
+.lab-gallery__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.lab-gallery__file { min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: center; font: 500 15px var(--font-sans); cursor: pointer; }
+.lab-gallery__file img { display: block; width: 100%; height: auto; border-radius: 5px; border: 1px solid var(--os-window-border); box-shadow: 0 4px 14px #17051c0d; transition: transform .2s ease; }
+.lab-gallery__file:hover img { transform: translateY(-4px); }
+.lab-gallery__file > span { display: block; margin-top: 10px; }
+.lab-gallery__toolbar button { min-height: 44px; border: 1px solid var(--os-window-border); border-radius: 8px; padding: 8px 12px; background: transparent; color: var(--os-text); font: 500 14px var(--font-sans); cursor: pointer; }
+.lab-preview__browse { display: flex; align-items: center; gap: 12px; }
+.lab-preview__browse button { width: 44px; font-size: 24px; }
+.lab-preview__browse button:disabled { opacity: .3; cursor: default; }
+.lab-preview__image { display: block; width: 100%; height: auto; max-height: 45dvh; object-fit: contain; background: #faf8f5; border: 1px solid var(--os-window-border); border-radius: 5px; }
+.lab-preview__caption { max-width: 58ch; margin: 26px auto 12px; }
+.os-window__body .lab-preview__caption h2 { font: 400 36px/1.1 var(--font-serif); margin: 0 0 12px; }
+.os-window__body .lab-preview__caption p { font-size: 17px; line-height: 1.5; margin-bottom: 16px; }
+.os-window__body .lab-preview__caption a { display: inline-flex; padding-block: 8px; font-size: 16px; text-underline-offset: 4px; }
+@media(max-width: 719px) {
+  .lab-gallery { padding: 16px; }
+  .lab-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .lab-gallery__toolbar { font-size: 13px; gap: 8px; }
+  .lab-preview__browse { gap: 6px; }
+  .lab-preview__browse button { width: 36px; padding: 4px; }
+  .lab-gallery__toolbar button { font-size: 13px; }
+}
+@media(prefers-reduced-motion: reduce) { .lab-gallery__file img { transition: none; } }

@@ -1711,3 +1711,16 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .footer__actions .footer__pill--icon { transition: none; }
 }
+
+/* Studio and product destinations stay within reach on the homepage. */
+.site-nav__destinations { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.site-nav__destinations .footer__pill { height: 44px; font-size: 15px; background: var(--color-page); gap: 0; }
+.site-nav__bar { gap: 14px; }
+.os-folder--lab { top: 7%; left: 61%; transform: rotate(4deg); }
+@media(max-width: 719px) {
+  .site-nav__bar { gap: 8px; }
+  .site-nav__destinations { gap: 6px; }
+  .site-nav__destinations .footer__pill { padding-inline: 12px; font-size: 14px; }
+  .site-nav__destinations img { max-width: 96px; }
+  .os-folder--lab { transform: none; }
+}

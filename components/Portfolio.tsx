@@ -11,7 +11,6 @@ import { ThemeProvider } from "next-themes";
 import ScreenLoader from "@/components/ScreenLoader";
 import dynamic from "next/dynamic";
 import QuestionConversation from "@/components/QuestionConversation";
-import CaseStudies from "@/components/CaseStudies";
 import { CREATIVE_LINKS } from "@/lib/projects";
 import { PowerKey } from "@/components/ui/power-key";
 
@@ -53,6 +52,12 @@ export default function Portfolio() {
             <a href="#hero" className="nav-logo" aria-label="Sergio Piñeros home">
               <Image src="/icon.svg" alt="" width={44} height={44} className="nav-logo__mark" priority />
             </a>
+            <nav className="site-nav__destinations" aria-label="Portfolio links">
+              <a href="https://sergioatelier.co/" className="footer__pill" aria-label="Sergio & Co. creative studio" target="_blank" rel="noopener noreferrer" style={{ background: "var(--color-ink)", borderColor: "var(--color-ink)", color: "#fff" }}>
+                <Image src="/linq/sergio-co.svg" alt="Sergio & Co." width={118} height={26} style={{ width: 118, height: "auto", filter: "brightness(0) invert(1)" }} />
+              </a>
+              <a href="https://sergioatelier.co/sergio" className="footer__pill" target="_blank" rel="noopener noreferrer">Product</a>
+            </nav>
             <span ref={desktopEntryRef}>
               <PowerKey onPowerStart={() => { void import("@/components/StudioDesktop"); }} onPowerOn={() => {
                 setDesktopOrigin(desktopEntryRef.current?.getBoundingClientRect() ?? null);
@@ -70,17 +75,12 @@ export default function Portfolio() {
             </h1>
           </section>
           <QuestionConversation paused={desktopOpen || !loaded} />
-          <CaseStudies />
           <footer id="contact" className="footer">
             <div className="footer-question"><p>What Are We<br />Making <em>Sacred?</em></p></div>
             <div className="footer__logo-wrap">
               <div className="footer__logotype" role="img" aria-label="Sergio Piñeros" />
             </div>
             <nav className="footer__actions" aria-label="Contact and social links">
-              <a href="https://sergioatelier.co/" className="footer__pill" aria-label="Sergio & Co. creative studio" target="_blank" rel="noopener noreferrer" style={{ background: "var(--color-ink)", borderColor: "var(--color-ink)", color: "#fff" }}>
-                <Image src="/linq/sergio-co.svg" alt="Sergio & Co." width={118} height={26} style={{ width: 118, height: "auto", filter: "brightness(0) invert(1)" }} />
-              </a>
-              <a href="https://sergioatelier.co/sergio" className="footer__pill" target="_blank" rel="noopener noreferrer">Product</a>
               <a href="https://www.linkedin.com/in/sergio-pineros-c/" className="footer__pill footer__pill--icon" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <LinkedInIcon size={21} />
               </a>

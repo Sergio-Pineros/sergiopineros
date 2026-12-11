@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { PROJECTS, type Project } from "@/lib/projects";
 import AttentionEye from "@/components/AttentionEye";
 import FolderContents from "@/components/FolderContents";
+import LabGallery from "@/components/LabGallery";
 import StoryGallery from "@/components/StoryGallery";
 import WavesWallpaper from "@/components/WavesWallpaper";
 import { CinematicThemeSwitcher } from "@/components/ui/cinematic-theme-switcher";
@@ -168,7 +169,7 @@ export default function StudioDesktop({ open, onClose, origin = null }: Props) {
 
   const openFolder = (project: Project, from: DOMRect | null) => {
     const mobile = window.innerWidth < 720;
-    const story = project.slug === "story";
+    const story = project.slug === "story" || project.slug === "lab";
     const width = mobile ? window.innerWidth - 24 : Math.min(story ? 1120 : 620, window.innerWidth - 32);
     const height = mobile ? window.innerHeight - 116 : Math.min(story ? 790 : 680, window.innerHeight - 120);
     const originX = from ? from.left + from.width / 2 : window.innerWidth / 2;
@@ -288,7 +289,7 @@ export default function StudioDesktop({ open, onClose, origin = null }: Props) {
         return (
           <article
             key={win.slug}
-            className={`os-window${project.slug === "story" ? " os-window--story" : ""}`}
+            className={`os-window${project.slug === "story" || project.slug === "lab" ? " os-window--story" : ""}`}
             style={{
               "--window-x": `${win.x}px`,
               "--window-y": `${win.y}px`,
@@ -316,7 +317,7 @@ export default function StudioDesktop({ open, onClose, origin = null }: Props) {
               <span id={`window-title-${project.slug}`} className="os-window__name">{project.name}</span>
             </header>
             <div className="os-window__body">
-              {project.slug === "story" ? <StoryGallery /> : <FolderContents project={project} />}
+              {project.slug === "lab" ? <LabGallery /> : project.slug === "story" ? <StoryGallery /> : <FolderContents project={project} />}
             </div>
           </article>
         );

@@ -95,6 +95,7 @@ export const CREATIVE_LINKS = [
 export const CASE_STUDIES_URL = "https://sergioatelier.co/work#case-studies";
 
 export const PROJECTS: Project[] = [
+  { slug: "lab", name: "Sergio’s lab", description: "Independent product and brand studies.", tagsLine: "", theme: { bg: "#d8c6eb", tagBg: "#e8e0ec", tagBorder: "#9d86bc" }, tags: [], image: "/lab/porter.svg", assetLabel: "Sergio’s lab", assetNotes: "All studies, newest first." },
   {
     slug: "story",
     name: "Story",
