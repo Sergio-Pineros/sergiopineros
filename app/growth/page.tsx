@@ -18,7 +18,11 @@ export default function Growth() {
       <header className={styles.hero}>
         <p>Sergio Piñeros <span>·</span> San Francisco</p>
         <h1>Marketing <span>&amp; growth</span></h1>
-        <a href="https://www.linkedin.com/in/sergio-pineros-c/" className={styles.cta}>Let’s talk</a>
+        <p className={styles.intro}>I make campaigns, short-form videos and digital experiences. Here’s some of my work, from early ideas to launch.</p>
+        <div className={styles.heroLinks}>
+          <a href="https://www.linkedin.com/in/sergio-pineros-c/" className={styles.cta}>Let’s talk</a>
+          <a href="https://www.instagram.com/serg.writes/" target="_blank" rel="noopener noreferrer" className={styles.personalLink}>Writing &amp; design on Instagram</a>
+        </div>
       </header>
       <Work />
       <footer className={styles.footer}>

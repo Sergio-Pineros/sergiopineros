@@ -194,3 +194,18 @@
   color: var(--violet);
   text-decoration-color: currentColor;
 }
+
+.hero .intro {
+  max-width: 540px;
+  margin: -8px 0 26px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.heroLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.personalLink {
+  font-size: 17px;
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.personalLink:hover { color: #51317a; }
