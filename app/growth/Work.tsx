@@ -6,17 +6,17 @@ import styles from "./growth.module.css";
 
 const projects = [
   {
-    id: "estancia", name: "La Estancia Steakhouse",
+    id: "estancia", url: "https://laestanciasteakhouse.com/", name: "La Estancia Steakhouse",
     alt: "La Estancia Steakhouse brand artwork",
-    situation: "A Minnesota steakhouse had a new TikTok account and tables to fill.",
-    hypothesis: "Local creators could get diners interested. An event gave them a reason to book.",
-    work: "I led video production and worked with creators and the restaurant team on posts, events and email invitations.",
+    situation: "La Estancia is an Argentine and Uruguayan steakhouse in Minneapolis. Our team started its TikTok account to bring more people through the door.",
+    hypothesis: "I thought local creators could introduce the restaurant to new diners, and events could give them a reason to visit.",
+    work: "I led video production and worked with local creators and the restaurant team on content, events and email invitations.",
     outcome: "In month one, we added 1,200+ followers and estimated $15K in additional revenue.",
     next: "Ask diners how they found us when they book.",
     metric: { value: 540, suffix: "K", label: "Approx. TikTok views in month one" },
   },
   {
-    id: "ecuabet", name: "Ecuabet",
+    id: "ecuabet", url: "https://www.instagram.com/ligaproec/", name: "Ecuabet",
     alt: "Ecuabet wordmark",
     situation: "At 15, I joined an Ecuadorian sports betting company as a junior designer.",
     hypothesis: "Consistent graphics across posts and creator videos could make campaigns easier to recognize.",
@@ -25,19 +25,19 @@ const projects = [
     metric: { value: 215, suffix: "K", label: "Instagram followers in under a year" },
   },
   {
-    id: "taste", name: "Taste Magazine",
+    id: "taste", url: "https://www.instagram.com/tastemgzn/", name: "Taste Magazine",
     alt: "Taste Magazine Issue 02 cover on a laptop",
-    situation: "A Minnesota arts magazine needed readers to buy Issue 02 before they could flip through it.",
-    hypothesis: "Seeing the cover and contributors could make a preorder feel more tangible.",
+    situation: "Taste is a Minnesota arts magazine. We were preparing the launch of its second issue.",
+    hypothesis: "I thought introducing the cover and contributors would give readers a reason to preorder.",
     work: "I led creative direction, built the preorder email and proposed preview copies, an in-person launch and select stockists.",
     outcome: "Issue 02 shipped with a launch plan the team could reuse.",
     next: "Give contributors trackable links to see which introductions lead to orders.",
     steps: ["Preview copies", "Preorder email", "Retail outreach"], stepLabel: "Launch plan",
   },
   {
-    id: "chaga", name: "The Chaga Co.",
+    id: "chaga", url: "https://thechagaco.com/", name: "The Chaga Co.",
     alt: "The Chaga Co. founder holding a mushroom on the store homepage",
-    situation: "A San Francisco mushroom business wanted more online orders before the holidays. Some products were missing from the store.",
+    situation: "The Chaga Co. sells mushroom products in San Francisco. The team wanted to grow online sales for the holidays.",
     hypothesis: "Clear product pages and subscription options could answer questions shoppers usually ask in person.",
     work: "I worked on content and partnerships. Our proposal to the founder covered the catalog, checkout, gift bundles and follow-up emails.",
     outcome: "We delivered a phased proposal for the online store and social campaigns.",
@@ -45,9 +45,9 @@ const projects = [
     steps: ["Product catalog", "Checkout", "Creator videos"], stepLabel: "Proposed rollout",
   },
   {
-    id: "onyx", name: "Onyx Lifestyle Club",
+    id: "onyx", url: "https://onyxlifestyle.club/", name: "Onyx Lifestyle Club",
     alt: "Onyx car rally campaign artwork",
-    situation: "Onyx needed content from a car rally. The drivers and cars were together for a short window.",
+    situation: "Onyx brings car enthusiasts together for rallies. I helped cover one of its events.",
     hypothesis: "A preview and recap could give members something to share on either side of the drive.",
     work: "I helped the team plan and produce coverage around the lead-up, the drive and the recap.",
     outcome: "The club had material to publish after the rally ended.",
@@ -55,9 +55,9 @@ const projects = [
     steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
   },
   {
-    id: "savron", name: "SAVRON",
+    id: "savron", url: "https://savronmn.com/", name: "SAVRON",
     alt: "SAVRON Barbershop & Lounge website",
-    situation: "Clients needed to move appointments within each barber’s availability.",
+    situation: "SAVRON is a Minneapolis barbershop. Clients needed a way to change appointments around their barber’s availability.",
     hypothesis: "A reschedule link could help clients keep their visit when plans changed.",
     work: "Based on feedback from the shop, I added rescheduling to confirmation emails and member accounts and adjusted availability for individual barbers.",
     outcome: "Clients can pick a new time from either place.",
@@ -113,7 +113,7 @@ function CaseStudy({ project }: { project: typeof projects[number] }) {
           </figcaption>
         )}
       </figure>
-      <h2 id={project.id}>{project.name}</h2>
+      <h2 id={project.id}><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a></h2>
       {project.steps && (
         <ol className={styles.steps} aria-label={project.stepLabel}>
           {project.steps.map((step, index) => (
