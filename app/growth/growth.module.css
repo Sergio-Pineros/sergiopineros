@@ -56,6 +56,10 @@
   min-height: 100svh;
 }
 .pair:first-child { min-height: calc(100svh - var(--hero-height)); }
+.pair:has(> .caseStudy:only-child) {
+  grid-template-rows: minmax(min-content, 1fr);
+  min-height: 50svh;
+}
 .caseStudy {
   min-width: 0;
   border-top: 1px solid var(--line);
@@ -238,6 +242,80 @@
 @media (max-width: 380px) {
   .facts { gap: 9px 14px; }
   .facts div { flex-basis: 128px; }
+}
+.featured {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(36px, 7vw, 84px);
+}
+.featuredIntro {
+  max-width: 670px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+.featuredIntro h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(52px, 8vw, 108px);
+  font-weight: 600;
+  line-height: .92;
+  letter-spacing: -.085em;
+}
+.featuredIntro h2 a:hover, .featuredIntro h2 a:focus-visible { color: var(--violet); }
+.featuredHeadline {
+  font-size: clamp(22px, 3vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.featuredSummary {
+  margin-top: 10px;
+  max-width: 48ch;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.featuredBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(22px, 4vw, 64px);
+}
+.featuredImage { margin: 0; }
+.featuredImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #131313;
+}
+.featuredImage figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.featuredDetails dl { margin: 0 0 20px; }
+.featuredDetails dl > div {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.featuredDetails dl > div:first-child { padding-top: 0; }
+.featuredDetails dt {
+  margin-bottom: 4px;
+  font-size: clamp(16px, 1.55vw, 20px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.featuredDetails dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.featuredDetails a {
+  color: var(--violet);
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (max-width: 760px) {
+  .featuredBody { grid-template-columns: minmax(0, 1fr); }
 }
 .footer {
   border-top: 1px solid var(--line);

@@ -54,16 +54,6 @@ const projects = [
     next: "Plan the recap before the drive to know which shots to capture.",
     steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
   },
-  {
-    id: "savron", url: "https://savronmn.com/", name: "SAVRON", category: "Customer retention",
-    alt: "SAVRON Barbershop & Lounge website",
-    situation: "SAVRON is a Minneapolis barbershop. Clients needed a way to change appointments around their barber’s availability.",
-    hypothesis: "A reschedule link could help clients keep their visit when plans changed.",
-    work: "Based on feedback from the shop, I added rescheduling to confirmation emails and member accounts and adjusted availability for individual barbers.",
-    outcome: "Clients can pick a new time from either place.",
-    next: "Track how many rescheduled bookings become completed visits.",
-    steps: ["Confirmation email", "Member account"], stepLabel: "Ways to reschedule",
-  },
 ];
 
 const panels = ["Overview", "Approach", "Outcome"];
