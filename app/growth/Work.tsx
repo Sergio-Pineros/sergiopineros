@@ -8,12 +8,11 @@ const projects = [
   {
     id: "estancia", url: "https://laestanciasteakhouse.com/", name: "La Estancia Steakhouse", category: "Short-form video",
     alt: "La Estancia Steakhouse brand artwork",
-    situation: "La Estancia is an Argentine and Uruguayan steakhouse in Minneapolis. Our team started its TikTok account to bring more people through the door.",
+    situation: "La Estancia is an Argentinean and Uruguayan steakhouse in Minneapolis. Our team started its TikTok account to bring more people through the door.",
     hypothesis: "I thought local creators could introduce the restaurant to new diners, and events could give them a reason to visit.",
     work: "I led video production and worked with local creators and the restaurant team on short-form videos, events and email invitations.",
-    outcome: "In month one, we added 1,200+ followers and estimated $15K in additional revenue.",
-    next: "Ask diners how they found us when they book.",
-    metric: { value: 540, suffix: "K", label: "Approx. TikTok views in month one" },
+    outcome: "We brought in $32K in new revenue in the first six weeks. In month one, we reached about 540K TikTok views and added 1,200+ followers.",
+    metric: { value: 32, prefix: "$", suffix: "K", label: "New revenue in the first 6 weeks" },
   },
   {
     id: "ecuabet", url: "https://www.instagram.com/ligaproec/", name: "Ecuabet", category: "Social growth",
@@ -21,8 +20,8 @@ const projects = [
     situation: "At 15, I joined an Ecuadorian sports betting company as a junior designer.",
     hypothesis: "Consistent graphics across posts and creator videos could make campaigns easier to recognize.",
     work: "I managed Instagram content, designed social graphics and worked with creators on campaigns and motion graphics.",
-    next: "Compare follows per post alongside reach.",
-    metric: { value: 215, suffix: "K", label: "Instagram followers in under a year" },
+    outcome: "The Instagram account reached 215K followers in four months.",
+    metric: { value: 215, suffix: "K", label: "Instagram followers in 4 months" },
   },
   {
     id: "taste", url: "https://www.instagram.com/tastemgzn/", name: "Taste Magazine", category: "Editorial launch",
@@ -30,19 +29,18 @@ const projects = [
     situation: "Taste is a Minnesota arts magazine. We were preparing the launch of its second issue.",
     hypothesis: "I thought introducing the cover and contributors would give readers a reason to preorder.",
     work: "I led creative direction, created the preorder email and proposed a launch with preview copies, an in-person event and select stockists.",
-    outcome: "Issue 02 shipped with a launch plan the team could reuse.",
-    next: "Give contributors trackable links to see which introductions lead to orders.",
+    outcome: "We got 904 organic newsletter signups and sold 50 copies through the newsletter alone in the first 36 hours. The launch event drew 200+ signups and filled the venue.",
+    metric: { value: 904, label: "Organic newsletter signups" },
     steps: ["Preview copies", "Preorder email", "Retail outreach"], stepLabel: "Launch plan",
   },
   {
     id: "chaga", url: "https://thechagaco.com/", name: "The Chaga Co.", category: "E-commerce",
     alt: "The Chaga Co. founder holding a mushroom on the store homepage",
     situation: "The Chaga Co. sells mushroom products in San Francisco. The team wanted to grow online sales for the holidays.",
-    hypothesis: "Clear product pages and subscription options could answer questions shoppers usually ask in person.",
-    work: "I worked on content and partnerships. Our proposal to the founder covered the catalog, checkout, gift bundles and follow-up emails.",
-    outcome: "We delivered a phased proposal for the online store and social campaigns.",
-    next: "Measure checkout completion and repeat purchases before scaling distribution.",
-    steps: ["Product catalog", "Checkout", "Creator videos"], stepLabel: "Proposed rollout",
+    hypothesis: "Friendlier emails, a simpler store and the option to subscribe could make it easier to buy and come back.",
+    work: "We made the newsletters sound more conversational, added subscriptions and simplified the website navigation.",
+    outcome: "After two months, the new sales baseline was double what it had been.",
+    metric: { value: 2, suffix: "×", label: "Sales baseline after 2 months" },
   },
   {
     id: "onyx", url: "https://onyxlifestyle.club/", name: "Onyx Lifestyle Club", category: "Event coverage",
@@ -50,15 +48,15 @@ const projects = [
     situation: "Onyx brings car enthusiasts together for rallies. I helped cover one of its events.",
     hypothesis: "A preview and recap could give members something to share on either side of the drive.",
     work: "I helped plan and produce event content for the lead-up, the drive and the recap.",
-    outcome: "The club had material to publish after the rally ended.",
-    next: "Plan the recap before the drive to know which shots to capture.",
+    outcome: "We sold five annual club memberships at one rally and came away with 10 pieces of content.",
+    metric: { value: 5, label: "Annual memberships sold at one rally" },
     steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
   },
 ];
 
 const panels = ["Overview", "Approach", "Outcome"];
 
-function CaseStudy({ project, showDragHint }: { project: typeof projects[number]; showDragHint: boolean }) {
+function CaseStudy({ project }: { project: typeof projects[number] }) {
   const card = useRef<HTMLElement>(null);
   const number = useRef<HTMLSpanElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -158,8 +156,8 @@ function CaseStudy({ project, showDragHint }: { project: typeof projects[number]
             <h2 id={project.id}><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a></h2>
             {metric && (
               <p className={styles.metric}>
-                <strong aria-hidden="true"><span ref={number}>{metric.value}</span>{metric.suffix}</strong>
-                <span className={styles.srOnly}>{metric.value}{metric.suffix} </span>
+                <strong aria-hidden="true">{metric.prefix}<span ref={number}>{metric.value}</span>{metric.suffix}</strong>
+                <span className={styles.srOnly}>{metric.prefix}{metric.value}{metric.suffix} </span>
                 {metric.label}
               </p>
             )}
@@ -169,7 +167,7 @@ function CaseStudy({ project, showDragHint }: { project: typeof projects[number]
               sizes="(max-width: 600px) 46vw, (max-width: 1300px) 51vw, 620px" />
           </figure>
         </div>
-        <div className={styles.detailPanel}>
+        <div className={`${styles.detailPanel} ${styles.approachPanel}`}>
           <dl className={styles.facts}>
             <div><dt>Context</dt><dd>{project.situation}</dd></div>
             <div><dt>Hypothesis</dt><dd>{project.hypothesis}</dd></div>
@@ -178,8 +176,7 @@ function CaseStudy({ project, showDragHint }: { project: typeof projects[number]
         <div className={styles.detailPanel}>
           <dl className={styles.facts}>
             <div><dt>Work</dt><dd>{project.work}</dd></div>
-            {project.outcome && <div><dt>Result</dt><dd>{project.outcome}</dd></div>}
-            <div><dt>Next</dt><dd>{project.next}</dd></div>
+            <div><dt>Result</dt><dd>{project.outcome}</dd></div>
           </dl>
           {project.steps && (
             <ol className={styles.steps} aria-label={project.stepLabel}>
@@ -193,7 +190,6 @@ function CaseStudy({ project, showDragHint }: { project: typeof projects[number]
           <button key={panel} type="button" aria-current={index === activePanel ? "true" : undefined}
             aria-controls={`${project.id}-panels`} onClick={() => openPanel(index)}>{panel}</button>
         ))}
-        {showDragHint && <span className={styles.dragHint}>Drag or swipe for details</span>}
       </div>
     </article>
   );
@@ -204,8 +200,8 @@ export default function Work() {
     <section aria-label="Selected work">
       {[0, 2, 4].map(start => (
         <div key={start} className={styles.pair}>
-          {projects.slice(start, start + 2).map((project, index) => (
-            <CaseStudy key={project.id} project={project} showDragHint={start + index === 0} />
+          {projects.slice(start, start + 2).map(project => (
+            <CaseStudy key={project.id} project={project} />
           ))}
         </div>
       ))}

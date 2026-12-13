@@ -169,6 +169,7 @@
   flex-wrap: wrap;
   gap: 14px clamp(16px, 4vw, 55px);
   margin: 0;
+  font-size: clamp(15px, 1.62vw, 23px);
 }
 .facts div {
   flex: 1 1 155px;
@@ -183,9 +184,14 @@
 .facts dd {
   color: var(--muted);
   margin: 0;
-  font-size: clamp(15px, 1.62vw, 23px);
   line-height: 1.33;
   letter-spacing: -.025em;
+}
+.approachPanel .facts dt {
+  margin-bottom: 8px;
+  font-size: 165%;
+  line-height: 1.08;
+  letter-spacing: -.04em;
 }
 .steps {
   display: flex;
@@ -224,11 +230,6 @@
   color: var(--violet);
   text-decoration: underline;
   text-underline-offset: .24em;
-}
-.dragHint {
-  margin-inline-start: auto;
-  color: var(--muted);
-  font-size: 14px;
 }
 @media (hover: hover) and (pointer: fine) {
   .track { cursor: grab; user-select: none; }
@@ -271,6 +272,31 @@
   color: var(--muted);
   line-height: 1.45;
 }
+.tourControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: clamp(14px, 2vw, 24px);
+}
+.tourControls button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 16px;
+}
+.tourControls button[aria-pressed="true"] {
+  border-color: var(--line);
+  color: var(--violet);
+  background: #ede5f1;
+}
+.tourControls button:hover { color: var(--violet); }
+.tourControls button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
 .featuredBody {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -282,6 +308,8 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1320 / 790;
+  object-fit: contain;
   border-radius: 8px;
   background: #131313;
 }

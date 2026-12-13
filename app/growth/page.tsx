@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import SavronTour from "./SavronTour";
 import Work from "./Work";
 import styles from "./growth.module.css";
 
@@ -22,7 +22,7 @@ export default function Growth() {
           <a href="https://www.linkedin.com/in/sergio-pineros-c/">Let’s talk</a>
         </div>
         <div className={styles.heroTitle}>
-          <h1>Marketing <span>&amp; growth</span></h1>
+          <h1>Marketing <span>&amp; Growth</span></h1>
           <a className={styles.personalLink} href="https://www.instagram.com/serg.writes/" target="_blank" rel="noopener noreferrer">Writing &amp; design on Instagram</a>
         </div>
       </header>
@@ -36,31 +36,7 @@ export default function Growth() {
             I designed a B2B partnerships program so Minneapolis employers could offer SAVRON haircuts as an employee benefit.
           </p>
         </div>
-        <div className={styles.featuredBody}>
-          <figure className={styles.featuredImage}>
-            <Image src="/growth/savron-partnerships.webp" width={1320} height={790}
-              sizes="(max-width: 760px) 90vw, (max-width: 1440px) 56vw, 760px"
-              alt="SAVRON partner dashboard showing a company booking link, employee bookings, and the balance due" />
-            <figcaption>Partner dashboard shown with sample data.</figcaption>
-          </figure>
-          <div className={styles.featuredDetails}>
-            <dl>
-              <div>
-                <dt>Give each company a booking link</dt>
-                <dd>Employees book through a private link with their company’s offer.</dd>
-              </div>
-              <div>
-                <dt>Decide who pays for the perk</dt>
-                <dd>Set the discount, choose eligible services and split the cost with the employer.</dd>
-              </div>
-              <div>
-                <dt>Track bookings and balances</dt>
-                <dd>The shop can see bookings by company and what each partner owes.</dd>
-              </div>
-            </dl>
-            <a href="https://sergioatelier.co/sergio#savron">See the full product tour</a>
-          </div>
-        </div>
+        <SavronTour />
       </section>
       <footer className={styles.footer}>
         <Link href="/me">Home</Link>
