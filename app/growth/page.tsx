@@ -39,12 +39,13 @@ export default function Growth() {
         <SavronTour />
       </section>
       <footer className={styles.footer}>
-        <Link href="/me">Home</Link>
-        <div className={styles.footerWordmark} role="img" aria-label="Sergio">
-          <span className={styles.wordmarkTop} aria-hidden="true" />
-          <span className={styles.wordmarkMiddle} aria-hidden="true" />
-          <span className={styles.wordmarkBottom} aria-hidden="true" />
-        </div>
+        <Link href="/me" className={styles.footerWordmarkLink} aria-label="Sergio — home">
+          <span className={styles.footerWordmark} aria-hidden="true">
+            <span className={styles.wordmarkFar} />
+            <span className={styles.wordmarkNear} />
+            <span className={styles.wordmarkFront} />
+          </span>
+        </Link>
       </footer>
     </main>
   );

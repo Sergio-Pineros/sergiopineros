@@ -348,55 +348,60 @@
 .footer {
   border-top: 1px solid var(--line);
   padding: 24px 0 48px;
-  display: grid;
-  justify-items: center;
-  gap: clamp(32px, 6vw, 80px);
 }
-.footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-  padding: 9px 22px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: 600;
-  transition: background-color .2s ease;
+.footerWordmarkLink {
+  display: block;
+  padding-top: 11%;
 }
-.footer a:hover { background: #ede5f1; }
+.footerWordmarkLink:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 7px;
+}
 .footerWordmark {
-  --slice-height: 16%;
+  display: block;
   position: relative;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 1794 / 666;
   color: var(--violet);
 }
-.footerWordmark span, .footerWordmark span::before {
+.footerWordmark > span {
   position: absolute;
   inset: 0;
-}
-.footerWordmark span::before {
-  content: "";
   background: currentColor;
   mask: url("/horizontal.svg") center / contain no-repeat;
 }
-.wordmarkTop { clip-path: inset(0 0 calc(100% - var(--slice-height)) 0); }
-.wordmarkMiddle { clip-path: inset(var(--slice-height) 0 calc(100% - 2 * var(--slice-height)) 0); }
-.wordmarkBottom { clip-path: inset(calc(2 * var(--slice-height)) 0 0 0); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .wordmarkTop::before, .wordmarkMiddle::before {
-    transform: translateY(var(--slice-height));
-    transition: transform .52s cubic-bezier(.16, 1, .3, 1);
+.wordmarkNear, .wordmarkFar {
+  clip-path: inset(0 0 80% 0);
+  opacity: 0;
+}
+.wordmarkNear {
+  --rise: -14%;
+  --delay: 0ms;
+  color: #9d86bc;
+}
+.wordmarkFar {
+  --rise: -28%;
+  --delay: 90ms;
+  color: #c9b6dd;
+}
+.wordmarkFront { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .wordmarkNear, .wordmarkFar {
+    transition: transform .54s cubic-bezier(.16, 1, .3, 1), opacity .22s ease;
   }
-  .wordmarkMiddle::before { transition-delay: .1s; }
-  .footerWordmark:hover span::before,
-  .footer:has(a:focus-visible) .footerWordmark span::before {
-    transform: translateY(0);
+  .footerWordmarkLink:focus-visible :is(.wordmarkNear, .wordmarkFar) {
+    opacity: 1;
+    transform: translateY(var(--rise));
+    transition-delay: var(--delay);
   }
-  .footerWordmark:hover .wordmarkTop::before,
-  .footer:has(a:focus-visible) .wordmarkTop::before { transition-delay: .1s; }
-  .footerWordmark:hover .wordmarkMiddle::before,
-  .footer:has(a:focus-visible) .wordmarkMiddle::before { transition-delay: 0s; }
+  @media (hover: hover) {
+    .footerWordmarkLink:hover :is(.wordmarkNear, .wordmarkFar) {
+      opacity: 1;
+      transform: translateY(var(--rise));
+      transition-delay: var(--delay);
+    }
+  }
 }
 .srOnly {
   position: absolute;
@@ -406,6 +411,6 @@
   clip-path: inset(50%);
 }
 @media (prefers-reduced-motion: reduce) {
-  .caseStudy, .footer a { transition: none; }
+  .caseStudy { transition: none; }
   .caseStudy[data-reveal="pending"] { filter: none; opacity: 1; }
 }
