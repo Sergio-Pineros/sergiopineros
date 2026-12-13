@@ -36,15 +36,14 @@ export default function LemonLimePage() {
       <section className={styles.hero} aria-labelledby="lemonlime-title">
         <div className={styles.heroCopy}>
           <p className={styles.label}>For the LemonLime team</p>
-          <h1 id="lemonlime-title">I used to wish <br className={styles.desktopBreak} />this existed.</h1>
-          <p>I worked with restaurant owners, barbers and shopkeepers who spent their days running the business. Finding the next customer had to fit around everything else.</p>
-          <p>I wanted a tool that could find opportunities and give the owner something ready to act on. That’s what made me want to work on LemonLime.</p>
+          <h1 id="lemonlime-title">I wanted this<br className={styles.desktopBreak} /> for my clients.</h1>
+          <p>For years, I helped small businesses find customers. LemonLime is the tool I wished I could give them.</p>
           <a className={styles.primary} href="#experiment">See what I’d try first</a>
         </div>
         <figure className={styles.heroImage}>
           <Image src="/growth/savron.webp" alt="SAVRON Barbershop and Lounge" fill priority
             sizes="(max-width: 820px) 92vw, 48vw" />
-          <figcaption>SAVRON · Minneapolis</figcaption>
+          <figcaption>One of the businesses I worked with · Minneapolis</figcaption>
         </figure>
       </section>
 

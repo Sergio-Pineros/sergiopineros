@@ -114,3 +114,43 @@
   .hero h1 { font-size: clamp(44px, 13vw, 70px); }
   .heroCopy { padding: 28px 22px; }
 }
+
+/* Hero */
+.hero {
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 90px);
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  padding-block: clamp(50px, 8vw, 110px);
+}
+.heroCopy { padding: 0; }
+.hero h1 {
+  font-size: clamp(58px, 6.7vw, 94px);
+  line-height: 1.01;
+  letter-spacing: -.065em;
+  max-width: 10ch;
+  margin-block: 24px;
+}
+.heroCopy p:not(.label) { font-size: clamp(18px, 1.6vw, 21px); max-width: 31ch; color: var(--muted); }
+.heroImage {
+  min-height: 0;
+  aspect-ratio: 1.5;
+  border: 12px solid #edf4dd;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #15231c;
+}
+.heroImage img { object-fit: contain; }
+.heroImage figcaption { inset: auto auto 12px 12px; background: rgba(18, 29, 19, .85); }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .heroImage { aspect-ratio: 1.8; }
+}
+@media (max-width: 600px) {
+  .hero { padding-block: 48px; }
+  .hero h1 { font-size: clamp(49px, 12vw, 70px); }
+  .heroCopy { padding: 0; }
+  .heroImage { border-width: 8px; }
+}
