@@ -2,57 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { projects } from "./projects";
 import styles from "./growth.module.css";
-
-const projects = [
-  {
-    id: "estancia", url: "https://laestanciasteakhouse.com/", name: "La Estancia Steakhouse", category: "Short-form video",
-    alt: "La Estancia Steakhouse brand artwork",
-    situation: "La Estancia is an Argentinean and Uruguayan steakhouse in Minneapolis. Our team started its TikTok account to bring more people through the door.",
-    hypothesis: "I thought local creators could introduce the restaurant to new diners, and events could give them a reason to visit.",
-    work: "I led video production and worked with local creators and the restaurant team on short-form videos, events and email invitations.",
-    outcome: "We brought in $32K in new revenue in the first six weeks. In month one, we reached about 540K TikTok views and added 1,200+ followers.",
-    metric: { value: 32, prefix: "$", suffix: "K", label: "New revenue in the first 6 weeks" },
-  },
-  {
-    id: "ecuabet", url: "https://www.instagram.com/ligaproec/", name: "Ecuabet", category: "Social growth",
-    alt: "Ecuabet wordmark",
-    situation: "At 15, I joined an Ecuadorian sports betting company as a junior designer.",
-    hypothesis: "Consistent graphics across posts and creator videos could make campaigns easier to recognize.",
-    work: "I managed Instagram content, designed social graphics and worked with creators on campaigns and motion graphics.",
-    outcome: "The Instagram account reached 215K followers in four months.",
-    metric: { value: 215, suffix: "K", label: "Instagram followers in 4 months" },
-  },
-  {
-    id: "taste", url: "https://www.instagram.com/tastemgzn/", name: "Taste Magazine", category: "Editorial launch",
-    alt: "Taste Magazine Issue 02 cover on a laptop",
-    situation: "Taste is a Minnesota arts magazine. We were preparing the launch of its second issue.",
-    hypothesis: "I thought introducing the cover and contributors would give readers a reason to preorder.",
-    work: "I led creative direction, created the preorder email and proposed a launch with preview copies, an in-person event and select stockists.",
-    outcome: "We got 904 organic newsletter signups and sold 50 copies through the newsletter alone in the first 36 hours. The launch event drew 200+ signups and filled the venue.",
-    metric: { value: 904, label: "Organic newsletter signups" },
-    steps: ["Preview copies", "Preorder email", "Retail outreach"], stepLabel: "Launch plan",
-  },
-  {
-    id: "chaga", url: "https://thechagaco.com/", name: "The Chaga Co.", category: "E-commerce",
-    alt: "The Chaga Co. founder holding a mushroom on the store homepage",
-    situation: "The Chaga Co. sells mushroom products in San Francisco. The team wanted to grow online sales for the holidays.",
-    hypothesis: "Friendlier emails, a simpler store and the option to subscribe could make it easier to buy and come back.",
-    work: "We made the newsletters sound more conversational, added subscriptions and simplified the website navigation.",
-    outcome: "After two months, the new sales baseline was double what it had been.",
-    metric: { value: 2, suffix: "×", label: "Sales baseline after 2 months" },
-  },
-  {
-    id: "onyx", url: "https://onyxlifestyle.club/", name: "Onyx Lifestyle Club", category: "Event coverage",
-    alt: "Onyx car rally campaign artwork",
-    situation: "Onyx brings car enthusiasts together for rallies. I helped cover one of its events.",
-    hypothesis: "A preview and recap could give members something to share on either side of the drive.",
-    work: "I helped plan and produce event content for the lead-up, the drive and the recap.",
-    outcome: "We sold five annual club memberships at one rally and came away with 10 pieces of content.",
-    metric: { value: 5, label: "Annual memberships sold at one rally" },
-    steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
-  },
-];
 
 const panels = ["Overview", "Approach", "Outcome"];
 
