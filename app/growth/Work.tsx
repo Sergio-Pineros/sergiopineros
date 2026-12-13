@@ -1,130 +1,149 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ArrowRight, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import styles from "./growth.module.css";
 
 const projects = [
   {
-    id: "estancia", name: "La Estancia Steakhouse", discipline: "Social & events",
-    summary: "About 540K TikTok views in our first month",
-    context: "La Estancia serves Argentine and Uruguayan food in Minnesota. Our team had a new TikTok account and a dining room to fill.",
-    hypothesis: "I thought local creators could help people picture a night at the restaurant. An event would give them a date to put on the calendar.",
-    problem: "A video could travel much farther than a diner would drive. We needed a way to tell whether local people were showing up.",
-    work: "I led creative direction and video production, coordinated with the restaurant and worked with creators on short videos. We paired the posts with events and email invitations.",
-    result: "In month one, our campaign reached roughly 540,000 TikTok views and added over 1,200 followers. The team estimated $15,000 in additional revenue.",
-    lesson: "I’d ask guests how they found us at booking and compare their answers with event attendance. That would help us decide which collaborations to repeat.",
+    id: "estancia", name: "La Estancia Steakhouse",
+    alt: "La Estancia Steakhouse brand artwork",
+    situation: "A Minnesota steakhouse had a new TikTok account and tables to fill.",
+    hypothesis: "Local creators could get diners interested. An event gave them a reason to book.",
+    work: "I led video production and worked with creators and the restaurant team on posts, events and email invitations.",
+    outcome: "In month one, we added 1,200+ followers and estimated $15K in additional revenue.",
+    next: "Ask diners how they found us when they book.",
+    metric: { value: 540, suffix: "K", label: "Approx. TikTok views in month one" },
   },
   {
-    id: "taste", name: "Taste Magazine", discipline: "Go-to-market",
-    summary: "A preorder launch for the second issue",
-    context: "Taste is a Minnesota print magazine about art and culture. I led creative direction and launch strategy for Issue 02.",
-    hypothesis: "I thought readers would be more willing to preorder if they could see the cover, recognize a contributor and get a feel for the issue.",
-    problem: "At a bookstore you can flip through a magazine. In an inbox, the reader has to decide whether to buy before holding a copy.",
-    work: "I built the preorder email around the cover and contributors, with a direct link to order. For the publishing team, I proposed sending preview copies to local creatives and launching in person before expanding to select shops.",
-    result: "Issue 02 shipped. The team could reuse the sequence of previews, preorder email and retail outreach for the next issue.",
-    lesson: "For the next edition I’d give each contributor a trackable link so we could see which introductions led to orders.",
+    id: "ecuabet", name: "Ecuabet",
+    alt: "Ecuabet wordmark",
+    situation: "At 15, I joined an Ecuadorian sports betting company as a junior designer.",
+    hypothesis: "Consistent graphics across posts and creator videos could make campaigns easier to recognize.",
+    work: "I moved into Instagram strategy, designed campaign graphics and coordinated motion work and creator collaborations.",
+    next: "Compare follows per post alongside reach.",
+    metric: { value: 215, suffix: "K", label: "Instagram followers in under a year" },
   },
   {
-    id: "ecuabet", name: "Ecuabet", discipline: "Audience growth",
-    summary: "An Instagram audience of 215K in under a year",
-    context: "My first marketing role was at Ecuabet, an Ecuadorian sports betting company. I joined as a junior graphic designer and moved into Instagram content strategy.",
-    hypothesis: "I thought people would recognize the brand more easily if the graphics, motion and creator posts felt like parts of the same campaign.",
-    problem: "A promotion had to make sense in a still image, a short animation and a creator’s own voice.",
-    work: "I designed graphics, oversaw motion work and coordinated influencer collaborations. Moving into strategy meant deciding what to publish alongside the people making each post.",
-    result: "I helped grow the Instagram account to 215,000 followers in under a year.",
-    lesson: "I learned to give collaborators a clear message and leave room for how they would say it. I’d measure follows per post alongside reach to compare formats.",
+    id: "taste", name: "Taste Magazine",
+    alt: "Taste Magazine Issue 02 cover on a laptop",
+    situation: "A Minnesota arts magazine needed readers to buy Issue 02 before they could flip through it.",
+    hypothesis: "Seeing the cover and contributors could make a preorder feel more tangible.",
+    work: "I led creative direction, built the preorder email and proposed preview copies, an in-person launch and select stockists.",
+    outcome: "Issue 02 shipped with a launch plan the team could reuse.",
+    next: "Give contributors trackable links to see which introductions lead to orders.",
+    steps: ["Preview copies", "Preorder email", "Retail outreach"], stepLabel: "Launch plan",
   },
   {
-    id: "chaga", name: "The Chaga Co.", discipline: "E-commerce",
-    summary: "Bringing an in-person sale to Shopify",
-    context: "The Chaga Co. sells mushroom products in San Francisco. Much of its business happened in person, and the team wanted to grow online sales ahead of the holidays.",
-    hypothesis: "I thought the store could answer the questions a shopper would normally ask at the counter, especially when choosing between a single order and a subscription.",
-    problem: "Some products were missing online. The team also needed to address abandoned checkouts and make repeat orders easier.",
-    work: "I worked on content strategy and partnerships. With the project team, I mapped a holiday plan for the founder covering product pages, gift bundles, subscriptions and follow-up emails.",
-    result: "We delivered a phased proposal. It put the catalog and checkout first, followed by creator videos and a short series for social.",
-    lesson: "I’d establish checkout completion and repeat purchase rates before scaling distribution. Those numbers would tell us which part of the store to work on next.",
+    id: "chaga", name: "The Chaga Co.",
+    alt: "The Chaga Co. founder holding a mushroom on the store homepage",
+    situation: "A San Francisco mushroom business wanted more online orders before the holidays. Some products were missing from the store.",
+    hypothesis: "Clear product pages and subscription options could answer questions shoppers usually ask in person.",
+    work: "I worked on content and partnerships. Our proposal to the founder covered the catalog, checkout, gift bundles and follow-up emails.",
+    outcome: "We delivered a phased proposal for the online store and social campaigns.",
+    next: "Measure checkout completion and repeat purchases before scaling distribution.",
+    steps: ["Product catalog", "Checkout", "Creator videos"], stepLabel: "Proposed rollout",
   },
   {
-    id: "onyx", name: "Onyx Lifestyle Club", discipline: "Event coverage",
-    summary: "Extending a car rally beyond event day",
-    context: "Onyx brings car enthusiasts together for rallies. I supported content production for one of the club’s events.",
-    hypothesis: "I thought a series could give members something to share before the drive and a reason to revisit it afterward.",
-    problem: "The cars and people would only be together for a short window. Anything we missed on the day was difficult to recreate.",
-    work: "I helped the team plan coverage around three moments, the anticipation before the rally, the drive itself and the recap for members.",
-    result: "The club had material to publish after the cars went home, extending coverage beyond the event.",
-    lesson: "I’d plan the recap first. Knowing how the story ends makes it easier to decide which shots to get on the day.",
+    id: "onyx", name: "Onyx Lifestyle Club",
+    alt: "Onyx car rally campaign artwork",
+    situation: "Onyx needed content from a car rally. The drivers and cars were together for a short window.",
+    hypothesis: "A preview and recap could give members something to share on either side of the drive.",
+    work: "I helped the team plan and produce coverage around the lead-up, the drive and the recap.",
+    outcome: "The club had material to publish after the rally ended.",
+    next: "Plan the recap before the drive to know which shots to capture.",
+    steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
   },
   {
-    id: "savron", name: "SAVRON", discipline: "Product & retention",
-    summary: "Giving regulars a way to manage their next visit",
-    context: "SAVRON is a Minneapolis barbershop. I worked with the team on its website, booking system and customer communication.",
-    hypothesis: "I thought clients would find it easier to keep an appointment if they could move it directly from the confirmation email.",
-    problem: "A client’s plans can change after booking. The new time also has to fit the individual barber’s schedule.",
-    work: "The shop asked for two ways to make changes. I added a rescheduling link to the email and a second route through upcoming appointments in the member account. I also adjusted availability around barber feedback.",
-    result: "Clients can now choose a new time from either place. The booking flow reflects the hours and intervals each barber uses.",
-    lesson: "I’d track how often a rescheduled appointment turns into a completed visit. That would tell us how many bookings the feature helps keep.",
-    url: "https://savronmn.com/",
+    id: "savron", name: "SAVRON",
+    alt: "SAVRON Barbershop & Lounge website",
+    situation: "Clients needed to move appointments within each barber’s availability.",
+    hypothesis: "A reschedule link could help clients keep their visit when plans changed.",
+    work: "Based on feedback from the shop, I added rescheduling to confirmation emails and member accounts and adjusted availability for individual barbers.",
+    outcome: "Clients can pick a new time from either place.",
+    next: "Track how many rescheduled bookings become completed visits.",
+    steps: ["Confirmation email", "Member account"], stepLabel: "Ways to reschedule",
   },
 ];
 
-function Cover({ project }: { project: typeof projects[number] }) {
+function CaseStudy({ project }: { project: typeof projects[number] }) {
+  const card = useRef<HTMLElement>(null);
+  const number = useRef<HTMLSpanElement>(null);
+  const metric = project.metric;
+
+  useEffect(() => {
+    const element = card.current;
+    const counter = number.current;
+    if (!element || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    element.dataset.reveal = "pending";
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.22) return;
+      element.dataset.reveal = "visible";
+      observer.disconnect();
+      if (!metric || !counter) return;
+
+      const start = performance.now();
+      const count = (now: number) => {
+        const progress = Math.min((now - start) / 850, 1);
+        counter.textContent = String(Math.round(metric.value * (1 - (1 - progress) ** 3)));
+        if (progress < 1) frame = requestAnimationFrame(count);
+      };
+      frame = requestAnimationFrame(count);
+    }, { threshold: 0.22 });
+
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [metric]);
+
   return (
-    <span className={styles.cover} data-project={project.id}>
-      <Image src={'/growth/' + project.id + '.webp'} alt="" fill unoptimized />
-    </span>
+    <article ref={card} className={styles.caseStudy} aria-labelledby={project.id}>
+      <figure className={styles.cover} data-project={project.id}>
+        <Image src={`/growth/${project.id}.webp`} alt={project.alt} fill
+          sizes="(max-width: 760px) 92vw, (max-width: 1250px) 45vw, 550px" />
+        {metric && (
+          <figcaption className={styles.metric}>
+            <strong aria-hidden="true"><span ref={number}>{metric.value}</span>{metric.suffix}</strong>
+            <span className={styles.srOnly}>{metric.value}{metric.suffix} </span>
+            {metric.label}
+          </figcaption>
+        )}
+      </figure>
+      <h2 id={project.id}>{project.name}</h2>
+      {project.steps && (
+        <ol className={styles.steps} aria-label={project.stepLabel}>
+          {project.steps.map((step, index) => (
+            <li key={step} style={{ animationDelay: `${index * 140}ms` }}>{step}</li>
+          ))}
+        </ol>
+      )}
+      <dl className={styles.facts}>
+        {[
+          ["Context", project.situation],
+          ["Hypothesis", project.hypothesis],
+          ["Work", project.work],
+          ...(project.outcome ? [["Result", project.outcome]] : []),
+          ["Next", project.next],
+        ].map(([label, body]) => (
+          <div key={label}><dt>{label}</dt><dd>{body}</dd></div>
+        ))}
+      </dl>
+    </article>
   );
 }
 
 export default function Work() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
-  const active = projects[index];
-  const next = (index + 1) % projects.length;
   return (
-    <section id="work" className={styles.work}>
-      <h2>Selected work</h2>
-      <div className={styles.grid}>
-        {projects.map((project, i) => (
-          <article key={project.id}>
-            <button aria-haspopup="dialog" onClick={() => {
-              setIndex(i);
-              dialog.current?.showModal();
-              dialog.current?.scrollTo(0, 0);
-            }}>
-              <Cover project={project} />
-              <span className={styles.title}>{project.name} <ArrowUpRight size={22} /></span>
-              <span className={styles.summary}>{project.summary}</span>
-            </button>
-          </article>
-        ))}
-      </div>
-      <dialog ref={dialog} className={styles.dialog} aria-labelledby="project-name"
-        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-        <div>
-          <div className={styles.bar}>
-            {active.discipline}
-            <button aria-label="Close case study" onClick={() => dialog.current?.close()}><X /></button>
-          </div>
-          <div className={styles.story} key={active.id}>
-            <h2 id="project-name">{active.name}</h2>
-            <p>{active.context}</p>
-            <Cover project={active} />
-            <h3>My hypothesis</h3><p>{active.hypothesis}</p>
-            <h3>The challenge</h3><p>{active.problem}</p>
-            <h3>How we worked</h3><p>{active.work}</p>
-            <h3>Outcome</h3><p>{active.result}</p>
-            <h3>What I’d do next</h3><p>{active.lesson}</p>
-            {active.url && <a href={active.url}>Visit SAVRON <ArrowUpRight size={18} /></a>}
-            <button onClick={() => {
-              setIndex(next);
-              dialog.current?.scrollTo(0, 0);
-              dialog.current?.querySelector('button')?.focus();
-            }}>Next · {projects[next].name}<ArrowRight size={20} /></button>
-          </div>
+    <section aria-label="Selected work">
+      {[0, 2, 4].map(start => (
+        <div key={start} className={styles.pair}>
+          {projects.slice(start, start + 2).map(project => <CaseStudy key={project.id} project={project} />)}
         </div>
-      </dialog>
+      ))}
     </section>
   );
 }
