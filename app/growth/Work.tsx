@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import styles from "./growth.module.css";
 
 const projects = [
   {
-    id: "estancia", url: "https://laestanciasteakhouse.com/", name: "La Estancia Steakhouse",
+    id: "estancia", url: "https://laestanciasteakhouse.com/", name: "La Estancia Steakhouse", category: "Short-form video",
     alt: "La Estancia Steakhouse brand artwork",
     situation: "La Estancia is an Argentine and Uruguayan steakhouse in Minneapolis. Our team started its TikTok account to bring more people through the door.",
     hypothesis: "I thought local creators could introduce the restaurant to new diners, and events could give them a reason to visit.",
@@ -16,7 +16,7 @@ const projects = [
     metric: { value: 540, suffix: "K", label: "Approx. TikTok views in month one" },
   },
   {
-    id: "ecuabet", url: "https://www.instagram.com/ligaproec/", name: "Ecuabet",
+    id: "ecuabet", url: "https://www.instagram.com/ligaproec/", name: "Ecuabet", category: "Social growth",
     alt: "Ecuabet wordmark",
     situation: "At 15, I joined an Ecuadorian sports betting company as a junior designer.",
     hypothesis: "Consistent graphics across posts and creator videos could make campaigns easier to recognize.",
@@ -25,7 +25,7 @@ const projects = [
     metric: { value: 215, suffix: "K", label: "Instagram followers in under a year" },
   },
   {
-    id: "taste", url: "https://www.instagram.com/tastemgzn/", name: "Taste Magazine",
+    id: "taste", url: "https://www.instagram.com/tastemgzn/", name: "Taste Magazine", category: "Editorial launch",
     alt: "Taste Magazine Issue 02 cover on a laptop",
     situation: "Taste is a Minnesota arts magazine. We were preparing the launch of its second issue.",
     hypothesis: "I thought introducing the cover and contributors would give readers a reason to preorder.",
@@ -35,7 +35,7 @@ const projects = [
     steps: ["Preview copies", "Preorder email", "Retail outreach"], stepLabel: "Launch plan",
   },
   {
-    id: "chaga", url: "https://thechagaco.com/", name: "The Chaga Co.",
+    id: "chaga", url: "https://thechagaco.com/", name: "The Chaga Co.", category: "E-commerce",
     alt: "The Chaga Co. founder holding a mushroom on the store homepage",
     situation: "The Chaga Co. sells mushroom products in San Francisco. The team wanted to grow online sales for the holidays.",
     hypothesis: "Clear product pages and subscription options could answer questions shoppers usually ask in person.",
@@ -45,7 +45,7 @@ const projects = [
     steps: ["Product catalog", "Checkout", "Creator videos"], stepLabel: "Proposed rollout",
   },
   {
-    id: "onyx", url: "https://onyxlifestyle.club/", name: "Onyx Lifestyle Club",
+    id: "onyx", url: "https://onyxlifestyle.club/", name: "Onyx Lifestyle Club", category: "Event coverage",
     alt: "Onyx car rally campaign artwork",
     situation: "Onyx brings car enthusiasts together for rallies. I helped cover one of its events.",
     hypothesis: "A preview and recap could give members something to share on either side of the drive.",
@@ -55,7 +55,7 @@ const projects = [
     steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
   },
   {
-    id: "savron", url: "https://savronmn.com/", name: "SAVRON",
+    id: "savron", url: "https://savronmn.com/", name: "SAVRON", category: "Customer retention",
     alt: "SAVRON Barbershop & Lounge website",
     situation: "SAVRON is a Minneapolis barbershop. Clients needed a way to change appointments around their barber’s availability.",
     hypothesis: "A reschedule link could help clients keep their visit when plans changed.",
@@ -66,10 +66,56 @@ const projects = [
   },
 ];
 
-function CaseStudy({ project }: { project: typeof projects[number] }) {
+const panels = ["Overview", "Approach", "Outcome"];
+
+function CaseStudy({ project, showDragHint }: { project: typeof projects[number]; showDragHint: boolean }) {
   const card = useRef<HTMLElement>(null);
   const number = useRef<HTMLSpanElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ startX: number; startPage: number; active: boolean } | null>(null);
+  const [activePanel, setActivePanel] = useState(0);
   const metric = project.metric;
+
+  function openPanel(index: number) {
+    const element = track.current;
+    if (!element) return;
+    const page = Math.max(0, Math.min(index, panels.length - 1));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollTo({ left: page * element.clientWidth, behavior: reducedMotion ? "instant" : "smooth" });
+  }
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || event.button !== 0 || (event.target as Element).closest("a, button")) return;
+    const element = event.currentTarget;
+    drag.current = {
+      startX: event.clientX,
+      startPage: Math.round(element.scrollLeft / element.clientWidth),
+      active: false,
+    };
+    element.setPointerCapture(event.pointerId);
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture) return;
+    const delta = event.clientX - gesture.startX;
+    if (!gesture.active && Math.abs(delta) < 6) return;
+    gesture.active = true;
+    const element = event.currentTarget;
+    element.dataset.dragging = "true";
+    element.scrollLeft = gesture.startPage * element.clientWidth - delta;
+  }
+
+  function finishDrag(event: PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture) return;
+    drag.current = null;
+    delete event.currentTarget.dataset.dragging;
+    if (!gesture.active) return;
+    const delta = event.clientX - gesture.startX;
+    const advance = event.type === "pointerup" && Math.abs(delta) >= 36;
+    openPanel(gesture.startPage + (advance ? -Math.sign(delta) : 0));
+  }
 
   useEffect(() => {
     const element = card.current;
@@ -102,36 +148,63 @@ function CaseStudy({ project }: { project: typeof projects[number] }) {
 
   return (
     <article ref={card} className={styles.caseStudy} aria-labelledby={project.id}>
-      <figure className={styles.cover} data-project={project.id}>
-        <Image src={`/growth/${project.id}.webp`} alt={project.alt} fill
-          sizes="(max-width: 760px) 92vw, (max-width: 1250px) 45vw, 550px" />
-        {metric && (
-          <figcaption className={styles.metric}>
-            <strong aria-hidden="true"><span ref={number}>{metric.value}</span>{metric.suffix}</strong>
-            <span className={styles.srOnly}>{metric.value}{metric.suffix} </span>
-            {metric.label}
-          </figcaption>
-        )}
-      </figure>
-      <h2 id={project.id}><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a></h2>
-      {project.steps && (
-        <ol className={styles.steps} aria-label={project.stepLabel}>
-          {project.steps.map((step, index) => (
-            <li key={step} style={{ animationDelay: `${index * 140}ms` }}>{step}</li>
-          ))}
-        </ol>
-      )}
-      <dl className={styles.facts}>
-        {[
-          ["Context", project.situation],
-          ["Hypothesis", project.hypothesis],
-          ["Work", project.work],
-          ...(project.outcome ? [["Result", project.outcome]] : []),
-          ["Next", project.next],
-        ].map(([label, body]) => (
-          <div key={label}><dt>{label}</dt><dd>{body}</dd></div>
+      <div
+        ref={track}
+        className={styles.track}
+        id={`${project.id}-panels`}
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onLostPointerCapture={finishDrag}
+        onScroll={event => {
+          const element = event.currentTarget;
+          setActivePanel(Math.round(element.scrollLeft / element.clientWidth));
+        }}
+      >
+        <div className={styles.overview}>
+          <div className={styles.projectIntro}>
+            <p className={styles.category}>{project.category}</p>
+            <h2 id={project.id}><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a></h2>
+            {metric && (
+              <p className={styles.metric}>
+                <strong aria-hidden="true"><span ref={number}>{metric.value}</span>{metric.suffix}</strong>
+                <span className={styles.srOnly}>{metric.value}{metric.suffix} </span>
+                {metric.label}
+              </p>
+            )}
+          </div>
+          <figure className={styles.cover} data-project={project.id}>
+            <Image src={`/growth/${project.id}.webp`} alt={project.alt} fill draggable={false}
+              sizes="(max-width: 600px) 46vw, (max-width: 1300px) 51vw, 620px" />
+          </figure>
+        </div>
+        <div className={styles.detailPanel}>
+          <dl className={styles.facts}>
+            <div><dt>Context</dt><dd>{project.situation}</dd></div>
+            <div><dt>Hypothesis</dt><dd>{project.hypothesis}</dd></div>
+          </dl>
+        </div>
+        <div className={styles.detailPanel}>
+          <dl className={styles.facts}>
+            <div><dt>Work</dt><dd>{project.work}</dd></div>
+            {project.outcome && <div><dt>Result</dt><dd>{project.outcome}</dd></div>}
+            <div><dt>Next</dt><dd>{project.next}</dd></div>
+          </dl>
+          {project.steps && (
+            <ol className={styles.steps} aria-label={project.stepLabel}>
+              {project.steps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+          )}
+        </div>
+      </div>
+      <div className={styles.panelControls} role="group" aria-label={`${project.name} case study panels`}>
+        {panels.map((panel, index) => (
+          <button key={panel} type="button" aria-current={index === activePanel ? "true" : undefined}
+            aria-controls={`${project.id}-panels`} onClick={() => openPanel(index)}>{panel}</button>
         ))}
-      </dl>
+        {showDragHint && <span className={styles.dragHint}>Drag or swipe for details</span>}
+      </div>
     </article>
   );
 }
@@ -141,7 +214,9 @@ export default function Work() {
     <section aria-label="Selected work">
       {[0, 2, 4].map(start => (
         <div key={start} className={styles.pair}>
-          {projects.slice(start, start + 2).map(project => <CaseStudy key={project.id} project={project} />)}
+          {projects.slice(start, start + 2).map((project, index) => (
+            <CaseStudy key={project.id} project={project} showDragHint={start + index === 0} />
+          ))}
         </div>
       ))}
     </section>

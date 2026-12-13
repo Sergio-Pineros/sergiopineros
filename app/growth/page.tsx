@@ -16,17 +16,23 @@ export default function Growth() {
   return (
     <main className={styles.page}>
       <header className={styles.hero}>
-        <p>Sergio Piñeros <span>·</span> San Francisco</p>
-        <h1>Marketing <span>&amp; growth</span></h1>
-        <p className={styles.intro}>I make campaigns, short-form videos and digital experiences. Here’s some of my work, from early ideas to launch.</p>
-        <div className={styles.heroLinks}>
-          <a href="https://www.linkedin.com/in/sergio-pineros-c/" className={styles.cta}>Let’s talk</a>
-          <a href="https://www.instagram.com/serg.writes/" target="_blank" rel="noopener noreferrer" className={styles.personalLink}>Writing &amp; design on Instagram</a>
+        <div className={styles.heroBar}>
+          <p>Sergio Piñeros <span>·</span> San Francisco</p>
+          <a href="https://www.linkedin.com/in/sergio-pineros-c/">Let’s talk</a>
+        </div>
+        <div className={styles.heroTitle}>
+          <h1>Marketing <span>&amp; growth</span></h1>
+          <a className={styles.personalLink} href="https://www.instagram.com/serg.writes/" target="_blank" rel="noopener noreferrer">Writing &amp; design on Instagram</a>
         </div>
       </header>
       <Work />
       <footer className={styles.footer}>
         <Link href="/me">Home</Link>
+        <div className={styles.footerWordmark} role="img" aria-label="Sergio">
+          <span className={styles.wordmarkTop} aria-hidden="true" />
+          <span className={styles.wordmarkMiddle} aria-hidden="true" />
+          <span className={styles.wordmarkBottom} aria-hidden="true" />
+        </div>
       </footer>
     </main>
   );
