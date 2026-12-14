@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "../growth/projects";
+import QuietHours from "./QuietHours";
 import styles from "./lemonlime.module.css";
 
 export const metadata: Metadata = {
@@ -37,14 +38,10 @@ export default function LemonLimePage() {
         <div className={styles.heroCopy}>
           <p className={styles.label}>For the LemonLime team</p>
           <h1 id="lemonlime-title">I wanted this<br className={styles.desktopBreak} /> for my clients.</h1>
-          <p>For years, I helped small businesses find customers. LemonLime is the tool I wished I could give them.</p>
+          <p>Working with restaurant owners and barbers taught me how much selling happens between the rest of the day’s work. I used to wish I could give those owners something like LemonLime. I’d love to bring what I learned working with them to a startup that can test ideas this quickly.</p>
           <a className={styles.primary} href="#experiment">See what I’d try first</a>
         </div>
-        <figure className={styles.heroImage}>
-          <Image src="/growth/savron.webp" alt="SAVRON Barbershop and Lounge" fill priority
-            sizes="(max-width: 820px) 92vw, 48vw" />
-          <figcaption>One of the businesses I worked with · Minneapolis</figcaption>
-        </figure>
+        <QuietHours />
       </section>
 
       <section id="experiment" className={styles.experiment} aria-labelledby="experiment-title">
@@ -59,10 +56,6 @@ export default function LemonLimePage() {
             <li><strong>Find 5 nearby employers per shop.</strong> Draft an intro for each team. Give interested employers a booking link they can share with staff.</li>
             <li><strong>Check who actually books.</strong> Track replies and first-time bookings by employer. Ask the shop whether the new appointments were worth the offer.</li>
           </ol>
-          <details className={styles.example}>
-            <summary>Read a sample outreach message</summary>
-            <p>Hey! I’m working with a barbershop near your office. They have some room on weekday afternoons and can set up a private booking link with a discount for your team. Would you be open to sharing it with your staff?</p>
-          </details>
         </div>
       </section>
 
