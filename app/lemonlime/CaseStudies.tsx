@@ -134,7 +134,7 @@ export default function CaseStudies() {
                 </button>
               </div>
               <div className={styles.receiptBody}>
-                <h2 id="receipt-title">{selected.name}</h2>
+                <h2 id="receipt-title"><a href={selected.url} target="_blank" rel="noopener noreferrer">{selected.name}</a></h2>
                 <ReceiptDetails project={selected} />
                 <CaseMetric metric={selected.metric} className={styles.receiptTotal} />
               </div>

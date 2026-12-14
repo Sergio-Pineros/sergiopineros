@@ -189,6 +189,7 @@
   line-height: 1.03;
   letter-spacing: -.055em;
 }
+.receiptBody h2 a { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .12em; }
 .receiptFacts, .receiptFeatures { display: grid; gap: 18px; }
 .receiptFacts dt, .receiptSection h3 {
   margin-bottom: 6px;
