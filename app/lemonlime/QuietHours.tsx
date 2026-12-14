@@ -1,10 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { CalendarCheck, CalendarDays, ChevronDown, Tag, type LucideIcon } from "lucide-react";
+import { useState, type CSSProperties } from "react";
 import styles from "./lemonlime.module.css";
 
 const haircutPrice = 50;
-const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+type PlannerSliderProps = {
+  label: string;
+  icon: LucideIcon;
+  min: number;
+  max: number;
+  value: number;
+  suffix?: string;
+  onChange: (value: number) => void;
+};
+
+function PlannerSlider({ label, icon: Icon, min, max, value, suffix, onChange }: PlannerSliderProps) {
+  const displayValue = `${value}${suffix ?? ""}`;
+  const progress = (value - min) / (max - min);
+
+  return (
+    <label className={styles.sliderControl}>
+      <span>{label}</span>
+      <span className={styles.sliderValue} aria-hidden="true">
+        <Icon size={17} strokeWidth={1.8} />
+        <strong>{displayValue}</strong>
+      </span>
+      <input
+        type="range"
+        className={styles.slider}
+        min={min}
+        max={max}
+        value={value}
+        aria-valuetext={suffix ? displayValue : undefined}
+        style={{ "--slider-progress": progress } as CSSProperties}
+        onChange={event => onChange(event.currentTarget.valueAsNumber)}
+      />
+    </label>
+  );
+}
 
 export default function QuietHours() {
   const [slots, setSlots] = useState(12);
@@ -15,44 +51,40 @@ export default function QuietHours() {
   return (
     <section id="quiet-hours" className={styles.tool} aria-labelledby="tool-title">
       <h2 id="tool-title">Quiet Hours Planner</h2>
-      <p className={styles.toolIntro}>Try an employee perk for a barbershop with a {dollars.format(haircutPrice)} haircut.</p>
+      <p className={styles.toolIntro}>Estimate weekly sales from a haircut perk. Regular price ${haircutPrice}.</p>
 
       <div className={styles.controls}>
-        <label>
-          <span>Open slots per week</span>
-          <strong aria-hidden="true">{slots}</strong>
-          <input type="range" min={1} max={20} value={slots} onChange={event => {
-            const nextSlots = event.currentTarget.valueAsNumber;
+        <PlannerSlider
+          label="Open slots per week" icon={CalendarDays} min={1} max={20} value={slots}
+          onChange={nextSlots => {
             setSlots(nextSlots);
             setBookings(current => Math.min(current, nextSlots));
-          }} />
-        </label>
-        <label>
-          <span>Bookings to aim for</span>
-          <strong aria-hidden="true">{bookings}</strong>
-          <input type="range" min={0} max={slots} value={bookings} onChange={event => setBookings(event.currentTarget.valueAsNumber)} />
-        </label>
-        <label>
-          <span>Employee discount</span>
-          <strong aria-hidden="true">{discount}%</strong>
-          <input type="range" min={5} max={30} step={5} value={discount} aria-valuetext={`${discount}%`} onChange={event => setDiscount(event.currentTarget.valueAsNumber)} />
-        </label>
+          }}
+        />
+        <PlannerSlider
+          label="Target bookings" icon={CalendarCheck} min={0} max={slots} value={bookings}
+          onChange={setBookings}
+        />
+        <PlannerSlider
+          label="Employee discount" icon={Tag} min={5} max={30} value={discount} suffix="%"
+          onChange={setDiscount}
+        />
       </div>
 
       <div className={styles.toolResult} aria-live="polite">
         <div className={styles.slotGrid} aria-hidden="true">
           {Array.from({ length: slots }, (_, index) => <span key={index} data-filled={index < bookings} />)}
         </div>
-        <span>{bookings} of {slots} slots filled in this scenario</span>
+        <span>{bookings} of {slots} open slots booked</span>
         <div className={styles.toolTotal}>
           <strong>{dollars.format(bookings * offerPrice)}</strong>
-          <span>Weekly sales from these bookings<br />{dollars.format(offerPrice)} per haircut with the perk</span>
+          <span>Projected weekly sales<br />{dollars.format(offerPrice)} per haircut</span>
         </div>
       </div>
 
       <details className={styles.example}>
-        <summary>See the offer an employer could share</summary>
-        <p>There’s a barbershop near your office offering {discount}% off weekday haircuts for your team. Each cut is {dollars.format(offerPrice)}, and employees can book directly through a private link. Would you be open to sharing it with your team?</p>
+        <summary>Sample employee offer <ChevronDown size={18} aria-hidden="true" /></summary>
+        <p>Get {discount}% off weekday haircuts near the office. Book through your team’s link and pay {dollars.format(offerPrice)} per cut.</p>
       </details>
     </section>
   );

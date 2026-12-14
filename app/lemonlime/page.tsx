@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CaseStudies from "./CaseStudies";
+import Hero from "./Hero";
 import QuietHours from "./QuietHours";
 import styles from "./lemonlime.module.css";
 
 export const metadata: Metadata = {
   title: "Sergio Piñeros for LemonLime",
-  description: "Growth work for small businesses and a first experiment I’d run with LemonLime.",
+  description: "Sergio Piñeros’s growth work for small businesses and a barbershop pilot for LemonLime.",
   alternates: { canonical: "/lemonlime" },
   openGraph: { images: ["/growth/savron.webp"] },
 };
@@ -18,31 +19,26 @@ export default function LemonLimePage() {
         <Link href="/me" className={styles.name}>Sergio Piñeros</Link>
         <nav aria-label="On this page">
           <a href="#case-studies">Case studies</a>
-          <a href="mailto:s.dpineros@gmail.com">Let’s talk</a>
+          <a href="#contact">Let’s talk</a>
         </nav>
       </header>
 
-      <section className={styles.hero} aria-labelledby="lemonlime-title">
+      <Hero>
         <div className={styles.heroCopy}>
-          <p className={styles.label}>For the LemonLime team</p>
-          <h1 id="lemonlime-title">I wanted this<br className={styles.desktopBreak} /> for my clients.</h1>
-          <p>Working with restaurant owners and barbers taught me how much selling happens between the rest of the day’s work. I used to wish I could give those owners something like LemonLime. I’d love to bring what I learned working with them to a startup that can test ideas this quickly.</p>
-          <a className={styles.primary} href="#experiment">See what I’d try first</a>
+          <h1 id="lemonlime-title">I wish I’d had LemonLime.</h1>
+          <p>I’ve helped restaurants and barbershops bring in customers. My first test with LemonLime would be a weekday haircut perk for employees at nearby businesses.</p>
+          <a className={styles.primary} href="#experiment">See the pilot plan</a>
         </div>
         <QuietHours />
-      </section>
+      </Hero>
 
       <section id="experiment" className={styles.experiment} aria-labelledby="experiment-title">
-        <div>
-          <p className={styles.label}>A first experiment in San Francisco</p>
-          <h2 id="experiment-title">Fill the quiet hours.</h2>
-          <p className={styles.experimentIntro}>I’d test whether a weekday haircut perk can bring in new clients for independent barbershops.</p>
-        </div>
+        <h2 id="experiment-title">How I’d run the pilot</h2>
         <div className={styles.experimentSteps}>
           <ol>
-            <li><strong>Start with 3 shops.</strong> Ask each owner which hours they’d like to fill and what offer they can afford.</li>
-            <li><strong>Find 5 nearby employers per shop.</strong> Draft an intro for each team. Give interested employers a booking link they can share with staff.</li>
-            <li><strong>Check who actually books.</strong> Track replies and first-time bookings by employer. Ask the shop whether the new appointments were worth the offer.</li>
+            <li><strong>Start with 3 San Francisco barbershops.</strong> Pick quiet hours and agree on a discount with each owner.</li>
+            <li><strong>Contact 5 nearby employers per shop.</strong> Give interested teams a booking link they can share with staff.</li>
+            <li><strong>Track first-time bookings by employer.</strong> Ask each owner if the new appointments were worth the discount.</li>
           </ol>
         </div>
       </section>
@@ -52,10 +48,10 @@ export default function LemonLimePage() {
         <CaseStudies />
       </section>
 
-      <footer className={styles.footer}>
+      <footer id="contact" className={styles.footer}>
         <div>
           <h2>Let’s talk.</h2>
-          <p>I’m in San Francisco and would love to hear what your customers are trying to grow.</p>
+          <p>I’m based in San Francisco.</p>
         </div>
         <a className={styles.primary} href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn</a>
       </footer>
