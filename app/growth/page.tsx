@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import SavronTour from "./SavronTour";
+import { savron } from "./savron";
 import Work from "./Work";
 import styles from "./growth.module.css";
 
@@ -41,11 +42,9 @@ export default function Growth() {
       <section id="savron" className={styles.featured} aria-labelledby="savron-title">
         <div className={styles.featuredIntro}>
           <p className={styles.category}>Featured product</p>
-          <h2 id="savron-title"><a href="https://savronmn.com/">SAVRON</a></h2>
-          <p className={styles.featuredHeadline}>A barbershop perk for local teams.</p>
-          <p className={styles.featuredSummary}>
-            I designed a B2B partnerships program so Minneapolis employers could offer SAVRON haircuts as an employee benefit.
-          </p>
+          <h2 id="savron-title"><a href={savron.url}>{savron.name}</a></h2>
+          <p className={styles.featuredHeadline}>{savron.headline}</p>
+          <p className={styles.featuredSummary}>{savron.summary}</p>
         </div>
         <SavronTour />
       </section>
