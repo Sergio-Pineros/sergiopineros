@@ -99,6 +99,7 @@
 }
 .experimentSteps ol { margin: 0; padding-left: 24px; list-style: decimal; }
 .experimentSteps li { padding: 13px 0 13px 9px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.48; }
+.experimentSteps li strong { display: block; }
 .experimentSteps li::marker { color: #466936; font-weight: 700; }
 .example { border-top: 1px solid var(--line); font-size: 16px; }
 .example summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px 2px; font-weight: 700; list-style: none; }
