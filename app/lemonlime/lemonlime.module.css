@@ -86,11 +86,17 @@
 .heroCopy .primary { margin-top: 26px; }
 .experiment {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: clamp(25px, 6vw, 90px);
   padding-block: clamp(48px, 9vw, 112px);
 }
-.experiment h2 { max-width: 12ch; margin: 0; }
+.experiment h2 {
+  margin: 0;
+  font-size: clamp(50px, 8.5vw, 116px);
+  line-height: .91;
+  text-wrap: balance;
+}
 .experimentSteps ol { margin: 0; padding-left: 24px; list-style: decimal; }
 .experimentSteps li { padding: 13px 0 13px 9px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.48; }
 .experimentSteps li::marker { color: #466936; font-weight: 700; }
@@ -335,5 +341,6 @@
   .page { padding-inline: 16px; }
   .header { font-size: 14px; }
   .experiment, .cases { grid-template-columns: 1fr; }
+  .experiment h2 { font-size: clamp(46px, 12vw, 68px); }
   .hero h1 { font-size: clamp(49px, 12vw, 70px); }
 }
