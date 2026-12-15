@@ -1,0 +1,154 @@
+{
+  "plates": [
+    {
+      "id": "clock",
+      "title": "The invitation",
+      "alt": "An open pocket watch unfolds into a clock tower staffed by tiny watchmakers.",
+      "time": "8:30 AM",
+      "line": "Your calendar",
+      "accent": "gets things started.",
+      "body": "Maya from Northstar is on your calendar at nine. Eragon sees the invite and starts preparing a brief for your call.",
+      "note": "Customer check-in · Northstar",
+      "detail": "Today, 9:00 to 9:30 AM"
+    },
+    {
+      "id": "archive",
+      "title": "The archive",
+      "alt": "A domed library with twin spiral staircases rises from an open book.",
+      "time": "8:42 AM",
+      "line": "A promise from",
+      "accent": "last Tuesday.",
+      "body": "Eragon finds a question in last week’s notes. You promised Maya an answer today. A newer message from engineering puts Friday in doubt.",
+      "note": "“Can we start the pilot on Friday?”",
+      "detail": "Maya · Last Tuesday’s call"
+    },
+    {
+      "id": "letter",
+      "title": "The delivery",
+      "alt": "A carrier pigeon lifts a rolled brief from an open envelope.",
+      "time": "8:55 AM",
+      "line": "Your brief",
+      "accent": "is ready.",
+      "body": "The first line flags the delay. You have five minutes to call engineering or offer Maya a new date. You decide what to tell her.",
+      "note": "Friday’s pilot is at risk.",
+      "detail": "Engineering needs one more day of testing."
+    }
+  ],
+  "channels": [
+    {
+      "name": "LinkedIn",
+      "format": "Document",
+      "w": 1080,
+      "h": 1350,
+      "url": "https://www.linkedin.com/company/eragonai/",
+      "copy": [
+        "Last Tuesday, you told Maya you’d confirm a start date on your next call. She’s on your calendar at nine. Yesterday, engineering asked for one more day of testing.\n\nHere’s how a proactive Eragon agent prepares you for that conversation. It starts from your calendar, checks the previous call notes against your team’s latest update and puts the open decision at the top of your brief.\n\nYou have time to check with engineering before you call Maya. See the workflow in the first comment.",
+        "Explore proactive agents and book a walkthrough here. https://www.eragon.ai/"
+      ]
+    },
+    {
+      "name": "X",
+      "format": "Thread",
+      "w": 1600,
+      "h": 900,
+      "url": "https://x.com/EragonAI",
+      "copy": [
+        "1/ You told a customer you’d confirm Friday’s pilot on your next call. Yesterday, engineering asked for another day of testing. Here’s how an Eragon agent gets you ready before you ask.",
+        "2/ Your calendar gives the agent a starting point. Maya from Northstar is on the invite for 9 AM. Eragon looks up your last conversation with her.",
+        "3/ Last Tuesday’s notes say you owe Maya a start date. A newer message from engineering says testing needs another day. Your brief puts those two updates side by side.",
+        "4/ It’s 8:55. You have time to check with engineering before you commit to Friday. See how proactive agents work at https://www.eragon.ai/"
+      ]
+    },
+    {
+      "name": "Instagram",
+      "format": "Carousel",
+      "w": 1080,
+      "h": 1350,
+      "copy": [
+        "A clock, a library and a letter tell the story of the half hour before a customer call. Swipe to see how Eragon brings last Tuesday’s promise into today’s meeting brief."
+      ]
+    },
+    {
+      "name": "Stories",
+      "format": "Vertical set",
+      "w": 1080,
+      "h": 1920,
+      "copy": [
+        "Maya’s waiting on a start date. See what your agent found before the call.",
+        "Link sticker · See the workspace · https://www.eragon.ai/"
+      ]
+    },
+    {
+      "name": "Threads",
+      "format": "Square post",
+      "w": 1080,
+      "h": 1080,
+      "copy": [
+        "You promise someone a date on a call. A week later the plan changes in a message they never see. We’re building Eragon to bring both moments into the same meeting brief. What would you put at the top of yours?"
+      ]
+    },
+    {
+      "name": "YouTube",
+      "format": "Thumbnail",
+      "w": 1280,
+      "h": 720,
+      "copy": [
+        "How Eragon prepares a customer brief before your 9 AM",
+        "Follow a proactive agent from a calendar invitation to last week’s notes and today’s decision. Explore the workspace at https://www.eragon.ai/"
+      ]
+    },
+    {
+      "name": "TikTok",
+      "format": "Cover",
+      "w": 1080,
+      "h": 1920,
+      "copy": [
+        "It’s 8:55 and your customer expects an answer at nine. Here’s how Eragon caught a change of plans in time for the call."
+      ]
+    },
+    {
+      "name": "Facebook",
+      "format": "Link preview",
+      "w": 1200,
+      "h": 630,
+      "copy": [
+        "A customer is waiting for a date. Engineering needs another day. See how Eragon puts both updates in front of you before the call. https://www.eragon.ai/"
+      ]
+    },
+    {
+      "name": "Outdoor",
+      "format": "Transit poster",
+      "w": 2400,
+      "h": 960,
+      "copy": [
+        "Place the three posters along the morning commute in order of time. Use the same brief in the product walkthrough."
+      ]
+    }
+  ],
+  "plan": [
+    [
+      "Day −2",
+      "Tease the promise",
+      "Post the watch on X with the line “On Tuesday you promised Maya an answer by nine.” Invite replies about what people look up before a call.",
+      "Track replies from account teams."
+    ],
+    [
+      "Launch day",
+      "Show the full morning",
+      "Publish the LinkedIn document at 8:30 AM Pacific. Add the walkthrough link in the first comment. Post the four-part X thread through 8:55.",
+      "Track visits from each channel."
+    ],
+    [
+      "Day +1",
+      "Open the brief",
+      "Have a founder share the example brief with the two source notes beside it. Ask account leads which decision they’d put first.",
+      "Record specific workflow requests."
+    ],
+    [
+      "Day +7",
+      "Review the calls",
+      "Match demo requests to the launch links. Ask sales which teams mentioned meeting prep and use their examples to plan the next edition.",
+      "Compare qualified demos per 100 visits."
+    ]
+  ]
+}
