@@ -92,7 +92,7 @@ export const CREATIVE_LINKS = [
   { label: "Creative studio", href: "https://sergioatelier.co" },
 ] as const;
 
-export const CASE_STUDIES_URL = "https://sergioatelier.co/work#case-studies";
+const SAVRON_URL = "https://sergioatelier.co/sergio#savron";
 
 export const PROJECTS: Project[] = [
   { slug: "lab", name: "Sergio’s lab", description: "Independent product and brand studies.", tagsLine: "", theme: { bg: "#d8c6eb", tagBg: "#e8e0ec", tagBorder: "#9d86bc" }, tags: [], image: "/lab/porter.svg", assetLabel: "Sergio’s lab", assetNotes: "All studies, newest first." },
@@ -120,12 +120,12 @@ export const PROJECTS: Project[] = [
 
   {
     slug: "savron",
-    href: CASE_STUDIES_URL,
-    linkLabel: "View case studies",
+    href: SAVRON_URL,
+    linkLabel: "Tour SAVRON",
     name: "Savron",
     description:
-      "An identity for Savron, from monograms and signage to digital passes. An exploration of how a small mark can carry a whole atmosphere.",
-    tagsLine: "Brand Identity · Luxury · Visual Systems · Barbershop · Shipped",
+      "I designed the barbershop’s identity for storefront signs, digital membership passes and its booking website.",
+    tagsLine: "Identity, signage and digital membership",
     theme: {
       bg: "rgb(180, 158, 142)",
       tagBg: "rgb(140, 110, 95)",
@@ -146,12 +146,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "grafti",
-    href: CASE_STUDIES_URL,
-    linkLabel: "View case studies",
+    href: "https://www.grafti.co/",
+    linkLabel: "Visit Grafti",
     name: "Grafti",
     description:
-      "Organic geometry for an agrotech brand. I worked across identity, marketing assets, and a website, looking for a visual language rooted in what Grafti does.",
-    tagsLine: "Agrotech · Brand Identity · Packaging · Marketing Assets · Shipped",
+      "I designed Grafti’s identity, website and marketing materials.",
+    tagsLine: "Agriculture, packaging and web design",
     theme: {
       bg: "rgb(198, 208, 178)",
       tagBg: "rgb(158, 168, 138)",
@@ -174,8 +174,8 @@ export const PROJECTS: Project[] = [
     slug: "sergio-co",
     name: "Sergio & Co.",
     description:
-      "The identity I made for my own creative studio. A place where visual systems, writing, and building things for other people meet.",
-    tagsLine: "Studio · Creative Direction · Silent Luxury · Writing · Shipped",
+      "I designed the wordmark and monogram for my studio, Sergio & Co.",
+    tagsLine: "Art direction and visual identity",
     theme: {
       bg: "rgb(228, 225, 218)",
       tagBg: "rgb(180, 176, 168)",
@@ -196,12 +196,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "savron-crm",
-    href: CASE_STUDIES_URL,
-    linkLabel: "View case studies",
+    href: SAVRON_URL,
+    linkLabel: "Tour SAVRON",
     name: "Savron CRM",
     description:
-      "What does a barbershop need behind the scenes? I designed and built a platform for scheduling, client records, Wallet passes, and messages. Another kind of making.",
-    tagsLine: "0 to 1 · Product Design · CRM · AI Systems · Shipped",
+      "I designed and built a workspace for the front desk to handle bookings, client records, digital passes and messages.",
+    tagsLine: "Product design and development",
     theme: {
       bg: "rgb(168, 172, 192)",
       tagBg: "rgb(128, 132, 158)",
@@ -219,25 +219,5 @@ export const PROJECTS: Project[] = [
     image: "/projects/savron-crm.webp",
     imageAlt: "Savron CRM dashboard",
     imageRatio: "16 / 10",
-  },
-  {
-    slug: "client-automation",
-    name: "Client Automations",
-    description:
-      "An ongoing exploration of AI agents and custom workflows for founders. I'm interested in what happens when technology leaves more room for the human part.",
-    tagsLine: "AI Agents · Workflow Automation · Coming Soon",
-    theme: {
-      bg: "rgb(210, 205, 198)",
-      tagBg: "rgb(170, 165, 158)",
-      tagBorder: "rgb(190, 185, 178)",
-    },
-    tags: [
-      { label: "AI Agents", rotation: 8, top: "114px", left: "46px" },
-      { label: "Automation", rotation: -12, top: "120px", right: "90px" },
-      { label: "Coming Soon", rotation: 15, top: "128px", left: "52px" },
-    ],
-    comingSoon: true,
-    assetLabel: "Automation case study",
-    assetNotes: "Workflow diagram, agent UI, or before/after automation screenshot. TBD.",
   },
 ];
