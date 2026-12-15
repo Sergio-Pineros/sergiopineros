@@ -4,8 +4,8 @@ export const savron = {
   url: "https://savronmn.com/",
   category: "B2B partnerships",
   alt: "Inside SAVRON Barbershop in Minneapolis",
-  headline: "A barbershop perk for local teams.",
-  summary: "I designed a B2B partnerships program so Minneapolis employers could offer SAVRON haircuts as an employee benefit.",
+  headline: "Haircuts as an employee benefit",
+  summary: "I designed a booking page for each participating employer. The shop sets the discount and tracks appointments and balances by company.",
   metric: { value: 4, label: "Company booking pages" },
 };
 

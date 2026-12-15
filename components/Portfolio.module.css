@@ -1,0 +1,76 @@
+.page {
+  --rule: 1px solid #36133740;
+  --gap: clamp(4.75rem, 9vw, 10rem);
+  margin: auto;
+  width: min(92%, 1680px);
+  font: 400 clamp(1.1rem, 1.34vw, 1.4rem)/1.5 var(--font-dm-sans), sans-serif;
+  letter-spacing: -.022em;
+  container-type: inline-size; position: relative; isolation:isolate;
+}
+.page::before {
+  content: ""; position: absolute; inset: 0 calc((100% - 100vw)/2); z-index: -1;
+  background: url("/textures/paper-grain.png") repeat; opacity: .13; pointer-events: none;
+}
+.page :is(h1,h2,h3,p,figure) { margin: 0 }
+.page a { color: inherit; text-decoration: none }
+.page :focus-visible { outline: 2px solid currentColor; outline-offset: 6px }
+.bar, .bar nav, .studio, .links, .archive { display: flex; align-items: center }
+.bar, .bar nav { gap: clamp(1.25rem, 3.3vw, 4rem) }
+.bar { justify-content: space-between; padding: 1.15rem 0; border-bottom: var(--rule) }
+.bar nav a { line-height: 44px }
+.bar nav a:hover { opacity: .68 }
+.studio { gap: .45rem }
+.studio img { width: clamp(100px,9vw,156px); height: auto }
+.page .name {
+  display:flex; align-items:baseline; justify-content:space-between;
+  margin: .08em 0 .24em -.045em; font-size: 16cqw; font-weight: 500;
+  letter-spacing: -.09em; line-height: 1; white-space: nowrap;
+}
+.name em { font: italic 400 1em/1 var(--font-baskervville),serif; letter-spacing: -.085em; padding-right:.04em }
+.intro, .about, .pair { display:grid; grid-template-columns: 1.18fr 1fr; gap: 5cqw }
+.portrait { position:relative; align-self: start; background:#482a40 }
+.portrait img { width:100%; height:auto; filter:saturate(.78); display:block }
+.portrait::after { content:""; position:absolute; inset:0; background:radial-gradient(#28162677 .6px,transparent .9px) 0 0 / 3px 3px; mix-blend-mode:multiply; pointer-events:none }
+.bio { display:flex; flex-direction:column; justify-content:space-between; gap:2rem }
+.bio p, .about p { font-size:clamp(1.55rem,2.65cqw,3rem); line-height:1.15; letter-spacing:-.048em; text-wrap:pretty }
+.links { flex-wrap:wrap; gap: .75rem 1.8rem }
+/* CSS interpretation of Soralabs' Text Underline on 21st.dev. */
+.page .line {
+  display:inline-block; padding:.45em 0; line-height:1.5;
+  background:linear-gradient(currentColor 0 0) 0 89%/100% 1px no-repeat;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .line:is(:hover,:focus-visible) { animation: sweep .46s ease-in-out }
+  .project img { transition:transform .65s cubic-bezier(.2,.65,.2,1) }
+  .project:hover img { transform:scale(1.035) }
+}
+@keyframes sweep {
+  48% { background-size:0 1px; background-position:100% 89% }
+  49% { background-size:0 1px; background-position:0 89% }
+}
+.work, .about, .page footer { margin-top:var(--gap); border-top:var(--rule); padding-top:clamp(2rem,4vw,4rem); scroll-margin-top:2rem }
+.page h2 { font: 400 clamp(3rem,8.5cqw,10rem)/1.01 var(--font-baskervville),serif; letter-spacing:-.078em }
+.pair { grid-template-columns:1fr 1fr; gap:3cqw; margin-top:3.5rem }
+.pair article+article { margin-top:7cqw }
+.project { display:block }
+.project div { overflow:hidden }
+.project img { width:100%; aspect-ratio:1.55; object-fit:cover }
+.page h3 { margin:.52em 0 .15em; font-size:clamp(2rem,4.3cqw,5rem); letter-spacing:-.065em; line-height:1.05; font-weight:500 }
+.project span, .archive small { color:var(--color-ink-soft); font-size:1rem }
+.pair p { max-width:43ch; margin:1em 0 .4em; text-wrap:pretty }
+.about p { font-size:clamp(1.4rem,2.05cqw,2.3rem); margin-bottom:1em; line-height:1.28 }
+.archive { gap:1rem; margin-top:2rem; border-top:var(--rule); padding-top:1.5rem }
+.page footer .links { justify-content:space-between; margin-bottom:3.5rem }
+@media (max-width:720px) {
+  .bar { padding:.55rem 0; font-size:1rem; gap:.5rem }
+  .bar nav { gap:clamp(.75rem,4vw,1.75rem) }
+  .bar>img { width:35px }
+  .studio { gap:.2rem }
+  .page .name { display:block; font-size:30cqw; line-height:.92; margin:.2em 0 .34em -.035em }
+  .name em { display:block; text-align:right; margin-top:-.065em }
+  .intro,.pair,.about { grid-template-columns:1fr; gap:2rem }
+  .bio { gap:1rem }
+  .pair { margin-top:2rem }
+  .pair article+article { margin-top:1.5rem }
+  .links { font-size:1rem; gap:.45rem 1.05rem }
+}

@@ -1,100 +1,114 @@
 "use client";
 
 import { useRef, useState, useCallback } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import Image from "next/image";
-import { BookOpenText } from "lucide-react";
-import { InstagramIcon, LinkedInIcon } from "@/components/SocialIcons";
+import Link from "next/link";
 import { ThemeProvider } from "next-themes";
-import ScreenLoader from "@/components/ScreenLoader";
 import dynamic from "next/dynamic";
-import QuestionConversation from "@/components/QuestionConversation";
 import { CREATIVE_LINKS } from "@/lib/projects";
 import { PowerKey } from "@/components/ui/power-key";
+import s from "./Portfolio.module.css";
 
-// The interactive desktop (including its wallpaper and galleries) is optional.
-// Do not ship its JavaScript with the initial homepage.
-const StudioDesktop = dynamic(() => import("@/components/StudioDesktop"), {
-  ssr: false,
-  loading: () => null,
-});
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+const StudioDesktop = dynamic(() => import("@/components/StudioDesktop"), { ssr: false });
+const studio = "https://sergioatelier.co";
+const product = studio + "/sergio";
+const cases = [
+  {
+    name: "SAVRON", field: "Product design", href: product + "#savron",
+    image: "/growth/savron.webp", alt: "SAVRON identity over the barbershop interior",
+    copy: "I designed a calendar for the front desk. Staff can add a walk-in alongside online bookings and see which barber has an opening.",
+    action: "Explore the booking system",
+  },
+  {
+    name: "Taste Magazine", field: "Creative direction", href: "/growth#taste",
+    image: "/growth/taste.webp", alt: "The red cover of Taste Magazine’s second issue on a laptop",
+    copy: "I introduced the cover and contributors in a preorder email. Readers bought 50 copies through the newsletter in the first 36 hours.",
+    action: "See the launch",
+  },
+];
 
 export default function Portfolio() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const desktopEntryRef = useRef<HTMLSpanElement>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [desktopOpen, setDesktopOpen] = useState(false);
-  const [desktopOrigin, setDesktopOrigin] = useState<DOMRect | null>(null);
-  const handleLoaderComplete = useCallback(() => setLoaded(true), []);
-  const closeDesktop = useCallback(() => setDesktopOpen(false), []);
-
-  useGSAP(() => {
-    if (!loaded || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.from(".hero-headline", { y: 24, opacity: 0, duration: 1.1, ease: "power3.out" });
-    gsap.from(".site-nav", { y: -12, opacity: 0, duration: 0.7, ease: "power2.out" });
-    gsap.from(".footer__logotype", {
-      y: 28, opacity: 0, duration: 0.9, ease: "power3.out",
-      scrollTrigger: { trigger: ".footer", start: "top 88%" },
-    });
-  }, { scope: rootRef, dependencies: [loaded] });
+  const desktopEntry = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  const [origin, setOrigin] = useState<DOMRect | null>(null);
+  const closeDesktop = useCallback(() => setOpen(false), []);
 
   return (
     <>
-      <ScreenLoader onComplete={handleLoaderComplete} />
-      <div id="top" ref={rootRef} className={loaded ? "site-visible" : "site-hidden"} inert={desktopOpen}>
-        <a href="#conversation" className="skip-link">Skip to the conversation</a>
-        <header className="site-nav">
-          <div className="site-nav__bar">
-            <a href="#hero" className="nav-logo" aria-label="Sergio Piñeros home">
-              <Image src="/icon.svg" alt="" width={44} height={44} className="nav-logo__mark" priority />
+      <div id="top" className={s.page} inert={open}>
+        <a href="#work" className="skip-link">Skip to selected work</a>
+        <header className={s.bar}>
+          <Image src="/icon.svg" alt="" width={45} height={45} priority />
+          <nav aria-label="Portfolio">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href={studio} className={s.studio}>
+              <Image src="/linq/sergio-co.svg" alt="Sergio & Co." width={118} height={26} />
+              <span aria-hidden="true">↗</span>
             </a>
-            <nav className="site-nav__destinations" aria-label="Portfolio links">
-              <a href="https://sergioatelier.co/" className="footer__pill" aria-label="Sergio & Co. creative studio" target="_blank" rel="noopener noreferrer" style={{ background: "var(--color-ink)", borderColor: "var(--color-ink)", color: "#fff" }}>
-                <Image src="/linq/sergio-co.svg" alt="Sergio & Co." width={118} height={26} style={{ width: 118, height: "auto", filter: "brightness(0) invert(1)" }} />
-              </a>
-              <a href="https://sergioatelier.co/sergio" className="footer__pill" target="_blank" rel="noopener noreferrer">Product</a>
-            </nav>
-            <span ref={desktopEntryRef}>
-              <PowerKey onPowerStart={() => { void import("@/components/StudioDesktop"); }} onPowerOn={() => {
-                setDesktopOrigin(desktopEntryRef.current?.getBoundingClientRect() ?? null);
-                setDesktopOpen(true);
-              }} />
-            </span>
-          </div>
+          </nav>
         </header>
         <main>
-          <section id="hero" className="hero" aria-label="A way of making sense">
-            <h1 className="hero-headline">
-              <span className="hero-line hero-line--opening">I make things to</span>{" "}
-              <em className="hero-line hero-line--emphasis">understand</em>{" "}
-              <span className="hero-line hero-line--ending">the world <span>&amp; myself.</span></span>
-            </h1>
-          </section>
-          <QuestionConversation paused={desktopOpen || !loaded} />
-          <footer id="contact" className="footer">
-            <div className="footer-question"><p>What Are We<br />Making <em>Sacred?</em></p></div>
-            <div className="footer__logo-wrap">
-              <div className="footer__logotype" role="img" aria-label="Sergio Piñeros" />
+          <h1 className={s.name}>Sergio <em>Piñeros</em></h1>
+          <div className={s.intro}>
+            <figure className={s.portrait}>
+              <Image src="/story-photos/2026.jpeg" alt="Sergio at his desk with a microphone and camera monitor" width={2048} height={1152} priority sizes="(max-width: 720px) 92vw, 52vw" />
+            </figure>
+            <div className={s.bio}>
+              <p>I’m a Colombian designer based in San Francisco. I build software for small businesses and direct campaigns for their customers.</p>
+              <div className={s.links}>
+                <a className={s.line} href={product}>Product design ↗</a>
+                <Link className={s.line} href="/growth">Marketing &amp; growth →</Link>
+              </div>
             </div>
-            <nav className="footer__actions" aria-label="Contact and social links">
-              <a href="https://www.linkedin.com/in/sergio-pineros-c/" className="footer__pill footer__pill--icon" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
-                <LinkedInIcon size={21} />
-              </a>
-              {CREATIVE_LINKS.slice(0, 2).map((link, i) => (
-                <a key={link.href} href={link.href} className="footer__pill footer__pill--icon" aria-label={link.label} title={link.label} target="_blank" rel="noopener noreferrer">
-                  {i === 0 ? <BookOpenText size={21} aria-hidden="true" /> : <InstagramIcon size={21} />}
-                </a>
+          </div>
+          <section id="work" className={s.work}>
+            <h2>Selected <em>work</em></h2>
+            <div className={s.pair}>
+              {cases.map(c => (
+                <article key={c.name}>
+                  <a className={s.project} href={c.href}>
+                    <div><Image src={c.image} alt={c.alt} width={1080} height={720} sizes="(max-width:720px) 92vw, 46vw" /></div>
+                    <h3>{c.name}</h3>
+                    <span>{c.field}</span>
+                  </a>
+                  <p>{c.copy}</p>
+                  <a className={s.line} href={c.href}>{c.action} ↗</a>
+                </article>
               ))}
-            </nav>
-          </footer>
+            </div>
+          </section>
+          <section id="about" className={s.about}>
+            <h2>Off the <em>clock</em></h2>
+            <div>
+              <p>I grew up in Colombia taking computers apart. In Minnesota, I picked up a camera and helped start a record label. I still make things to understand the world and myself.</p>
+              <p>I write about technology, attention and what we choose to treat as sacred.</p>
+              <div className={s.links}>
+                <a className={s.line} href={CREATIVE_LINKS[0].href}>Read my essays ↗</a>
+                <a className={s.line} href={CREATIVE_LINKS[1].href}>Instagram ↗</a>
+              </div>
+              <div className={s.archive}>
+                <span ref={desktopEntry}>
+                  <PowerKey onPowerStart={() => { void import("@/components/StudioDesktop"); }} onPowerOn={() => {
+                    setOrigin(desktopEntry.current?.getBoundingClientRect() ?? null);
+                    setOpen(true);
+                  }} />
+                </span>
+                <span>Open my desktop<br /><small>Photos, artwork and experiments</small></span>
+              </div>
+            </div>
+          </section>
         </main>
+        <footer id="contact">
+          <div className={s.links}>
+            <a className={s.line} href="https://www.linkedin.com/in/sergio-pineros-c/">Connect on LinkedIn ↗</a>
+            <a className={s.line} href="#top">Back to top ↑</a>
+          </div>
+          <div className="footer__logotype" role="img" aria-label="Sergio Piñeros" />
+        </footer>
       </div>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-        {desktopOpen && <StudioDesktop open={desktopOpen} onClose={closeDesktop} origin={desktopOrigin} />}
+        {open && <StudioDesktop open={open} onClose={closeDesktop} origin={origin} />}
       </ThemeProvider>
     </>
   );

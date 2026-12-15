@@ -65,11 +65,6 @@
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-rows: 1fr auto;
-  transition: filter .68s var(--ease-out), opacity .68s var(--ease-out);
-}
-.caseStudy[data-reveal="pending"] {
-  filter: blur(6px);
-  opacity: .58;
 }
 .track {
   display: flex;
@@ -105,7 +100,7 @@
 }
 .category {
   color: var(--violet);
-  font-size: clamp(14px, 1.45vw, 17px);
+  font-size: clamp(16px, 1.45vw, 19px);
   line-height: 1.2;
 }
 .caseStudy h2 {
@@ -131,7 +126,7 @@
   align-self: center;
   height: clamp(136px, 24svh, 340px);
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 2px;
   background: #eae2ed;
   margin: 0;
 }
@@ -145,7 +140,7 @@
 .metric {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: clamp(14px, 1.45vw, 17px);
+  font-size: clamp(16px, 1.45vw, 19px);
   line-height: 1.2;
 }
 .metric strong {
@@ -169,7 +164,7 @@
   flex-wrap: wrap;
   gap: 14px clamp(16px, 4vw, 55px);
   margin: 0;
-  font-size: clamp(15px, 1.62vw, 23px);
+  font-size: clamp(17px, 1.62vw, 23px);
 }
 .facts div {
   flex: 1 1 155px;
@@ -184,12 +179,12 @@
 .facts dd {
   color: var(--muted);
   margin: 0;
-  line-height: 1.33;
+  line-height: 1.46;
   letter-spacing: -.025em;
 }
 .approachPanel .facts dt {
   margin-bottom: 8px;
-  font-size: 165%;
+  font-size: 120%;
   line-height: 1.08;
   letter-spacing: -.04em;
 }
@@ -206,7 +201,7 @@
   max-width: 200px;
   border-top: 2px solid #b9a8d0;
   padding-top: 6px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--violet);
 }
 .panelControls {
@@ -217,14 +212,14 @@
   padding: 0 0 10px;
 }
 .panelControls button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
 }
 .panelControls button:hover, .panelControls button[aria-current="true"] {
   color: var(--violet);
@@ -310,13 +305,13 @@
   height: auto;
   aspect-ratio: 1320 / 790;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 2px;
   background: #131313;
 }
 .featuredImage figcaption {
   margin-top: 10px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 .featuredDetails dl { margin: 0 0 20px; }
 .featuredDetails dl > div {
@@ -413,4 +408,17 @@
 @media (prefers-reduced-motion: reduce) {
   .caseStudy { transition: none; }
   .caseStudy[data-reveal="pending"] { filter: none; opacity: 1; }
+}
+
+.caseStudy, .featured { scroll-margin-top: 1rem }
+.page :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px }
+@media(max-width:600px){
+  .facts { flex-direction:column; gap:18px }
+  .facts div { flex:0 0 auto; max-width:none }
+  .overview { grid-template-columns:1fr; align-content:center }
+  .cover { height:auto; aspect-ratio:1.88 }
+  .caseStudy h2 { font-size:clamp(32px,8.6vw,44px) }
+  .panelControls { gap:4px 20px }
+  .panelControls button { font-size:16px }
+  .pair { grid-template-rows:auto; min-height:0 }
 }

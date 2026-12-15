@@ -19,13 +19,13 @@ export default function Growth() {
     <main className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroBar}>
-          <p>Sergio Piñeros <span>·</span> San Francisco</p>
-          <a href="https://www.linkedin.com/in/sergio-pineros-c/">Let’s talk</a>
+          <Link href="/">← Sergio Piñeros</Link>
+          <a href="https://www.linkedin.com/in/sergio-pineros-c/">LinkedIn ↗</a>
         </div>
         <div className="growth-hero-intro">
           <div className="growth-hero-personal">
-            <p>I’ve seen how much every sale matters to a small business. I’m excited to bring what I’ve learned helping businesses grow to the pace and possibility of a startup.</p>
-            <a className={styles.personalLink} href="https://www.instagram.com/serg.writes/" target="_blank" rel="noopener noreferrer">Writing &amp; design on Instagram</a>
+            <p>I learned marketing from restaurant owners and barbers. I plan campaigns around what they can count at closing time, from dinner reservations to first visits.</p>
+            <a className={styles.personalLink} href="#savron">Explore SAVRON partnerships ↓</a>
           </div>
           <h1>Marketing <span>&amp; Growth</span></h1>
         </div>
@@ -41,7 +41,7 @@ export default function Growth() {
       <Work />
       <section id="savron" className={styles.featured} aria-labelledby="savron-title">
         <div className={styles.featuredIntro}>
-          <p className={styles.category}>Featured product</p>
+          <p className={styles.category}>Employer partnerships</p>
           <h2 id="savron-title"><a href={savron.url}>{savron.name}</a></h2>
           <p className={styles.featuredHeadline}>{savron.headline}</p>
           <p className={styles.featuredSummary}>{savron.summary}</p>

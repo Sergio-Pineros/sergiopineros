@@ -1,15 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { projects } from "./projects";
 import styles from "./growth.module.css";
 
-const panels = ["Overview", "Approach", "Outcome"];
+const panels = ["Overview", "Approach", "Results"];
 
 function CaseStudy({ project }: { project: typeof projects[number] }) {
-  const card = useRef<HTMLElement>(null);
-  const number = useRef<HTMLSpanElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ startX: number; startPage: number; active: boolean } | null>(null);
   const [activePanel, setActivePanel] = useState(0);
@@ -56,37 +54,8 @@ function CaseStudy({ project }: { project: typeof projects[number] }) {
     openPanel(gesture.startPage + (advance ? -Math.sign(delta) : 0));
   }
 
-  useEffect(() => {
-    const element = card.current;
-    const counter = number.current;
-    if (!element || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    element.dataset.reveal = "pending";
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.22) return;
-      element.dataset.reveal = "visible";
-      observer.disconnect();
-      if (!metric || !counter) return;
-
-      const start = performance.now();
-      const count = (now: number) => {
-        const progress = Math.min((now - start) / 850, 1);
-        counter.textContent = String(Math.round(metric.value * (1 - (1 - progress) ** 3)));
-        if (progress < 1) frame = requestAnimationFrame(count);
-      };
-      frame = requestAnimationFrame(count);
-    }, { threshold: 0.22 });
-
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [metric]);
-
   return (
-    <article ref={card} className={styles.caseStudy} aria-labelledby={project.id}>
+    <article className={styles.caseStudy} id={project.id} aria-labelledby={project.id+"-heading"}>
       <div
         ref={track}
         className={styles.track}
@@ -104,10 +73,10 @@ function CaseStudy({ project }: { project: typeof projects[number] }) {
         <div className={styles.overview}>
           <div className={styles.projectIntro}>
             <p className={styles.category}>{project.category}</p>
-            <h2 id={project.id}><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a></h2>
+            <h2 id={project.id+"-heading"}><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a></h2>
             {metric && (
               <p className={styles.metric}>
-                <strong aria-hidden="true">{metric.prefix}<span ref={number}>{metric.value}</span>{metric.suffix}</strong>
+                <strong aria-hidden="true">{metric.prefix}{metric.value}{metric.suffix}</strong>
                 <span className={styles.srOnly}>{metric.prefix}{metric.value}{metric.suffix} </span>
                 {metric.label}
               </p>
@@ -121,7 +90,7 @@ function CaseStudy({ project }: { project: typeof projects[number] }) {
         <div className={`${styles.detailPanel} ${styles.approachPanel}`}>
           <dl className={styles.facts}>
             <div><dt>Context</dt><dd>{project.situation}</dd></div>
-            <div><dt>Hypothesis</dt><dd>{project.hypothesis}</dd></div>
+            <div><dt>Approach</dt><dd>{project.hypothesis}</dd></div>
           </dl>
         </div>
         <div className={styles.detailPanel}>
