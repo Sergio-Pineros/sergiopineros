@@ -23,16 +23,16 @@
 .studio img { width: clamp(100px,9vw,156px); height: auto }
 .page .name {
   display:flex; align-items:baseline; justify-content:space-between;
-  margin: .08em 0 .24em -.045em; font-size: 16cqw; font-weight: 500;
-  letter-spacing: -.09em; line-height: 1; white-space: nowrap;
+  margin: .08em 0 .24em -.045em; font-size: 16.7cqw; font-weight: 500;
+  letter-spacing: -.077em; line-height: 1; white-space: nowrap;
 }
-.name em { font: italic 400 1em/1 var(--font-baskervville),serif; letter-spacing: -.085em; padding-right:.04em }
+.name em { font: italic 400 1em/1 var(--font-baskervville),serif; letter-spacing: -.071em; padding-right:.04em }
 .intro, .about, .pair { display:grid; grid-template-columns: 1.18fr 1fr; gap: 5cqw }
 .portrait { position:relative; align-self: start; background:#482a40 }
 .portrait img { width:100%; height:auto; filter:saturate(.78); display:block }
 .portrait::after { content:""; position:absolute; inset:0; background:radial-gradient(#28162677 .6px,transparent .9px) 0 0 / 3px 3px; mix-blend-mode:multiply; pointer-events:none }
 .bio { display:flex; flex-direction:column; justify-content:space-between; gap:2rem }
-.bio p, .about p { font-size:clamp(1.55rem,2.65cqw,3rem); line-height:1.15; letter-spacing:-.048em; text-wrap:pretty }
+.bio p, .about p { font-size:clamp(1.55rem,2.65cqw,3rem); line-height:1.2; letter-spacing:-.04em; text-wrap:pretty }
 .links { flex-wrap:wrap; gap: .75rem 1.8rem }
 /* CSS interpretation of Soralabs' Text Underline on 21st.dev. */
 .page .line {
@@ -66,8 +66,8 @@
   .bar nav { gap:clamp(.75rem,4vw,1.75rem) }
   .bar>img { width:35px }
   .studio { gap:.2rem }
-  .page .name { display:block; font-size:30cqw; line-height:.92; margin:.2em 0 .34em -.035em }
-  .name em { display:block; text-align:right; margin-top:-.065em }
+  .page .name { display:block; font-size:29.5cqw; line-height:.92; margin:.2em 0 .34em -.035em }
+  .name em { display:block; text-align:right; margin-top:.025em }
   .intro,.pair,.about { grid-template-columns:1fr; gap:2rem }
   .bio { gap:1rem }
   .pair { margin-top:2rem }

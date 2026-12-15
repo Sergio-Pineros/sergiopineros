@@ -23,7 +23,7 @@ const cases = [
     name: "Taste Magazine", field: "Creative direction", href: "/growth#taste",
     image: "/growth/taste.webp", alt: "The red cover of Taste Magazine’s second issue on a laptop",
     copy: "I introduced the cover and contributors in a preorder email. Readers bought 50 copies through the newsletter in the first 36 hours.",
-    action: "See the launch",
+    action: "See the campaign results",
   },
 ];
 
@@ -55,7 +55,7 @@ export default function Portfolio() {
               <Image src="/story-photos/2026.jpeg" alt="Sergio at his desk with a microphone and camera monitor" width={2048} height={1152} priority sizes="(max-width: 720px) 92vw, 52vw" />
             </figure>
             <div className={s.bio}>
-              <p>I’m a Colombian designer based in San Francisco. I build software for small businesses and direct campaigns for their customers.</p>
+              <p>I’m a Colombian designer based in San Francisco. I design booking software for barbershops and direct campaigns for restaurants and magazines.</p>
               <div className={s.links}>
                 <a className={s.line} href={product}>Product design ↗</a>
                 <Link className={s.line} href="/growth">Marketing &amp; growth →</Link>
@@ -79,9 +79,9 @@ export default function Portfolio() {
             </div>
           </section>
           <section id="about" className={s.about}>
-            <h2>Off the <em>clock</em></h2>
+            <h2>About <em>me</em></h2>
             <div>
-              <p>I grew up in Colombia taking computers apart. In Minnesota, I picked up a camera and helped start a record label. I still make things to understand the world and myself.</p>
+              <p>I grew up in Colombia taking computers apart. I’ve worked behind a camera, helped start a record label and built a design studio in Minneapolis. I still make things to understand the world and myself.</p>
               <p>I write about technology, attention and what we choose to treat as sacred.</p>
               <div className={s.links}>
                 <a className={s.line} href={CREATIVE_LINKS[0].href}>Read my essays ↗</a>

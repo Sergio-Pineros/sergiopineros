@@ -257,7 +257,7 @@ export default function StudioDesktop({ open, onClose, origin = null }: Props) {
         <button type="button" className="os-menubar__home" onClick={onClose}>
           Home
         </button>
-        <span className="os-menubar__app">Things I’ve made</span>
+        <span className="os-menubar__app">Archive</span>
         <div className="os-menubar__end">
           <div className="os-theme">
             <CinematicThemeSwitcher />

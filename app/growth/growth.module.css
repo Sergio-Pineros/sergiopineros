@@ -25,7 +25,7 @@
 }
 .heroBar {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 .heroBar a {
   color: var(--violet);
@@ -37,14 +37,14 @@
 .hero h1 {
   margin: 0;
   font-size: clamp(46px, 9vw, 132px);
-  line-height: .91;
-  letter-spacing: -.085em;
+  line-height: .99;
+  letter-spacing: -.065em;
   font-weight: 600;
 }
 .hero h1 span { color: var(--violet); }
 .personalLink {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   text-decoration: underline;
   text-underline-offset: .22em;
   text-wrap: balance;
@@ -107,7 +107,7 @@
   margin: 8px 0 0;
   font-size: clamp(27px, 4.1vw, 60px);
   font-weight: 600;
-  letter-spacing: -.07em;
+  letter-spacing: -.055em;
   line-height: .99;
   text-wrap: balance;
 }
@@ -150,7 +150,7 @@
   font-size: clamp(21px, 3vw, 42px);
   font-weight: 650;
   line-height: 1.04;
-  letter-spacing: -.07em;
+  letter-spacing: -.055em;
   font-variant-numeric: tabular-nums;
 }
 .detailPanel {
@@ -252,7 +252,7 @@
   font-size: clamp(52px, 8vw, 108px);
   font-weight: 600;
   line-height: .92;
-  letter-spacing: -.085em;
+  letter-spacing: -.065em;
 }
 .featuredIntro h2 a:hover, .featuredIntro h2 a:focus-visible { color: var(--violet); }
 .featuredHeadline {
