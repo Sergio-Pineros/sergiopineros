@@ -185,3 +185,74 @@
 @media (prefers-reduced-motion: reduce) {
   .omi *, .omi *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* The Omi portfolio case study */
+.omi-study{--paper:#faf7ef;--ink:#463730;--blue:#075c9e;--rule:#c8c0b3;--ice:#e8f1f8;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.6}
+.omi-study *{box-sizing:border-box}
+.omi-study a{color:var(--blue);text-underline-offset:.24em}
+.omi-study :focus-visible{outline:3px solid #1269b0;outline-offset:4px}
+.study-nav{max-width:1440px;margin:auto;padding:20px clamp(20px,6vw,92px);display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule)}
+.study-nav nav,.study-links{display:flex;gap:24px;flex-wrap:wrap}
+.omi-study .study-nav>a{color:var(--ink);font-weight:700;text-decoration:none}
+.study-hero,.study-section{max-width:1440px;margin:auto;padding:clamp(54px,8vw,120px) clamp(20px,7vw,110px)}
+.study-hero{min-height:620px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:clamp(24px,7vw,112px);background:linear-gradient(140deg,var(--paper) 46%,#e9f3f8)}
+.study-hero h1,.omi-study h1,.omi-study h2{font-weight:700;letter-spacing:-.062em;line-height:1.03;margin:12px 0 24px}
+.omi-study h1{font-size:clamp(56px,8vw,114px);max-width:830px}
+.omi-study h2{font-size:clamp(40px,5.4vw,77px)}
+.omi-study h3{font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:8px 0 12px;font-size:clamp(23px,2.4vw,39px)}
+.omi-study p{margin:0 0 18px;max-width:60ch}
+.study-hero p:not(.study-label){font-size:clamp(19px,2vw,27px);max-width:34ch}
+.omi-study .study-label,.omi-study .sample{font-size:14px;font-weight:650;color:var(--blue);letter-spacing:.025em}
+.study-hero figure{margin:0;justify-self:center;width:min(100%,280px)}
+.study-hero img,.screen-sequence img,.decisions>img{width:100%;height:auto;border-radius:24px;border:1px solid #c9d6df;box-shadow:0 12px 35px #17395118}
+.omi-study .action{display:inline-flex;align-items:center;gap:16px;padding:11px 20px;border-radius:24px;background:var(--blue);border:1px solid var(--blue);color:white;text-decoration:none;font-weight:650;min-height:48px}
+.study-section{border-top:1px solid var(--rule)}
+.business,.decisions,.brand{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+.lifecycle,.roadmap,.film{padding:0;list-style:none;margin:24px 0 0}
+.lifecycle{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.lifecycle li{padding:14px 12px 0 0;font-weight:650}
+.lifecycle li+li:before{content:"→";color:var(--blue);margin-right:12px}
+.screen-sequence,.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,64px);margin-top:34px}
+.screen-sequence figure{margin:0;max-width:320px}
+.screen-sequence figcaption{margin-top:18px}
+.screen-sequence p,.roadmap p{font-size:16px}
+.decisions>img{max-width:275px;justify-self:center}
+.decisions dt{font-weight:700;margin-top:24px}
+.decisions dd{margin:5px 0 0}
+.brand{background:var(--ice);align-items:center}
+.brand img{max-width:230px;width:100%;height:auto;justify-self:center}
+.swatches{display:flex;gap:16px;margin:20px 0}
+.swatches span{font-size:13px}
+.swatches i{display:block;height:28px;width:64px;border-radius:6px;border:1px solid var(--rule)}
+.film li{display:grid;grid-template-columns:100px 1fr;gap:16px;border-top:1px solid var(--rule);padding:14px 0}
+.film li span,.roadmap li>span{color:var(--blue);font-weight:700}
+.film li p{margin:4px 0 0}
+.campaign{display:flex;align-items:center;gap:24px;margin:28px 0}
+.campaign img{width:min(170px,34vw);height:auto;border-radius:12px}
+.roadmap li{border-top:2px solid var(--blue);padding-top:20px}
+.omi-study .closing{background:#e8f1f8}
+.closing h2{max-width:840px}
+.omi-product{margin:24px 0;background:#fcfaf5;border:1px solid #c9d5de;border-radius:24px;overflow:hidden;color:#243b4a}
+.product-top,.product-nav{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #d5e0e7;font-weight:700}
+.product-nav{justify-content:flex-start;background:#edf4f9}
+.omi-product button,.omi-product select,.omi-product textarea{font:inherit;color:var(--blue);background:#fff;padding:8px 13px;border:1px solid #bfcfdb;border-radius:10px;min-height:44px}
+.omi-product button,.omi-product summary{cursor:pointer}
+.omi-product button[aria-current],.omi-product button[aria-pressed=true]{background:#dbeaf7;border-color:#6596b9}
+.product-pane{padding:clamp(18px,5vw,56px);min-height:360px}
+.omi-product .demo-home{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.demo-home img{width:100%;height:auto;border-radius:15px;max-width:340px}
+.scenario,.checkin label{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0}
+.demo-picks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.reading{font-size:clamp(39px,6vw,66px);font-weight:700;letter-spacing:-.06em;color:var(--blue)}
+.reading small{font-size:18px;letter-spacing:0}
+.lab-pair{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px}
+.lab-pair div,.dialogue,.discover-list details{padding:14px;background:#edf4f9;border-radius:12px;margin:10px 0}
+.lab-pair dd,.dialogue dd{margin:0;font-weight:650}
+.result-list button,.preferences label{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 16px;border-bottom:1px solid #c9d5de;margin-bottom:8px}
+.result-list small{display:block;color:#4b6270}
+.preferences input{width:24px;height:24px;accent-color:var(--blue);margin:10px}
+.checkin textarea{width:min(100%,360px)}
+.demo-message:empty{display:none}
+.demo-message{margin-top:14px!important}
+@media(max-width:740px){.study-hero,.business,.decisions,.brand{grid-template-columns:1fr;gap:24px}.study-hero figure{width:min(72%,254px)}.screen-sequence,.roadmap{grid-template-columns:1fr}.screen-sequence figure{display:grid;grid-template-columns:minmax(110px,1fr) minmax(120px,1fr);gap:16px;align-items:center;max-width:none}.screen-sequence figcaption{margin:0}.lifecycle{grid-template-columns:1fr 1fr}.lifecycle li+li:before{display:none}.study-nav nav{gap:10px}.product-nav{padding:10px}.product-nav button{font-size:15px;padding:6px 9px}.scenario,.checkin label{align-items:flex-start;flex-direction:column}.film li{grid-template-columns:72px 1fr}}
+@media(prefers-reduced-motion:reduce){.omi-study *, .omi-study *::before,.omi-study *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

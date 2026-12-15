@@ -1,50 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Plus } from "lucide-react";
-import Showcase from "@/components/omi/Showcase";
+import CaseDemo from "@/components/omi/CaseDemo";
+
+const figma = "https://www.figma.com/design/M0B4pWRou2pR5GUrTxWIFe/Untitled?node-id=";
+const screens = [
+  ["results", "Discover", "Compare two dated readings. A first report gives Charlie a baseline."],
+  ["ask", "Care", "Explain what changed and help the owner prepare a question for the vet."],
+  ["vet", "Progress", "Keep the question with the reports so both are easy to find at the visit."],
+];
+const roadmap = [
+  ["Understand the results", "Help owners explain a result and prepare for a visit.", "Measure comprehension and whether people can find and save a next step."],
+  ["Care between tests", "Offer weekly observations and relevant reading for owners who want them.", "Watch voluntary check-in completion, perceived usefulness and opt-outs."],
+  ["Build a health history", "Bring annual reports and vet records together as the sample grows.", "Test whether owners can find changes and whether continued use correlates with renewal."],
+];
+const timing = [
+  ["00–05 s", "Open Charlie’s results", "Charlie’s bloodwork is back. What changed since his last test?", "39-324"],
+  ["05–15 s", "Compare both years", "Tap each year to see when Charlie was tested, what the lab measured, and what changed.", "39-355"],
+  ["15–25 s", "Open Ask Omi and the evidence map", "Ask Omi explains the change in plain language. The map shows which reports the explanation came from.", "39-417"],
+  ["25–35 s", "Save the question", "Save a question for the vet with both readings attached. You’ll have them ready when it’s time to ask.", "39-443"],
+];
 
 export default function OmiPage() {
-  return (
-    <Showcase active="Website">
-      <section className="cover">
-        <picture>
-          <source media="(max-width: 650px)" srcSet="/omi/together-mobile.webp" />
-          <img className="cover-art" src="/omi/together.webp" alt="A golden retriever leans in to lick a woman’s cheek in the afternoon sun." fetchPriority="high" />
-        </picture>
-        <div className="cover-copy">
-          <p className="eyeline"><span className="light"/>Canine health, year by year</p>
-          <h1>For all their<br/><em>tomorrows.</em></h1>
-          <p>One yearly visit. A clearer picture of what’s changing inside your dog.</p>
-          <Link className="button cream" href="/omi/ios">Explore a sample report <ArrowRight size={18}/></Link>
-        </div>
-        <a className="cover-end" href="#year-two"><ArrowDown size={16}/> The annual report</a>
-      </section>
-      <section id="year-two" className="report-spread">
-        <div className="spread-intro">
-          <p className="eyeline"><span className="light"/> Juniper’s field notes</p>
-          <h2>A year in<br/><em>her life.</em></h2>
-          <p>Juniper is five. Her second lab visit gives her family something new to look at. What changed since last year?</p>
-          <div className="app-links"><Link href="/omi/ios">Open iOS demo <ArrowRight size={17}/></Link><Link href="/omi/android">Open Android demo <ArrowRight size={17}/></Link></div>
-        </div>
-        <figure className="report-photo">
-          <Image src="/omi/juniper.webp" width={740} height={983} alt="Juniper, the red-haired dog featured in the sample report, resting in the grass." />
-          <figcaption><span>Juniper</span><span>5 years · Sample profile</span></figcaption>
-        </figure>
-      </section>
-      <section className="visit-story">
-        <Image src="/omi/quiet-morning.webp" width={920} height={736} alt="A dog and its owner curled up together in bed."/>
-        <div><p className="eyeline">How Omi works</p><h2>From one visit<br/>to the <em>next.</em></h2>
-          <ol>
-            <li><strong>At the visit</strong><p>A vet technician collects a blood sample and cheek swab.</p></li>
-            <li><strong>When results arrive</strong><p>Read your dog’s results and care plan in the app.</p></li>
-            <li><strong>A year later</strong><p>Compare both reports and save questions for your vet.</p></li>
-          </ol>
-        </div>
-      </section>
-      <details className="design-note"><summary>A note on choosing the right photo <Plus size={20}/></summary>
-        <p>The middle card labels Luna a Labrador. Her photo makes that pairing look unlikely. I’d confirm the photo and breed with her owner before publishing.</p>
-        <Image src="/omi/case-study-review.webp" width={1240} height={706} alt="Omi case study screenshot showing the three dog profiles, with Luna labeled Labrador in the middle."/>
-      </details>
-    </Showcase>
-  );
+  return <main className="omi-study">
+    <header className="study-nav"><Link href="/">Sergio Piñeros</Link><nav aria-label="Case study"><a href="#journey">The journey</a><a href="#demo">Try the demo</a></nav></header>
+    <section className="study-hero">
+      <div><p className="study-label">Independent product exploration · Omi Health</p><h1>Care beyond the annual test.</h1><p>When Charlie’s bloodwork comes back, his owner can see what changed and bring a specific question to the vet.</p><a className="action" href="#demo">Try Charlie’s report <span aria-hidden="true">↘</span></a></div>
+      <figure><Image src="/omi/v4/home.webp" width={390} height={844} alt="Omi V4 home screen with Charlie’s photo and a button to compare blood tests" priority /></figure>
+    </section>
+    <section className="study-section business"><div><p className="study-label">The membership</p><h2>One test a year. A year of care.</h2></div><div><p>Omi offers annual bloodwork and a cellular aging test through partner locations, with reviewed results, a care plan and Ask Omi. It’s advertised as $1 a day and billed at $365 a year.</p><p>I explored whether optional check-ins and a record owners can bring to the vet could make the membership useful between visits. That’s a hypothesis to test with owners.</p><a href="https://omihealth.com/">Omi’s membership details ↗</a></div><ol className="lifecycle"><li>Book a test</li><li>Read the results</li><li>Follow the plan</li><li>Compare next year</li></ol></section>
+    <section className="study-section" id="journey"><p className="study-label">The product journey</p><h2>From a report to a question.</h2><div className="screen-sequence">{screens.map(([asset, title, copy]) => <figure key={asset}><Image src={"/omi/v4/"+asset+".webp"} width={390} height={844} alt={title+" screen from the Omi Figma prototype"}/><figcaption><h3>{title}</h3><p>{copy}</p></figcaption></figure>)}</div></section>
+    <section className="study-section"><p className="study-label">The working demo</p><h2>Open Charlie’s results.</h2><CaseDemo /><div className="study-links"><a href="/omi/ios">iOS demo ↗</a><a href="/omi/android">Android demo ↗</a></div></section>
+    <section className="study-section decisions"><div><p className="study-label">Design and engineering</p><h2>Keep the evidence nearby.</h2><dl><dt>Every comparison has a date and unit</dt><dd>Keep both readings visible. The evidence map in Figma connects them to one question.</dd><dt>The interface explains what’s available</dt><dd>The demo includes a first report, partial results, loading, an offline retry and a report awaiting vet review.</dd><dt>Lab values and home observations stay separate</dt><dd>Check-ins are optional. Native controls, visible focus and reduced-motion support keep this web prototype usable at different sizes.</dd></dl></div><Image src="/omi/v4/map.webp" alt="Figma evidence map connecting two lab readings to Charlie’s saved vet question" width={390} height={844}/></section>
+    <section className="study-section brand"><div><p className="study-label">Proposed visual direction</p><h2>Warm paper. Clear data.</h2><p>Inter, a cream ground and a blue accent carry the journal. Charlie’s photograph establishes whose report it is. The printed dog gives Ask Omi a quieter presence.</p><div className="swatches" aria-label="Cream, ink and blue">{["#FAF7EF","#463730","#1269B0"].map(c=><span key={c}><i style={{backgroundColor:c}}/>{c}</span>)}</div><a href={figma+"48-3"}>See typography, iconography and the mascot studies ↗</a></div><Image src="/omi/v4/spirit.webp" width={300} height={300} alt="Blue printed illustration of a sleeping dog"/></section>
+    <section className="study-section"><p className="study-label">Motion and communication</p><h2>A 35-second walkthrough.</h2><ol className="film">{timing.map(([time,scene,voice,id])=><li key={time}><span>{time}</span><div><a href={figma+id}>{scene} ↗</a><p>{voice}</p></div></li>)}</ol><div className="campaign"><Image src="/omi/v4/campaign.webp" width={1080} height={1440} alt="Ask Omi campaign cover with Charlie and the title Bloodwork is back. What do I ask my vet?"/><p>A social cover carries the same question into the campaign. The 3:4 composition keeps the dog and headline readable in a centered crop.</p></div><a href={figma+"55-431"}>Open the Yarn recording script ↗</a></section>
+    <section className="study-section" id="roadmap"><p className="study-label">What I’d test next</p><h2>Start with the report.</h2><ol className="roadmap">{roadmap.map(([title, description, measure],i)=><li key={title}><span>V{i+1}</span><h3>{title}</h3><p>{description}</p><p>{measure}</p></li>)}</ol></section>
+    <footer className="study-section closing"><h2>I’d love to build this with Omi.</h2><p>I’m excited about making preventive care more useful in the moments when dog owners have questions. I’d start by watching people use their own reports and asking vets what would make those conversations easier.</p><div className="study-links"><a href={figma+"58-2"}>Figma project ↗</a><Link href="/">Portfolio ↗</Link><a href="mailto:s.dpineros@gmail.com">Email me ↗</a></div></footer>
+  </main>;
 }
