@@ -297,6 +297,7 @@
   font-size: 5.4cqi;
   line-height: 1.4;
 }
+.screen-sequence .phone-display { min-height: 200cqi; }
 .phone-photo { width: 100%; height: auto; display: block; }
 .phone-status { display: flex; justify-content: space-between; align-items: center; padding: 4.3cqi 8cqi 1cqi; font-size: 4.4cqi; font-weight: 500; }
 .phone-battery { display: block; width: 7cqi; height: 3cqi; border: 1px solid #35414a; border-radius: 2px; background: #35414a; box-shadow: inset 0 0 0 1px #faf7ef; }
