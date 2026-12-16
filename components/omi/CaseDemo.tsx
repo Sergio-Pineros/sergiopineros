@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const readings = [
   { name: "CRP", group: "Inflammation", prior: "6.2", current: "4.1", unit: "mg/L", note: "A marker your vet can interpret alongside the rest of the report." },
@@ -20,10 +20,22 @@ const articles = [
   ["What can I bring to a visit?", "Bring a copy of the report, a short question, and any changes you’ve noticed at home."],
 ];
 const storage = "sergio-omi-case-v1";
+const reportSteps = [
+  { view: "Results", label: "Results" },
+  { view: "Ask Omi", label: "Ask Omi" },
+  { view: "Progress", label: "Vet summary" },
+] as const;
+const journalTools = [
+  { view: "Home", label: "Journal home" },
+  { view: "Care", label: "Weekly care" },
+  { view: "Discover", label: "Discover" },
+  { view: "Preferences", label: "Preferences" },
+] as const;
+const scenarios: Scenario[] = ["Ready", "First report", "Partial", "Loading", "Offline", "Vet review"];
 
 export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
   const [data, setData] = useState<Data>(initial);
-  const [view, setView] = useState<View>("Home");
+  const [view, setView] = useState<View>("Results");
   const [scenario, setScenario] = useState<Scenario>("Ready");
   const [marker, setMarker] = useState(0);
   const [year, setYear] = useState(2026);
@@ -38,6 +50,8 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
   const [summary, setSummary] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const tools = useRef<HTMLDetailsElement>(null);
+  const reportStateId = useId();
   const markerData = readings[marker];
   const baseline = scenario === "First report";
   const currentOnly = baseline || scenario === "Vet review";
@@ -60,7 +74,7 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
   }
   function go(next: View) {
     setView(next); setMessage("");
-    requestAnimationFrame(() => heading.current?.focus());
+    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
   }
   function changeScenario(next: Scenario) {
     if (timer.current) clearTimeout(timer.current);
@@ -69,7 +83,7 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
   }
   function reset() {
     changeScenario("Ready"); save(initial); setMarker(0); setCheckin(false);
-    setDraft({}); setNote(""); setArticle(null); setQuiz(""); setSummary(false); go("Home");
+    setDraft({}); setNote(""); setArticle(null); setQuiz(""); setSummary(false); if (tools.current) tools.current.open = false;
   }
   function retry() {
     changeScenario("Loading"); timer.current = setTimeout(() => setScenario("Ready"), 550);
@@ -78,20 +92,20 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
   return <section id="demo" className="omi-product" aria-label={platform + " sample health journal"}>
     <div className="product-top">
       <span>Charlie’s health journal</span>
-      <button className="plain" onClick={reset}>Reset demo</button>
+      <span className="sample">Interactive prototype · Fictional results</span>
     </div>
-    <nav aria-label="Journal" className="product-nav">{(["Home", "Results", "Ask Omi", "Care", "Discover", "Progress", "Preferences"] as View[]).map(item =>
-      <button key={item} onClick={() => go(item)} aria-current={view === item ? "page" : undefined}>{item}</button>)}
+    <nav aria-label="Report journey" className="product-nav">
+      {reportSteps.map(({ view: step, label }) =>
+        <button key={step} onClick={() => go(step)} aria-current={view === step ? "page" : undefined}>{label}</button>)}
     </nav>
     <div className="product-pane">
-      <p className="sample">Interactive prototype · Fictional results</p>
-      <h3 ref={heading} tabIndex={-1}>{view === "Home" ? "Charlie’s results are in" : view === "Results" && open ? markerData.name : view}</h3>
+      <h3 ref={heading} tabIndex={-1}>{view === "Home" ? "Charlie’s journal" : view === "Results" ? (open ? markerData.name : "Charlie’s results are in") : view === "Progress" ? "For Charlie’s vet" : view}</h3>
       {view === "Home" && <div className="demo-home">
         <div><p>See this year’s bloodwork and how it compares with his last test.</p><button className="action" onClick={() => changeScenario("Ready")}>Compare blood tests</button></div>
         <Image src="/omi/case-charlie.webp" alt="Charlie, the golden retriever in this fictional report" width={390} height={374} />
       </div>}
       {view === "Results" && <>
-        <label className="scenario">Preview a report state <select value={scenario} onChange={e => changeScenario(e.target.value as Scenario)}>{(["Ready", "First report", "Partial", "Loading", "Offline", "Vet review"] as Scenario[]).map(s => <option key={s}>{s}</option>)}</select></label>
+
         {scenario === "Loading" && <div role="status"><p>Loading Charlie’s report…</p><button onClick={() => changeScenario("Ready")}>Show sample report</button></div>}
         {scenario === "Offline" && <div role="status"><p>The report couldn’t load. Your saved questions are still in Progress.</p><button className="action" onClick={retry}>Retry</button></div>}
         {!onHold && <>
@@ -99,13 +113,21 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
           {scenario === "Partial" && <p role="status">Bloodwork is available. The cellular aging result is still pending.</p>}
           {scenario === "Vet review" && <p role="status">The sample report is awaiting veterinary review.</p>}
           {open ? <>
-            <button onClick={() => setOpen(false)}>← All results</button>
+            <button onClick={() => { setOpen(false); go("Results"); }}>All results</button>
             <p>{markerData.note}</p>
             {!currentOnly && <div role="group" aria-label="Test year" className="demo-picks">{[2025, 2026].map(item => <button key={item} aria-pressed={year === item} onClick={() => setYear(item)}>{item}</button>)}</div>}
             <div className="reading" aria-live="polite">{year === 2025 ? markerData.prior : markerData.current} <small>{markerData.unit}</small></div>
             <dl className="lab-pair">{!currentOnly && <div><dt>December 2025</dt><dd>{markerData.prior} {markerData.unit}</dd></div>}<div><dt>December 2026</dt><dd>{markerData.current} {markerData.unit}</dd></div></dl>
             {scenario === "Vet review" ? <button onClick={() => go("Progress")}>Open vet notes</button> : <button className="action" onClick={() => { setAsked(false); go("Ask Omi"); }}>Ask Omi about {markerData.name}</button>}
-          </> : <div className="result-list">{readings.map((m, i) => <button key={m.name} onClick={() => { setMarker(i); setOpen(true); }}><span><b>{m.name}</b><small>{m.group}</small></span><span>{m.current} {m.unit} →</span></button>)}</div>}
+          </> : <>
+            {scenario === "Ready" && <p>Open a result to see how it compares with Charlie’s last test.</p>}
+            <div className="result-list">{readings.map((m, i) => (
+              <button key={m.name} onClick={() => { setMarker(i); setOpen(true); go("Results"); }}>
+                <span><b>{m.name}</b><small>{m.group}</small></span>
+                <span>{m.current} {m.unit}</span>
+              </button>
+            ))}</div>
+          </>}
         </>}
       </>}
       {view === "Ask Omi" && <>
@@ -114,7 +136,7 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
         {asked && <div className="dialogue" role="status">
           <b>Illustrative answer</b>
           <p>{onHold ? "Open the report when it becomes available, or bring your observations to the vet." : scenario === "Vet review" ? "Charlie’s report is awaiting veterinary review. You can prepare your question while you wait." : baseline ? "You have one dated reading to bring to the vet. It will be available to compare after another test." : `Charlie’s ${markerData.name} went from ${markerData.prior} to ${markerData.current} ${markerData.unit}. Ask his vet how it fits with the rest of the report and what you’ve seen at home.`}</p>
-          <button onClick={() => { save({ ...data, saved: { question, marker, baseline } }); go("Progress"); setMessage("Question saved for Charlie’s visit."); }}>Save a question for the vet</button>
+          <button onClick={() => { save({ ...data, saved: { question, marker, baseline } }); setSummary(true); go("Progress"); setMessage("Question saved for Charlie’s visit."); }}>Save a question for the vet</button>
         </div>}
       </>}
       {view === "Care" && <>
@@ -142,5 +164,18 @@ export default function CaseDemo({ platform = "Web" }: { platform?: string }) {
       {view === "Preferences" && <div className="preferences">{channels.map((item,i)=><label key={item}><span>{item}</span><input type="checkbox" checked={data.flags[i]} onChange={e=>{ const flags=[...data.flags]; flags[i]=e.target.checked; save({...data,flags}); }}/></label>)}<p>Changes are saved on this device for the demo.</p></div>}
       <p className="demo-message" role="status">{message}</p>
     </div>
+    <details ref={tools} className="product-tools">
+      <summary>Journal tools and demo settings</summary>
+      <div className="product-tools-content">
+        <nav aria-label="Journal tools">
+          {journalTools.map(({ view: tool, label }) =>
+            <button key={tool} onClick={() => { if (tools.current) tools.current.open = false; go(tool); }} aria-current={view === tool ? "page" : undefined}>{label}</button>)}
+        </nav>
+        <div className="product-demo-settings">
+          <div><label htmlFor={reportStateId}>Report state</label> <select id={reportStateId} value={scenario} onChange={e => { if (tools.current) tools.current.open = false; changeScenario(e.target.value as Scenario); }}>{scenarios.map(option => <option key={option}>{option}</option>)}</select></div>
+          <button onClick={reset}>Reset demo</button>
+        </div>
+      </div>
+    </details>
   </section>;
 }
