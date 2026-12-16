@@ -212,7 +212,7 @@
 .screen-sequence,.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin-top:22px}
 .screen-sequence figure{margin:0;min-width:0}
 .screen-sequence figcaption{margin-top:16px}
-.screen-sequence p,.roadmap p{font-size:16px}.screen-sequence p:last-child,.roadmap p:last-child{margin-bottom:0}
+.screen-sequence figcaption p,.roadmap p{font-size:16px}.screen-sequence figcaption p:last-child,.roadmap p:last-child{margin-bottom:0}
 .decisions dl{margin:16px 0 0}.decisions dt{font-weight:500;margin-top:14px}
 .decisions dd{margin:5px 0 0}
 .brand{background:var(--ice);align-items:center}
@@ -307,7 +307,7 @@
 .phone-meta > span:first-child { font-size: 6.8cqi; line-height: 1; letter-spacing: -.07em; }
 .phone-meta > span:first-child span { font-size: 4.8cqi; letter-spacing: -.04em; margin-left: .4cqi; }
 .phone-title { font-size: 10cqi; font-weight: 400; letter-spacing: -.06em; line-height: 1.02; margin-bottom: 3cqi; }
-.phone-content p { margin: 0 0 3cqi; }
+.phone-content p { font-size: inherit; line-height: inherit; margin: 0 0 3cqi; }
 .phone-action { padding: 2.4cqi 4cqi; margin: 4cqi 0; border-radius: 30px; background: #075c9e; color: white; }
 .phone-card,.phone-note { margin: 4cqi 0 0; padding: 4cqi; border-radius: 5cqi; background: #e7f0f7; }
 .phone-note { display: grid; gap: 1cqi; }
