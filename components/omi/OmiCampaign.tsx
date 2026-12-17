@@ -1,30 +1,53 @@
 "use client";
-import {useState,useEffect,useRef} from "react";
+import {useState,useEffect,useRef,useCallback} from "react";
 import Link from "next/link";
-import {CounterStrips} from "../ui/counter-strips";
 import DiscCascadeCarousel from "../ui/disc-cascade-carousel";
 import OmiExperience from "./OmiExperience";
 import OmiLoader from "./OmiLoader";
+import {InstagramIcon,LinkedInIcon} from "../SocialIcons";
 import campaign from "./campaign-assets.json";
-import {Play,X,Download,Check,Camera,Mail} from "lucide-react";
+import {Play,Pause,X,Download,Check,Music2,Youtube,BookOpen,Mail,ChevronLeft,ChevronRight} from "lucide-react";
 
 const figma="https://www.figma.com/design/M0B4pWRou2pR5GUrTxWIFe/Untitled?node-id=";
 const groups=campaign.map(g=>({...g,assets:[...g.assets].sort((a,b)=>a.file.localeCompare(b.file))}));
 type Asset=typeof groups[number]["assets"][number];
-const channelDescriptions=[
- ["Instagram","Make the connection feel familiar.","Paid and organic share one visual language. The feed invites conversation; the stories and carousel explain what Omi does."],
- ["TikTok","Everyday life, from their side.","Dog POV hooks and three short scripts, built around the moments owners already recognize."],
- ["YouTube","Give good questions a longer life.","Long-form explainers, Shorts and a channel identity that makes the health library easy to discover."],
- ["Substack","A slower kind of reading.","Editorial covers and a newsletter that make room for the bond between dogs and their humans."],
- ["LinkedIn","Let the science speak clearly.","A proposed channel for researchers, veterinary partners and people interested in preventive care."],
- ["Email","Be useful at the right moment.","Welcome, booking and results emails carry the same tone from the first visit to the next test."],
- ["Paid media","One idea, multiple placements.","Square and horizontal assets adapt the message without losing the dog, the human or the reason to care."],
+
+const channelNames=["Instagram","TikTok","YouTube","Substack","LinkedIn","Email"];
+const channelIcons=[InstagramIcon,Music2,Youtube,BookOpen,LinkedInIcon,Mail];
+type Album={label:string;assets:Asset[];layout?:"six"|"banner"|"two"|"four"|"three"};
+const album=(group:number,label:string,first:number,last:number,layout?:Album["layout"]):Album=>({label,assets:groups[group].assets.slice(first-1,last),layout});
+const channelAlbums:Album[][]=[
+ [album(0,"Feed",1,3,"three"),album(0,"More feed posts",4,7,"four"),album(0,"Stories & ads",8,11,"four"),album(0,"Carousel",13,15,"three"),album(0,"Carousel continued",16,17,"two"),{label:"Profile & highlights",assets:[groups[0].assets[11],...groups[0].assets.slice(17)],layout:"six"}],
+ [album(1,"Profile & covers",1,4,"four"),album(1,"Video scripts",5,7,"three")],
+ [{label:"Channel & thumbnails",assets:[...groups[2].assets.slice(0,3),groups[2].assets[6]],layout:"four"},album(2,"Shorts",4,6,"three")],
+ [album(3,"Editorial & newsletter",1,4,"four")],
+ [album(4,"Company banner & posts",1,4,"banner")],
+ [album(5,"Campaign headers",1,3,"three"),album(5,"Lifecycle emails",4,6,"three")],
 ];
+const campaignAlbums=[album(6,"Six campaign concepts",1,6,"six"),album(6,"Display & retargeting",7,8,"two")];
+const screens=[
+ {id:"top",label:"Welcome",chapter:"Campaign",duration:6500},
+ {id:"campaign",label:"Campaign",chapter:"Campaign",duration:14000},
+ ...channelNames.map((label,i)=>({id:"channel-"+i,label,chapter:"Campaign",duration:16000})),
+ {id:"website",label:"Website",chapter:"Website",duration:0},
+ {id:"product",label:"Product walkthrough",chapter:"iOS app",duration:0},
+ {id:"ios",label:"Interactive iOS app",chapter:"iOS app",duration:0},
+ {id:"library",label:"Video library",chapter:"Library",duration:0},
+ {id:"closing",label:"Thank you",chapter:"",duration:0},
+];
+const getAlbums=(id:string)=>id==="campaign"?campaignAlbums:id.startsWith("channel-")?channelAlbums[Number(id.slice(8))]:undefined;
+const screenIndex=(hash:string)=>hash==="#channel-6"?1:screens.findIndex(s=>"#"+s.id===hash);
+function Gallery({album,onAsset}:{album:Album;onAsset:(a:Asset)=>void}){
+ return <div className={"deck-gallery deck-gallery--"+(album.layout||"three")}>{album.assets.map(a=><button className="deck-tile" key={a.id} onClick={()=>onAsset(a)} aria-label={"Preview "+a.name}><span className="deck-tile-image"><img src={assetURL(a)} alt={a.name} width={a.w} height={a.h} decoding="async"/></span><span className="deck-tile-caption"><span>{a.name.split(" / ")[1].split(" · ")[0]}</span><small>{a.w} × {a.h}</small></span></button>)}</div>
+}
+function AlbumTabs({albums,page,onChange}:{albums:Album[];page:number;onChange:(i:number)=>void}){
+ if(albums.length<2)return null;
+ return <div className="deck-album-tabs" role="group" aria-label="Asset sets">{albums.map((a,i)=><button key={a.label} type="button" aria-pressed={i===page} onClick={()=>onChange(i)}>{a.label}</button>)}</div>;
+}
 const videos=[
  ["VqESAYfI9Eg","T3, T4, TSH: The Thyroid Markers Behind Low Energy in Dogs","1:10"],["Nbz5pMMbrU0","Your Dog Hides Pain. Their Cells Don't.","0:54"],["m1-KHv3nfik","The future of pet healthcare is here","2:02"],["dAZPQhYitpI","The Real Reason Your Dog Can't Stop Having Stomach Issues","0:56"],["W71Wu28xdK8","Your Dog's Kidneys Are Failing Silently","1:26"],["70CSMudPUI8","Your Dog Slowing Down Isn’t “Just Aging”","1:04"],["-fdDBKJZXeE","Is Your Dog’s Heart Working Too Hard?","1:00"],["rzUbFcaBcs0","The Longevity Switch You Can Influence in Your Dog","1:16"],["PbDzOJIc5Hk","The Early Signal of Hidden Inflammation in Your Dog","1:25"],["4Z5zhTkX3wI","For more playdates together","0:21"],["dgvspQEEb40","For more rests together","0:32"],["Q76t0j69LDE","Make-believe drama. Actual health metrics.","0:25"],["_8kQk04Q-x8","For more walks together","1:02"],["3XPMm47MyuM","Spilling all the beans","0:36"],["IMhsPQclhJs","Don't worry, we get it. We love dogs, too.","0:17"],["UzN6c0m6xk0","Hyper-fixated. It's a personality trait","0:14"],["lAeqio5k-f0","Join the future of pet healthcare","2:07"],["2Y3j2t4UgTM","For more adventures together","0:33"],["z0pPObvn65s","The Hormone That Influences Your Dog’s Aging: IGF-1 Explained","1:51"],
 ];
 const assetURL=(a:Asset)=>"/omi/campaign/"+a.file;
-const heroAssets=groups[6].assets.slice(0,6).map(a=>({src:assetURL(a),alt:a.name}));
 const discItems=videos.map(([id,title,time])=>({title,src:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`,alt:title,label:title.length>42?title.slice(0,39)+"…":title,credits:[{label:"From",value:"Omi Health"},{label:"Duration",value:time}]}));
 
 function AssetModal({asset,close}:{asset:Asset;close:()=>void}){
@@ -32,47 +55,105 @@ function AssetModal({asset,close}:{asset:Asset;close:()=>void}){
  useEffect(()=>{dialog.current?.showModal()},[]);
  return <dialog ref={dialog} className="omi-dialog" onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}}><div className="asset-dialog-content"><button className="dialog-close" onClick={close} aria-label="Close preview"><X/></button><img src={assetURL(asset)} alt={asset.name}/><div><h3>{asset.name.split(" · ")[0]}</h3><p>{asset.w} × {asset.h} px</p><a href={assetURL(asset)} download>Download image <Download size={15}/></a><a href={figma+asset.id.replace(":","-")} target="_blank" rel="noreferrer">View in Figma</a></div></div></dialog>
 }
-function Channel({i,onAsset}:{i:number;onAsset:(a:Asset)=>void}){
- const [name,title,copy]=channelDescriptions[i];
- const group=groups[i];
- return <section className={`channel channel-${i}`} id={`channel-${i}`}>
-  <div className="channel-heading"><div><p className="omi-kicker">{name}</p><h2>{title}</h2></div><p>{copy}</p></div>
-  {i===0&&<div className="ig-profile"><img src="/omi/profile.webp" alt="Omi social profile"/><div><b>@omipethealth</b><p>For more good years together.</p></div><div className="ig-highlights">{group.assets.filter(a=>a.name.includes("Highlight")).map(a=><button key={a.id} onClick={()=>onAsset(a)}><img src={assetURL(a)} alt=""/><span>{a.name.split(" · ")[1]}</span></button>)}</div></div>}
-  <div className="channel-assets">{group.assets.filter(a=>i!==0||!a.name.includes("Highlight")).map(a=><button className={`campaign-tile ${a.w/a.h>1.5?"wide":""}`} key={a.id} onClick={()=>onAsset(a)}><img src={assetURL(a)} alt={a.name} loading="lazy" width={a.w} height={a.h}/><span>{a.name.split(" · ")[0].split(" / ")[1]}<small>{a.w} × {a.h}</small></span></button>)}</div>
- </section>
-}
 function Landing(){
  const [booking,setBooking]=useState(false),[step,setStep]=useState(0),[city,setCity]=useState("New York"),[slot,setSlot]=useState(""),[dog,setDog]=useState("");
  const choose=()=>{setStep(0);setBooking(true)};
- return <section id="website" className="omi-section conversion"><div className="section-intro"><p className="omi-kicker">From attention to action</p><h2>They’ve seen the ad.<br/>Let’s get their dog tested.</h2><p>The landing page continues the same story, then answers the practical questions that come before making a booking.</p></div>
- <div className="landing-demo">
+ return <section className="deck-landing">
+ <div className="landing-demo" tabIndex={0} aria-label="Interactive website preview">
   <div className="landing-top"><span>Available in New York and Los Angeles</span><span>Redesign concept</span></div>
   <header className="landing-nav"><img src="/omi/mark.svg" alt="Omi Health"/><nav><a href="#landing-how">How it works</a><a href="#landing-tests">What we test</a><a href="#landing-faq">Questions</a></nav><button onClick={choose}>Get started</button></header>
-  <div className="landing-hero"><div><p className="omi-kicker">A little help from my human.</p><h2>Give me a hand,<br/>human.</h2><p>You know your dog better than anyone. Omi helps you understand what they can’t tell you, with regular lab testing and clear results to discuss with their vet.</p><button className="landing-cta" onClick={choose}>Book a test</button><a href="#landing-how">See how it works</a><p className="landing-price">Example membership · $365/year</p></div><img src="/omi/landing-paw.webp" alt="A dog's paw held by its human outdoors"/></div>
-  <div className="landing-how" id="landing-how"><p className="omi-kicker">A little more peace of mind</p><h3>Care that continues after the visit.</h3><div className="landing-steps"><figure><img src="/omi/landing-moment.webp" alt="A dog and owner outdoors"/><figcaption><h4>One visit near you.</h4><p>Arrange a sample collection at a partner location.</p></figcaption></figure><figure><img src="/omi/charlie-photo.webp" alt="Golden retriever Charlie at home"/><figcaption><h4>Results you can understand.</h4><p>Explore your dog’s lab report and bring questions to your veterinarian.</p></figcaption></figure><figure><img src="/omi/together.webp" alt="Owner holding a golden retriever"/><figcaption><h4>Keep caring, every day.</h4><p>Follow your vet’s guidance and compare future reports.</p></figcaption></figure></div></div>
-  <div className="landing-tests" id="landing-tests"><div><p className="omi-kicker">The science behind the sniffles</p><h3>Know more about what’s happening inside.</h3><p>Explore categories of information from your dog’s lab results. Each result needs to be read in context by a veterinary professional.</p><button className="landing-cta" onClick={choose}>Find a location</button></div><div className="science-map"><img src="/omi/loader.webp" alt="Blue stippled illustration of a dog with its human"/><div className="science-nodes"><span>Bloodwork</span><span>Metabolism</span><span>Inflammation</span><span>Organ health</span></div></div></div>
+  <div className="landing-hero"><div><h2>Give me a hand,<br/>human.</h2><p>You know your dog better than anyone. Omi helps you understand what they can’t tell you, with regular lab testing and clear results to discuss with their vet.</p><button className="landing-cta" onClick={choose}>Book a test</button><a href="#landing-how">See how it works</a><p className="landing-price">Example membership · $365/year</p></div><img src="/omi/landing-paw.webp" alt="A dog's paw held by its human outdoors"/></div>
+  <div className="landing-how" id="landing-how"><h3>Care that continues after the visit.</h3><div className="landing-steps"><figure><img src="/omi/landing-moment.webp" alt="A dog and owner outdoors"/><figcaption><h4>One visit near you.</h4><p>Arrange a sample collection at a partner location.</p></figcaption></figure><figure><img src="/omi/charlie-photo.webp" alt="Golden retriever Charlie at home"/><figcaption><h4>Results you can understand.</h4><p>Explore your dog’s lab report and bring questions to your veterinarian.</p></figcaption></figure><figure><img src="/omi/together.webp" alt="Owner holding a golden retriever"/><figcaption><h4>Keep caring, every day.</h4><p>Follow your vet’s guidance and compare future reports.</p></figcaption></figure></div></div>
+  <div className="landing-tests" id="landing-tests"><div><h3>Know more about what’s happening inside.</h3><p>Explore categories of information from your dog’s lab results. Each result needs to be read in context by a veterinary professional.</p><button className="landing-cta" onClick={choose}>Find a location</button></div><div className="science-map"><img src="/omi/loader.webp" alt="Blue stippled illustration of a dog with its human"/><div className="science-nodes"><span>Bloodwork</span><span>Metabolism</span><span>Inflammation</span><span>Organ health</span></div></div></div>
   <div className="landing-faq" id="landing-faq"><h3>A few good questions.</h3>{[["Where can I book?","Omi currently serves New York and Los Angeles. This is a sample booking flow."],["What happens after the test?","You can review the lab results and discuss them with your veterinarian."],["Does Omi replace my veterinarian?","No. The proposed experience helps you understand and organize information for conversations with your vet."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
   <div className="landing-end"><h3>Here’s to more days together.</h3><button className="landing-cta" onClick={choose}>Get started</button></div></div>
   {booking&&<div role="presentation" className="booking-overlay"><div className="booking-modal" role="dialog" aria-modal="true" aria-label="Sample booking"><button className="dialog-close" onClick={()=>setBooking(false)} aria-label="Close"><X/></button><p className="omi-kicker">Sample booking · no payment or real appointment</p>{step===0?<><h3>Where do you live?</h3><div className="booking-options">{["New York","Los Angeles","Somewhere else"].map(c=><button key={c} aria-pressed={city===c} onClick={()=>{setCity(c);setSlot("")}}>{c}</button>)}</div><label>Dog’s name (optional)<input value={dog} onChange={e=>setDog(e.target.value)} placeholder="Charlie"/></label><button className="landing-cta" onClick={()=>setStep(1)}>Continue</button></>:step===1?<><h3>{city==="Somewhere else"?"Join the sample waitlist":"Choose a sample appointment."}</h3>{city!=="Somewhere else"&&<div className="booking-options">{["Monday · 10:30 AM","Wednesday · 2:00 PM","Friday · 11:30 AM"].map(s=><button key={s} aria-pressed={slot===s} onClick={()=>setSlot(s)}>{s}</button>)}</div>}<button className="landing-cta" disabled={!slot&&city!=="Somewhere else"} onClick={()=>setStep(2)}>Review selection</button><button className="phone-text" onClick={()=>setStep(0)}>Back</button></>:step===2?<><h3>{city==="Somewhere else"?"Waitlist preview":"Review your booking"}</h3><p>{dog||"Your dog"} · {city}</p>{slot&&<p>{slot}</p>}<p>Example annual membership · $365</p><p>This is a prototype. No appointment is booked, no payment is collected and no information is sent.</p><button className="landing-cta" onClick={()=>setStep(3)}>Confirm sample</button><button className="phone-text" onClick={()=>setStep(1)}>Back</button></>:<><Check size={32}/><h3>All set, human.</h3><p>You’ve completed the sample flow. For real appointments, visit Omi’s official site.</p><a href="https://omihealth.com/" target="_blank" rel="noreferrer">Visit Omi Health</a><button className="landing-cta" onClick={()=>setBooking(false)}>Return to the study</button></>}</div></div>}
  </section>
 }
+
 function VideoLibrary(){
  const [selected,setSelected]=useState(0),[play,setPlay]=useState(false);
  const v=videos[selected];
- return <section className="omi-section library-section" id="library"><div className="section-intro"><p className="omi-kicker">A proposed educational library</p><h2>Good questions are worth keeping.</h2><p>Omi already has a collection of educational videos. I’d give that content a home before sending visitors off to YouTube.</p></div><div className="disc-shell"><DiscCascadeCarousel items={discItems} index={selected} height="min(70vw, 580px)" discSize="clamp(170px, 29vw, 410px)" brand="" indexLabel="All videos" background="#e8eff4" color="#173349" serif="var(--font-dm-sans), sans-serif" sans="var(--font-dm-sans), sans-serif" display="var(--font-dm-sans), sans-serif" reviews={false} details={false} spin={0} onIndexChange={i=>{setSelected(i);setPlay(false)}} onSelect={(_,i)=>{setSelected(i);setPlay(true)}} hint="" controls={true}/></div><div className="video-selection"><div><h3>{v[1]}</h3><p>Omi Health · {v[2]}</p></div><button className="landing-cta" onClick={()=>setPlay(!play)}><Play size={16}/>{play?"Close player":"Play video"}</button></div>{play&&<div className="youtube-player"><iframe src={`https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1`} title={v[1]} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/><a href={`https://www.youtube.com/watch?v=${v[0]}`} target="_blank" rel="noreferrer">Watch on YouTube</a></div>}<div className="video-index"><label>Choose one of {videos.length} videos<select value={selected} onChange={e=>{setSelected(+e.target.value);setPlay(false)}}>{videos.map((v,i)=><option value={i} key={v[0]}>{v[1]}</option>)}</select></label><a href="https://www.youtube.com/@omipethealth" target="_blank" rel="noreferrer">Visit the original Omi channel</a></div></section>
+ return <div className="deck-library">
+  {play?<div className="deck-video-player"><iframe src={`https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1`} title={v[1]} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div>:<div className="disc-shell"><DiscCascadeCarousel items={discItems} index={selected} height="clamp(240px, 48dvh, 510px)" discSize="clamp(170px, 26vw, 380px)" brand="" indexLabel="All videos" background="#e8eff4" color="#173349" serif="var(--font-dm-sans), sans-serif" sans="var(--font-dm-sans), sans-serif" display="var(--font-dm-sans), sans-serif" reviews={false} details={false} spin={0} onIndexChange={i=>{setSelected(i);setPlay(false)}} onSelect={(_,i)=>{setSelected(i);setPlay(true)}} hint="" controls={true}/></div>}
+  <div className="video-selection"><div><h3>{v[1]}</h3><p>Omi Health · {v[2]}</p></div><button className="landing-cta" onClick={()=>setPlay(!play)}>{play?<X size={16}/>:<Play size={16}/>} {play?"Back to library":"Play video"}</button></div>
+  <div className="video-index"><label>All {videos.length} videos<select value={selected} onChange={e=>{setSelected(+e.target.value);setPlay(false)}}>{videos.map((v,i)=><option value={i} key={v[0]}>{v[1]}</option>)}</select></label><a href={play?`https://www.youtube.com/watch?v=${v[0]}`:"https://www.youtube.com/@omipethealth"} target="_blank" rel="noreferrer">{play?"Watch on YouTube":"Original Omi channel"}</a></div>
+ </div>;
 }
 export default function OmiCampaign(){
- const [asset,setAsset]=useState<Asset|null>(null),[demo,setDemo]=useState(false);
- return <main className="omi-rebuild"><OmiLoader/>
- <header className="omi-project-nav"><a className="project-brand" href="#top"><img src="/omi/mark.svg" alt="Omi Health"/></a><nav aria-label="Case study navigation"><a href="#campaign">Campaign</a><a href="#website">Website</a><a href="#product">iOS app</a><a href="#library">Library</a></nav><Link className="project-author" href="/">Sergio Piñeros</Link></header>
- <section id="top" className="campaign-hero"><p className="omi-kicker">An independent design proposal by Sergio Piñeros</p><h1>Welcome to the new Omi Health.</h1><p>Our next campaign?</p><h2>Give me a hand, human.</h2></section>
- <CounterStrips top={heroAssets.slice(0,3)} bottom={heroAssets.slice(3)} angle={5} band={9} wheel={false} tileWidth="clamp(190px, 34vw, 550px)" speed={.46} drift={10} lean={3} className="campaign-strips w-full"/>
- <section className="omi-section campaign-intro" id="campaign"><div><p className="omi-kicker">The campaign</p><h2>They can’t tell us how they feel.<br/>We can learn to listen.</h2></div><div><p>Omi’s strongest social posts celebrate the bond between people and their dogs. Based on the December content audit, collaborations earned a median 46.5 likes compared with 19 on owned posts. I’d use that insight to make the next campaign specific, familiar and heartfelt before introducing the science.</p><p>Six photographic ideas, adapted into {groups.reduce((n,g)=>n+g.assets.length,0)} assets across channels.</p><nav className="channel-links" aria-label="Campaign channels">{channelDescriptions.map(([name],i)=><a href={`#channel-${i}`} key={name}>{name}</a>)}</nav></div></section>
- <div className="channel-stack">{groups.map((g,i)=><Channel i={i} key={g.name} onAsset={setAsset}/>)}</div>
- <Landing/>
- <section className="omi-section product-section" id="product"><div className="section-intro"><p className="omi-kicker">Deliver value after the test</p><h2>Charlie’s results are in.<br/>Now what?</h2><p>One journey: open the results, understand what changed, check the evidence and save a question for the vet.</p></div><div className="film-stage"><video controls playsInline preload="metadata" poster="/omi/walkthrough-poster.webp"><source src="/omi/walkthrough.mp4" type="video/mp4"/><track kind="captions" src="/omi/walkthrough.vtt" srcLang="en" label="English"/></video><p>35-second product walkthrough · fictional sample results</p></div><div className="try-app"><img className="app-icon" src="/omi/app-icon.webp" alt="Proposed iOS app icon: blue dog nose"/><div><h3>Want to try it yourself?</h3><p>Explore the same journey, then try the care journal and weekly check-in.</p><button className="landing-cta" aria-expanded={demo} onClick={()=>setDemo(!demo)}>{demo?"Hide the iOS app":"Try the iOS app here"}</button></div></div>{demo&&<div className="interactive-stage"><OmiExperience/></div>}<Link className="subtle-link" href="/omi/ios">Open the iOS prototype in its own page</Link><div className="design-roadmap"><div><h3>Start with the results.</h3><p>Test whether owners understand a change and can prepare a question for their vet.</p></div><div><h3>Care between visits.</h3><p>Keep optional weekly observations and reminders useful without adding pressure.</p></div><div><h3>Build a health history.</h3><p>Make reports and observations easy to revisit as new tests arrive.</p></div></div></section>
- <VideoLibrary/>
- <footer className="omi-section omi-closing"><p className="omi-kicker">Let’s work together</p><h2>I’d love to build this with Omi.</h2><p>I’m Sergio, a designer and engineer who enjoys making a complex product feel more human. I’d love to help Omi connect its science with the everyday experience of caring for a dog, from the first ad to the next vet visit.</p><div className="closing-links"><a href="mailto:s.dpineros@gmail.com">Email me <Mail size={18}/></a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><a href="#library" aria-label="Browse Omi’s YouTube video library"><span className="youtube-icon"><Play size={12} fill="currentColor"/></span></a><a href="https://www.instagram.com/omipethealth/" target="_blank" rel="noreferrer" aria-label="Omi Instagram"><Camera size={20}/></a></div><small>Independent speculative design study. Not affiliated with Omi Health. Brand assets and original videos belong to Omi.</small></footer>
- {asset&&<AssetModal asset={asset} close={()=>setAsset(null)}/>}
- </main>
+ const [index,setIndex]=useState(0),[page,setPage]=useState(0),[asset,setAsset]=useState<Asset|null>(null),[auto,setAuto]=useState(true),[ready,setReady]=useState(false),[visible,setVisible]=useState(true);
+ const screen=screens[index];
+ const albums=getAlbums(screen.id);
+ const activeAlbum=albums?.[Math.min(page,albums.length-1)];
+ const running=ready&&visible&&auto&&!asset&&screen.duration>0;
+ const go=useCallback((next:number,manual=true)=>{
+  const i=Math.max(0,Math.min(screens.length-1,next));
+  setIndex(i);setPage(0);setAsset(null);
+  if(manual)setAuto(false);
+  if(window.location.hash!=="#"+screens[i].id)history.replaceState(null,"","#"+screens[i].id);
+ },[]);
+ useEffect(()=>{
+  const sync=()=>{const found=screenIndex(location.hash);if(found>=0){setIndex(found);setPage(0);setAsset(null);setAuto(false)}};
+  sync();window.addEventListener("hashchange",sync);
+  const mq=matchMedia("(prefers-reduced-motion: reduce)");
+  if(mq.matches)setAuto(false);
+  const reduce=()=>{if(mq.matches)setAuto(false)};
+  mq.addEventListener("change",reduce);
+  const vis=()=>setVisible(!document.hidden);
+  vis();document.addEventListener("visibilitychange",vis);
+  const timeout=window.setTimeout(()=>setReady(true),location.hash?0:2850);
+  return()=>{window.removeEventListener("hashchange",sync);mq.removeEventListener("change",reduce);document.removeEventListener("visibilitychange",vis);clearTimeout(timeout)};
+ },[]);
+ useEffect(()=>{
+  if(!running)return;
+  const timer=window.setTimeout(()=>{
+   if(albums&&page<albums.length-1)setPage(p=>p+1);
+   else go(index+1,false);
+  },screen.duration);
+  return()=>clearTimeout(timer);
+ },[running,index,page,screen.duration,albums,go]);
+ const advance=useCallback((direction:number)=>{
+  if(direction>0&&albums&&page<albums.length-1){setPage(p=>p+1);return}
+  if(direction<0&&page>0){setPage(p=>p-1);return}
+  const next=direction>0&&index===screens.length-1?0:Math.max(0,index+direction);
+  go(next,false);
+  if(direction<0){const previous=getAlbums(screens[next].id);if(previous)setPage(previous.length-1)}
+ },[albums,page,index,go]);
+ useEffect(()=>{
+  const key=(e:KeyboardEvent)=>{
+   if(e.defaultPrevented||asset||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   const el=e.target as HTMLElement|null;
+   if(el?.closest("button,a,input,select,textarea,video,iframe,summary,[contenteditable],.deck-library,.deck-landing,.interactive-stage"))return;
+   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();advance(e.key==="ArrowRight"?1:-1)}
+  };
+  window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
+ },[asset,advance]);
+ const openAsset=(a:Asset)=>{setAuto(false);setAsset(a)};
+ const pickAlbum=(p:number)=>{setAuto(false);setPage(p)};
+ const channel=screen.id.startsWith("channel-")?Number(screen.id.slice(8)):-1;
+ const ChannelIcon=channel>=0?channelIcons[channel]:null;
+ return <main className="omi-rebuild omi-deck"><OmiLoader/>
+  <header className="deck-header">
+   <button className="deck-brand" onClick={()=>go(0)} aria-label="Start over"><img src="/omi/mark.svg" alt="Omi Health"/></button>
+   <nav aria-label="Presentation chapters" className="deck-chapters">{[["Campaign","campaign"],["Website","website"],["iOS app","product"],["Library","library"]].map(([name,id])=><button key={id} aria-current={screen.chapter===name?"page":undefined} onClick={()=>go(screens.findIndex(s=>s.id===id))}>{name}</button>)}</nav>
+   <select aria-label="Jump to a screen" value={screen.id} onChange={e=>go(screens.findIndex(s=>s.id===e.target.value))}>{screens.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
+  </header>
+  <div className="deck-stage" id={screen.id} aria-label={screen.label} key={screen.id}>
+   {screen.id==="top"&&<section className="deck-cover"><img src="/omi/loader.webp" alt="A golden retriever giving its paw to its human, illustrated in blue" className="deck-cover-art"/><div className="deck-cover-copy"><h1>Welcome to the new Omi Health.</h1><p>Our next campaign?</p><h2>Give me a hand, human.</h2><button className="landing-cta" onClick={()=>go(1,false)}>Explore the campaign</button></div><small>Independent design study by Sergio Piñeros</small></section>}
+   {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1><p>Inspired by the everyday bond Omi’s community already celebrates.</p></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
+   {channel>=0&&activeAlbum&&albums&&<section className="deck-visual"><div className="deck-heading deck-channel-heading"><h1>{ChannelIcon&&<ChannelIcon size={32} strokeWidth={1.7}/>} {channelNames[channel]}</h1><AlbumTabs albums={albums} page={page} onChange={pickAlbum}/></div><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
+   {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>From the ad to booking a test.</h1><p>Explore the redesigned site and try the sample booking.</p></div><Landing/></section>}
+   {screen.id==="product"&&<section className="deck-film"><div className="deck-heading"><h1>Charlie’s results are in. Now what?</h1><p>35-second walkthrough · fictional results</p></div><div className="deck-film-frame"><video controls playsInline preload="metadata" poster="/omi/walkthrough-poster.webp" onEnded={()=>{if(auto)go(index+1,false)}}><source src="/omi/walkthrough.mp4" type="video/mp4"/><track kind="captions" src="/omi/walkthrough.vtt" srcLang="en" label="English"/></video></div><button className="landing-cta" onClick={()=>go(index+1)}>Try the iOS app</button></section>}
+   {screen.id==="ios"&&<section className="deck-app" onPointerDown={()=>setAuto(false)}><div className="deck-app-copy"><img className="app-icon" src="/omi/app-icon.webp" alt="Proposed iOS app icon"/><h1>Want to try it yourself?</h1><p>Follow the same journey, then explore Charlie’s weekly check-in.</p><ol><li>Open his new report.</li><li>Compare the readings and ask Omi.</li><li>Review the evidence and save a question for his vet.</li></ol><Link className="subtle-link" href="/omi/ios">Open the prototype on its own</Link></div><div className="interactive-stage"><OmiExperience/></div></section>}
+   {screen.id==="library"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>A home for Omi’s educational videos.</h1></div><VideoLibrary/></section>}
+   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>I’d love to build this with Omi.</h1><p>I’m Sergio, a designer and engineer who enjoys making complex products feel human. I’d love to help Omi connect its science with the everyday experience of caring for a dog.</p><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><button onClick={()=>go(screens.findIndex(s=>s.id==="library"))} aria-label="Browse Omi’s video library"><Youtube size={21}/></button></div><small>Independent speculative design study. Not affiliated with Omi Health.</small></footer>}
+  </div>
+  <footer className="deck-controls" aria-label="Presentation controls">
+   <button className="deck-prev" onClick={()=>advance(-1)} disabled={index===0}><ChevronLeft size={18}/> <span>Previous</span></button>
+   <div className="deck-progress"><div className="deck-progress-line">{screens.map((s,i)=><button key={s.id} type="button" title={s.label} aria-label={"Go to "+s.label} aria-current={i===index?"step":undefined} className={i<index?"seen":""} onClick={()=>go(i)}>{i===index&&running&&<span key={screen.id+"-"+page} className="deck-timer" style={{animationDuration:screen.duration+"ms"}}/>}</button>)}</div><span aria-live="polite">{index+1} / {screens.length}</span></div>
+   <button className="deck-autoplay" aria-label={auto?"Pause automatic advance":"Resume automatic advance"} aria-pressed={auto} onClick={()=>setAuto(a=>!a)} title={auto?"Pause presentation":"Play presentation"}>{auto?<Pause size={18}/>:<Play size={18}/>}</button>
+   <button className="deck-next" onClick={()=>advance(1)}><span>{index===screens.length-1?"Restart":"Next"}</span><ChevronRight size={18}/></button>
+  </footer>
+  {asset&&<AssetModal asset={asset} close={()=>setAsset(null)}/>}
+ </main>;
 }
