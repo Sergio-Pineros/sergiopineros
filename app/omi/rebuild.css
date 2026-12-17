@@ -64,12 +64,17 @@
    artifacts and an exceptionally short/small viewport have internal scrolling. */
 .omi-deck{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;--deck-pad:clamp(16px,3vw,56px);--deck-gap:clamp(12px,1.5vw,24px);background:#faf7ee}
 .omi-deck .deck-header,.omi-deck .deck-controls{display:flex;align-items:center;padding-inline:var(--deck-pad);gap:clamp(10px,2vw,30px);background:var(--paper);z-index:10}
-.omi-deck .deck-header{min-height:64px;padding-block:10px;border-bottom:1px solid var(--line);justify-content:space-between}
+.omi-deck .deck-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  min-height: 64px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
 .deck-brand{border:0;background:transparent;padding:6px 0;width:72px;flex:none}.deck-brand img{width:100%;height:auto}
 .deck-chapters{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.8vw,42px)}
 .deck-chapters button{border:0;background:none;font-size:14px;color:var(--muted);padding:9px 0;white-space:nowrap;border-bottom:1px solid transparent}
 .deck-chapters button[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
-.deck-header select{font:inherit;font-size:13px;padding:8px 24px 8px 10px;border:1px solid var(--line);border-radius:8px;max-width:180px;background:transparent;color:var(--ink);cursor:pointer}
 .deck-stage{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative;display:flex;flex-direction:column;animation:deck-enter .32s ease-out}
 @keyframes deck-enter{from{opacity:.35}to{opacity:1}}
 .deck-cover,.deck-visual,.deck-workspace,.deck-film,.deck-app,.deck-closing{width:100%;height:100%;min-height:0;flex:1;display:flex;flex-direction:column;padding:clamp(16px,2.5dvh,36px) var(--deck-pad);margin:0 auto;max-width:1600px}
@@ -147,14 +152,24 @@
 .deck-timer{position:absolute;top:calc(50% - 1.5px);left:0;height:3px;background:#07569d;width:100%;border-radius:4px;transform-origin:left;animation:deck-timer linear forwards}
 @keyframes deck-timer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:900px){
- .deck-header .deck-chapters{gap:16px}.deck-header select{max-width:150px}
+ .deck-header .deck-chapters{gap:16px}
  .deck-heading{gap:10px}.deck-heading>p{max-width:320px}
  .deck-gallery--four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
  .deck-app{grid-template-columns:minmax(200px,.8fr) minmax(0,1.2fr);gap:20px}.deck-app .interactive-stage{padding:8px}
 }
 @media(max-width:620px){
  .omi-deck{--deck-pad:16px;--deck-gap:12px}
- .omi-deck .deck-header{min-height:56px;padding-block:8px}.deck-brand{width:60px}.deck-header .deck-chapters{display:none}.deck-header select{max-width:210px}
+ .omi-deck .deck-header {
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 56px;
+  padding-block: 8px;
+ }
+ .deck-brand{width:60px}
+ .deck-header .deck-chapters {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 12px;
+ }
  .deck-cover,.deck-visual,.deck-workspace,.deck-film,.deck-app,.deck-closing{padding:14px var(--deck-pad);max-width:100%}
  .deck-cover-copy{padding-bottom:18px}.deck-cover h2{line-height:1.02!important}.deck-cover>small{bottom:16px}
  .deck-heading{align-items:flex-start;flex-direction:column;margin-bottom:12px;gap:7px}.deck-heading>p{text-align:left;font-size:13px}

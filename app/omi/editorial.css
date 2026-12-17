@@ -16,14 +16,12 @@
 }
 .omi-deck .deck-header { min-height: 68px; }
 .omi-deck .deck-chapters button,
-.omi-deck .deck-header select,
 .omi-deck .deck-controls > button {
   font-size: 15px;
   line-height: 1.2;
   letter-spacing: -.01em;
 }
 .omi-deck .deck-chapters button { min-height: 44px; font-weight: 400; }
-.omi-deck .deck-header select { min-height: 42px; max-width: 214px; }
 .omi-deck .deck-chapters button[aria-current=page] {
   color: #096ab8;
   font-weight: 500;
@@ -337,7 +335,7 @@
     --deck-note: 12px;
   }
   .omi-deck .deck-header { min-height: 58px; }
-  .omi-deck .deck-header select { font-size: 14px; }
+  .omi-deck .deck-chapters button { font-size: 14px; }
   .omi-deck .deck-controls > button { font-size: 14px; }
   .omi-deck .deck-progress { font-size: 12px; }
   .omi-deck :is(.deck-visual,.deck-film,.deck-workspace,.deck-app,.deck-closing) {

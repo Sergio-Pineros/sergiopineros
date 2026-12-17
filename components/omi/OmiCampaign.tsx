@@ -139,7 +139,6 @@ export default function OmiCampaign(){
   <header className="deck-header">
    <button className="deck-brand" onClick={()=>go(0)} aria-label="Start over"><img src="/omi/mark.svg" alt="Omi Health"/></button>
    <nav aria-label="Presentation chapters" className="deck-chapters">{[["Campaign","campaign"],["Website","website"],["iOS app","product"],["Library","library"]].map(([name,id])=><button key={id} aria-current={screen.chapter===name?"page":undefined} onClick={()=>go(screens.findIndex(s=>s.id===id))}>{name}</button>)}</nav>
-   <select aria-label="Jump to a screen" value={screen.id} onChange={e=>go(screens.findIndex(s=>s.id===e.target.value))}>{screens.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
   </header>
   <div className="deck-stage" id={screen.id} aria-label={screen.label} key={screen.id}>
    {screen.id === "top" && (
