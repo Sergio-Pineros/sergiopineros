@@ -68,7 +68,9 @@
   gap: 12px 32px;
 }
 .omi-deck .deck-channel-heading h1 { gap: 12px; }
-.omi-deck .deck-channel-heading h1 svg { width: .64em; height: .64em; }
+.omi-deck .deck-channel-heading h1 svg,
+.omi-deck .deck-channel-heading .omi-channel-logo { width: .66em; height: .66em; }
+.omi-channel-logo { display: block; flex: none; object-fit: contain; }
 
 .omi-deck .deck-cover {
   display: grid;
