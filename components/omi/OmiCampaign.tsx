@@ -6,14 +6,17 @@ import OmiExperience from "./OmiExperience";
 import OmiLoader from "./OmiLoader";
 import {InstagramIcon,LinkedInIcon} from "../SocialIcons";
 import campaign from "./campaign-assets.json";
-import {Play,Pause,X,Download,Check,Music2,Youtube,BookOpen,Mail,ChevronLeft,ChevronRight} from "lucide-react";
+import {Play,Pause,X,Download,Check,Music2,BookOpen,Mail,ChevronLeft,ChevronRight} from "lucide-react";
 
 const figma="https://www.figma.com/design/M0B4pWRou2pR5GUrTxWIFe/Untitled?node-id=";
 const groups=campaign.map(g=>({...g,assets:[...g.assets].sort((a,b)=>a.file.localeCompare(b.file))}));
 type Asset=typeof groups[number]["assets"][number];
 
 const channelNames=["Instagram","TikTok","YouTube","Substack","LinkedIn","Email"];
-const channelIcons=[InstagramIcon,Music2,Youtube,BookOpen,LinkedInIcon,Mail];
+function YouTubeIcon({size=24,strokeWidth=1.7}:{size?:number;strokeWidth?:number}){
+ return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>
+}
+const channelIcons=[InstagramIcon,Music2,YouTubeIcon,BookOpen,LinkedInIcon,Mail];
 type Album={label:string;assets:Asset[];layout?:"six"|"banner"|"two"|"four"|"three"};
 const album=(group:number,label:string,first:number,last:number,layout?:Album["layout"]):Album=>({label,assets:groups[group].assets.slice(first-1,last),layout});
 const channelAlbums:Album[][]=[
@@ -146,7 +149,7 @@ export default function OmiCampaign(){
    {screen.id==="product"&&<section className="deck-film"><div className="deck-heading"><h1>Charlie’s results are in. Now what?</h1><p>35-second walkthrough · fictional results</p></div><div className="deck-film-frame"><video controls playsInline preload="metadata" poster="/omi/walkthrough-poster.webp" onEnded={()=>{if(auto)go(index+1,false)}}><source src="/omi/walkthrough.mp4" type="video/mp4"/><track kind="captions" src="/omi/walkthrough.vtt" srcLang="en" label="English"/></video></div><button className="landing-cta" onClick={()=>go(index+1)}>Try the iOS app</button></section>}
    {screen.id==="ios"&&<section className="deck-app" onPointerDown={()=>setAuto(false)}><div className="deck-app-copy"><img className="app-icon" src="/omi/app-icon.webp" alt="Proposed iOS app icon"/><h1>Want to try it yourself?</h1><p>Follow the same journey, then explore Charlie’s weekly check-in.</p><ol><li>Open his new report.</li><li>Compare the readings and ask Omi.</li><li>Review the evidence and save a question for his vet.</li></ol><Link className="subtle-link" href="/omi/ios">Open the prototype on its own</Link></div><div className="interactive-stage"><OmiExperience/></div></section>}
    {screen.id==="library"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>A home for Omi’s educational videos.</h1></div><VideoLibrary/></section>}
-   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>I’d love to build this with Omi.</h1><p>I’m Sergio, a designer and engineer who enjoys making complex products feel human. I’d love to help Omi connect its science with the everyday experience of caring for a dog.</p><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><button onClick={()=>go(screens.findIndex(s=>s.id==="library"))} aria-label="Browse Omi’s video library"><Youtube size={21}/></button></div><small>Independent speculative design study. Not affiliated with Omi Health.</small></footer>}
+   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>I’d love to build this with Omi.</h1><p>I’m Sergio, a designer and engineer who enjoys making complex products feel human. I’d love to help Omi connect its science with the everyday experience of caring for a dog.</p><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><button onClick={()=>go(screens.findIndex(s=>s.id==="library"))} aria-label="Browse Omi’s video library"><YouTubeIcon size={21}/></button></div><small>Independent speculative design study. Not affiliated with Omi Health.</small></footer>}
   </div>
   <footer className="deck-controls" aria-label="Presentation controls">
    <button className="deck-prev" onClick={()=>advance(-1)} disabled={index===0}><ChevronLeft size={18}/> <span>Previous</span></button>
