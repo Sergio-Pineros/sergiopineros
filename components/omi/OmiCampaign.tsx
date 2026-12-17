@@ -60,19 +60,97 @@ function AssetModal({asset,close}:{asset:Asset;close:()=>void}){
  useEffect(()=>{dialog.current?.showModal()},[]);
  return <dialog ref={dialog} className="omi-dialog" onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}}><div className="asset-dialog-content"><button className="dialog-close" onClick={close} aria-label="Close preview"><X/></button><img src={assetURL(asset)} alt={asset.name}/><div><h3>{asset.name.split(" · ")[0]}</h3><p>{asset.w} × {asset.h} px</p><a href={assetURL(asset)} download>Download image <Download size={15}/></a><a href={figma+asset.id.replace(":","-")} target="_blank" rel="noreferrer">View in Figma</a></div></div></dialog>
 }
-function Landing(){
+type CampaignPopup = "membership" | "results";
+
+const popupCopy = {
+ membership: {
+  photo: "/omi/popup-membership.webp",
+  alt: "A golden retriever rests a paw in their human’s hand.",
+  title: "A little help, human?",
+  body: "Get a closer look at what Omi includes, from the first lab visit to the results you’ll talk through with your vet.",
+ },
+ results: {
+  photo: "/omi/popup-results.webp",
+  alt: "A scruffy terrier rests beside their human at home.",
+  title: "I can’t tell you how I feel.",
+  body: "See how Charlie’s lab results can help you spot what’s changed and bring better questions to his vet.",
+ },
+};
+
+function CampaignDialog({ variant, onClose, onPreviewResults }: {
+ variant: CampaignPopup;
+ onClose: () => void;
+ onPreviewResults: () => void;
+}) {
+ const dialog = useRef<HTMLDialogElement>(null);
+ const [submitted, setSubmitted] = useState(false);
+ const copy = popupCopy[variant];
+
+ useEffect(() => {
+  const element = dialog.current;
+  if (element && !element.open) element.showModal();
+ }, []);
+
+ return (
+  <dialog
+   ref={dialog}
+   className="campaign-popup"
+   aria-labelledby="campaign-popup-title"
+   onClose={onClose}
+   onClick={event => {
+    if (event.target === event.currentTarget) event.currentTarget.close();
+   }}
+  >
+   <div className="campaign-popup-panel">
+    <img className="campaign-popup-photo" src={copy.photo} alt={copy.alt}/>
+    <button
+     type="button"
+     className="campaign-popup-close"
+     onClick={() => dialog.current?.close()}
+     aria-label="Close campaign preview"
+    ><X size={22} aria-hidden="true"/></button>
+    <div className="campaign-popup-content">
+     <h2 id="campaign-popup-title">{copy.title}</h2>
+     <p>{copy.body}</p>
+     {variant === "results" ? (
+      <button type="button" className="landing-cta" onClick={onPreviewResults}>Open Charlie’s demo</button>
+     ) : submitted ? (
+      <div className="campaign-popup-confirmation" role="status">
+       <p>Thanks for lending a hand.</p>
+       <small>Preview complete. No email was sent.</small>
+      </div>
+     ) : (
+      <form className="campaign-popup-form" onSubmit={event => {
+       event.preventDefault();
+       setSubmitted(true);
+      }}>
+       <label htmlFor="campaign-preview-email">Email address</label>
+       <input id="campaign-preview-email" type="email" autoComplete="off" placeholder="you@example.com" required/>
+       <button type="submit" className="landing-cta">Send me the details</button>
+       <small>Prototype only. Your email stays on this page.</small>
+      </form>
+     )}
+    </div>
+   </div>
+  </dialog>
+ );
+}
+
+function Landing({ onPreviewResults }: { onPreviewResults: () => void }) {
+ const [popup, setPopup] = useState<CampaignPopup | null>(null);
  const [booking,setBooking]=useState(false),[step,setStep]=useState(0),[city,setCity]=useState("New York"),[slot,setSlot]=useState(""),[dog,setDog]=useState("");
  const choose=()=>{setStep(0);setBooking(true)};
  return <section className="deck-landing">
  <div className="landing-demo" tabIndex={0} aria-label="Interactive website preview">
   <div className="landing-top"><span>Available in New York and Los Angeles</span><span>Redesign concept</span></div>
   <header className="landing-nav"><img src="/omi/mark.svg" alt="Omi Health"/><nav><a href="#landing-how">How it works</a><a href="#landing-tests">What we test</a><a href="#landing-faq">Questions</a></nav><button onClick={choose}>Get started</button></header>
-  <div className="landing-hero"><div><h2>Give me a hand,<br/>human.</h2><p>You know your dog better than anyone. Omi helps you understand what they can’t tell you, with regular lab testing and clear results to discuss with their vet.</p><button className="landing-cta" onClick={choose}>Book a test</button><a href="#landing-how">See how it works</a><p className="landing-price">Example membership · $365/year</p></div><img src="/omi/landing-paw.webp" alt="A dog's paw held by its human outdoors"/></div>
-  <div className="landing-how" id="landing-how"><h3>Care that continues after the visit.</h3><div className="landing-steps"><figure><img src="/omi/landing-moment.webp" alt="A dog and owner outdoors"/><figcaption><h4>One visit near you.</h4><p>Arrange a sample collection at a partner location.</p></figcaption></figure><figure><img src="/omi/charlie-photo.webp" alt="Golden retriever Charlie at home"/><figcaption><h4>Results you can understand.</h4><p>Explore your dog’s lab report and bring questions to your veterinarian.</p></figcaption></figure><figure><img src="/omi/together.webp" alt="Owner holding a golden retriever"/><figcaption><h4>Keep caring, every day.</h4><p>Follow your vet’s guidance and compare future reports.</p></figcaption></figure></div></div>
+  <div className="landing-hero"><div><h2>Give me a hand,<br/>human.</h2><p>You know your dog better than anyone. Omi helps you understand what they can’t tell you, with regular lab testing and clear results to discuss with their vet.</p><button className="landing-cta" onClick={choose}>Book a test</button><a href="#landing-how">See how it works</a><p className="landing-price">Example membership · $365/year <button type="button" className="landing-popup-link" onClick={() => setPopup("membership")}>What’s included?</button></p></div><img src="/omi/landing-paw.webp" alt="A dog's paw held by its human outdoors"/></div>
+  <div className="landing-how" id="landing-how"><h3>Care that continues after the visit.</h3><div className="landing-steps"><figure><img src="/omi/landing-moment.webp" alt="A dog and owner outdoors"/><figcaption><h4>One visit near you.</h4><p>Arrange a sample collection at a partner location.</p></figcaption></figure><figure><img src="/omi/charlie-photo.webp" alt="Golden retriever Charlie at home"/><figcaption><h4>Results you can understand.</h4><p>Explore your dog’s lab report and bring questions to your veterinarian.</p><button type="button" className="landing-popup-link" onClick={() => setPopup("results")}>Preview the results</button></figcaption></figure><figure><img src="/omi/together.webp" alt="Owner holding a golden retriever"/><figcaption><h4>Keep caring, every day.</h4><p>Follow your vet’s guidance and compare future reports.</p></figcaption></figure></div></div>
   <div className="landing-tests" id="landing-tests"><div><h3>Know more about what’s happening inside.</h3><p>Explore categories of information from your dog’s lab results. Each result needs to be read in context by a veterinary professional.</p><button className="landing-cta" onClick={choose}>Find a location</button></div><div className="science-map"><img src="/omi/loader.webp" alt="Blue stippled illustration of a dog with its human"/><div className="science-nodes"><span>Bloodwork</span><span>Metabolism</span><span>Inflammation</span><span>Organ health</span></div></div></div>
   <div className="landing-faq" id="landing-faq"><h3>A few good questions.</h3>{[["Where can I book?","Omi currently serves New York and Los Angeles. This is a sample booking flow."],["What happens after the test?","You can review the lab results and discuss them with your veterinarian."],["Does Omi replace my veterinarian?","No. The proposed experience helps you understand and organize information for conversations with your vet."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
   <div className="landing-end"><h3>Here’s to more days together.</h3><button className="landing-cta" onClick={choose}>Get started</button></div></div>
   {booking&&<div role="presentation" className="booking-overlay"><div className="booking-modal" role="dialog" aria-modal="true" aria-label="Sample booking"><button className="dialog-close" onClick={()=>setBooking(false)} aria-label="Close"><X/></button><p className="omi-kicker">Sample booking · no payment or real appointment</p>{step===0?<><h3>Where do you live?</h3><div className="booking-options">{["New York","Los Angeles","Somewhere else"].map(c=><button key={c} aria-pressed={city===c} onClick={()=>{setCity(c);setSlot("")}}>{c}</button>)}</div><label>Dog’s name (optional)<input value={dog} onChange={e=>setDog(e.target.value)} placeholder="Charlie"/></label><button className="landing-cta" onClick={()=>setStep(1)}>Continue</button></>:step===1?<><h3>{city==="Somewhere else"?"Join the sample waitlist":"Choose a sample appointment."}</h3>{city!=="Somewhere else"&&<div className="booking-options">{["Monday · 10:30 AM","Wednesday · 2:00 PM","Friday · 11:30 AM"].map(s=><button key={s} aria-pressed={slot===s} onClick={()=>setSlot(s)}>{s}</button>)}</div>}<button className="landing-cta" disabled={!slot&&city!=="Somewhere else"} onClick={()=>setStep(2)}>Review selection</button><button className="phone-text" onClick={()=>setStep(0)}>Back</button></>:step===2?<><h3>{city==="Somewhere else"?"Waitlist preview":"Review your booking"}</h3><p>{dog||"Your dog"} · {city}</p>{slot&&<p>{slot}</p>}<p>Example annual membership · $365</p><p>This is a prototype. No appointment is booked, no payment is collected and no information is sent.</p><button className="landing-cta" onClick={()=>setStep(3)}>Confirm sample</button><button className="phone-text" onClick={()=>setStep(1)}>Back</button></>:<><Check size={32}/><h3>All set, human.</h3><p>You’ve completed the sample flow. For real appointments, visit Omi’s official site.</p><a href="https://omihealth.com/" target="_blank" rel="noreferrer">Visit Omi Health</a><button className="landing-cta" onClick={()=>setBooking(false)}>Return to the study</button></>}</div></div>}
+  {popup && <CampaignDialog variant={popup} onClose={() => setPopup(null)} onPreviewResults={onPreviewResults}/>}
  </section>
 }
 
@@ -155,7 +233,7 @@ export default function OmiCampaign(){
    )}
    {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1><p>Inspired by the everyday bond Omi’s community already celebrates.</p></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {channel>=0&&activeAlbum&&albums&&<section className="deck-visual"><div className="deck-heading deck-channel-heading"><h1>{channelLogo ? <BrandLogo name={channelLogo}/> : <Mail size={24} strokeWidth={1.7} aria-hidden="true"/>} {channelNames[channel]}</h1><AlbumTabs albums={albums} page={page} onChange={pickAlbum}/></div><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
-   {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>From the ad to booking a test.</h1><p>Explore the redesigned site and try the sample booking.</p></div><Landing/></section>}
+   {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>From the ad to booking a test.</h1><p>Explore the redesigned site and try the sample booking.</p></div><Landing onPreviewResults={() => go(screens.findIndex(screen => screen.id === "ios"))}/></section>}
    {screen.id === "ios" && (
     <section className="deck-app" aria-label="Interactive iOS app" onPointerDown={() => setAuto(false)}>
      <OmiExperience/>
