@@ -72,25 +72,18 @@
 .omi-deck .deck-channel-heading h1 { gap: 12px; }
 .omi-deck .deck-channel-heading h1 svg { width: .64em; height: .64em; }
 
-/* Cover: a two-column editorial spread. The existing illustration is the
-   visual, rather than a pale photo behind overlapping copy. */
 .omi-deck .deck-cover {
   display: grid;
-  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
-  grid-template-rows: minmax(0,1fr) auto;
-  align-items: center;
-  justify-items: stretch;
-  gap: 24px clamp(24px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  place-items: center;
+  gap: 24px;
   max-width: 1680px;
-  text-align: left;
+  text-align: center;
   padding: clamp(24px, 5dvh, 64px) var(--deck-pad) 24px;
+  overflow: auto;
 }
-.omi-deck .deck-cover-copy {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: 0;
-}
+.omi-deck .deck-cover-copy { padding: 0; }
 .omi-deck .deck-cover-copy > p {
   margin: 0 0 22px;
   font-size: clamp(18px, 1.5vw, 23px);
@@ -105,33 +98,12 @@
   line-height: .99;
   letter-spacing: -.052em;
   max-width: 12ch;
+  margin-inline: auto;
   text-wrap: balance;
 }
 .omi-deck .deck-cover .landing-cta { margin-top: 32px; }
-.deck-cover-visual {
-  min-width: 0;
-  min-height: 0;
-  align-self: stretch;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.omi-deck .deck-cover-art {
-  position: static;
-  transform: none;
-  width: 100%;
-  height: auto;
-  max-height: 100%;
-  object-fit: contain;
-  opacity: 1;
-  mix-blend-mode: multiply;
-  mask-image: none;
-  z-index: auto;
-}
 .omi-deck .deck-cover > small {
   position: static;
-  grid-column: 1 / -1;
   font-size: 13px;
   line-height: 1.45;
   color: var(--muted);
@@ -353,7 +325,6 @@
 @media (max-width: 900px) {
   .omi-deck { --deck-pad: 24px; --deck-title: clamp(34px,5.4vw,52px); }
   .omi-deck .deck-heading { flex-wrap: wrap; gap: 8px 24px; }
-  .omi-deck .deck-cover { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); }
   .omi-deck .deck-cover h1 { font-size: clamp(48px,8vw,78px); }
   .omi-deck .deck-channel-heading .deck-album-tabs { max-width: 100%; }
 }
@@ -374,18 +345,10 @@
   }
   .omi-deck .deck-heading { margin-bottom: 16px; gap: 8px; }
   .omi-deck .deck-heading > p { font-size: 16px; max-width: none; }
-  .omi-deck .deck-cover {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0,1fr) auto;
-    padding: 24px var(--deck-pad) 20px;
-    gap: 16px;
-    overflow: auto;
-    align-items: start;
-  }
+  .omi-deck .deck-cover { padding: 24px var(--deck-pad) 20px; gap: 16px; }
   .omi-deck .deck-cover h1 { font-size: clamp(48px,12vw,68px); max-width: 12ch; }
   .omi-deck .deck-cover-copy > p { font-size: 17px; margin-bottom: 14px; }
   .omi-deck .deck-cover .landing-cta { margin-top: 20px; }
-  .omi-deck .deck-cover-art { max-height: 100%; height: 100%; }
   .omi-deck .deck-cover > small { font-size: 12px; }
   .omi-deck .deck-album-tabs { gap: 4px 18px; margin-bottom: 14px; }
   .omi-deck .deck-album-tabs button { font-size: 14px; padding-inline: 2px; }
@@ -413,7 +376,7 @@
 @media (max-height: 610px) and (min-width: 621px) {
   .omi-deck { --deck-title: clamp(32px,3.4vw,48px); }
   .omi-deck :is(.deck-visual,.deck-workspace,.deck-film,.deck-app,.deck-closing) { padding-block: 16px; }
-  .omi-deck .deck-cover { padding-block: 16px; gap: 12px 32px; }
+  .omi-deck .deck-cover { padding-block: 16px; gap: 12px; }
   .omi-deck .deck-cover h1 { font-size: clamp(48px,6.5vw,80px); }
   .omi-deck .deck-cover-copy > p { margin-bottom: 12px; }
   .omi-deck .deck-cover .landing-cta { margin-top: 16px; }

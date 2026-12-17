@@ -142,7 +142,16 @@ export default function OmiCampaign(){
    <select aria-label="Jump to a screen" value={screen.id} onChange={e=>go(screens.findIndex(s=>s.id===e.target.value))}>{screens.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
   </header>
   <div className="deck-stage" id={screen.id} aria-label={screen.label} key={screen.id}>
-   {screen.id==="top"&&<section className="deck-cover"><div className="deck-cover-copy"><p>Welcome to the new Omi Health.<br/>Our next campaign?</p><h1>Give me a hand, human.</h1><button className="landing-cta" onClick={()=>go(1,false)}>Explore the campaign</button></div><div className="deck-cover-visual"><img src="/omi/loader.webp" alt="A golden retriever giving its paw to its human, illustrated in blue" className="deck-cover-art"/></div><small>Independent design study by Sergio Piñeros</small></section>}
+   {screen.id === "top" && (
+    <section className="deck-cover">
+     <div className="deck-cover-copy">
+      <p>Welcome to the new Omi Health.<br/>Our next campaign?</p>
+      <h1>Give me a hand, human.</h1>
+      <button className="landing-cta" onClick={() => go(1, false)}>Explore the campaign</button>
+     </div>
+     <small>Independent design study by Sergio Piñeros</small>
+    </section>
+   )}
    {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1><p>Inspired by the everyday bond Omi’s community already celebrates.</p></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {channel>=0&&activeAlbum&&albums&&<section className="deck-visual"><div className="deck-heading deck-channel-heading"><h1>{ChannelIcon&&<ChannelIcon size={32} strokeWidth={1.7}/>} {channelNames[channel]}</h1><AlbumTabs albums={albums} page={page} onChange={pickAlbum}/></div><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>From the ad to booking a test.</h1><p>Explore the redesigned site and try the sample booking.</p></div><Landing/></section>}

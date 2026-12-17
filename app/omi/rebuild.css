@@ -78,7 +78,6 @@
 .deck-heading>p{max-width:420px;font-size:clamp(13px,1.1vw,17px);color:var(--muted);line-height:1.4;text-align:right}
 .deck-channel-heading{align-items:center;flex-wrap:wrap}.deck-channel-heading h1{display:flex;align-items:center;gap:12px;white-space:nowrap}.deck-channel-heading h1 svg{color:var(--blue);width:.65em;height:.65em;flex:none}
 .deck-cover{isolation:isolate;position:relative;justify-content:center;align-items:center;max-width:none;text-align:center;padding:32px var(--deck-pad);overflow:hidden}
-.deck-cover-art{position:absolute;width:min(76%,1120px);max-height:75%;left:50%;bottom:-3%;transform:translateX(-50%);object-fit:contain;opacity:.22;mix-blend-mode:multiply;z-index:-1;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent 100%);pointer-events:none}
 .deck-cover-copy{width:min(100%,1100px);padding-bottom:35px}.omi-deck .deck-cover h1{font-size:clamp(28px,4.5vw,68px);font-weight:300;letter-spacing:-.05em}.deck-cover p{margin:clamp(20px,4dvh,38px) 0 12px;color:var(--muted);font-size:clamp(16px,1.8vw,24px)}
 .omi-deck .deck-cover h2{font-size:clamp(54px,8.4vw,120px);max-width:1050px;margin:auto;color:var(--blue);font-weight:300;line-height:.98;letter-spacing:-.065em}
 .deck-cover .landing-cta{margin-top:clamp(24px,4dvh,44px)}
@@ -157,7 +156,7 @@
  .omi-deck{--deck-pad:16px;--deck-gap:12px}
  .omi-deck .deck-header{min-height:56px;padding-block:8px}.deck-brand{width:60px}.deck-header .deck-chapters{display:none}.deck-header select{max-width:210px}
  .deck-cover,.deck-visual,.deck-workspace,.deck-film,.deck-app,.deck-closing{padding:14px var(--deck-pad);max-width:100%}
- .deck-cover-art{width:100%;max-height:65%;bottom:6%}.deck-cover-copy{padding-bottom:18px}.deck-cover h2{line-height:1.02!important}.deck-cover>small{bottom:16px}
+ .deck-cover-copy{padding-bottom:18px}.deck-cover h2{line-height:1.02!important}.deck-cover>small{bottom:16px}
  .deck-heading{align-items:flex-start;flex-direction:column;margin-bottom:12px;gap:7px}.deck-heading>p{text-align:left;font-size:13px}
  .deck-channel-heading{gap:9px}.deck-channel-heading .deck-album-tabs{max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
  .deck-album-tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;gap:4px;margin-bottom:9px}.deck-album-tabs button{font-size:12px;padding:6px 9px}
