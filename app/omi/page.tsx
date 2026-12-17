@@ -1,3 +1,4 @@
+import OmiLoader from "@/components/omi/OmiLoader";
 import Image from "next/image";
 import Link from "next/link";
 import CaseDemo from "@/components/omi/CaseDemo";
@@ -23,6 +24,7 @@ const timing = [
 
 export default function OmiPage() {
   return <main className="omi-study">
+    <OmiLoader />
     <header className="study-nav"><Link href="/">Sergio Piñeros</Link><nav aria-label="Case study"><a href="#journey">Journey</a><a href="#roadmap">Roadmap</a><a className="study-nav-cta" href="#demo">Try the demo</a></nav></header>
     <section className="study-hero">
       <div><p className="study-label">Independent product exploration · Omi Health</p><h1>Care beyond the annual test.</h1><p>When Charlie’s bloodwork comes back, his owner can see what changed and bring a specific question to the vet.</p><a className="action" href="#demo">Try Charlie’s report</a></div>

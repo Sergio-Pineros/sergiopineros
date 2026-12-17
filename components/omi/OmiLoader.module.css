@@ -1,0 +1,19 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #faf7ef;
+  animation: fallback 3s forwards;
+}
+.loader canvas {
+  width: min(96vw, 112svh, 1080px);
+  height: auto;
+}
+@keyframes fallback {
+  100% { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+}
