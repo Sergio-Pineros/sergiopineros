@@ -51,3 +51,10 @@
 .omi-rebuild .dcc-root .dcc-idle{background:#1c86d8 url('/omi/profile.webp') center/cover no-repeat}
 .omi-rebuild .campaign-strips [data-tile]>img{height:auto!important;object-fit:contain}
 .omi-rebuild .landing-hero .landing-price{font-size:12px!important;color:#61717a!important;margin:12px 0 0!important}
+/* Keep each square campaign asset intact within the two moving rows. */
+.omi-rebuild .campaign-strips{container-type:size;height:min(780px,calc(100svh - 72px));min-height:360px}
+.omi-rebuild .campaign-strips [data-row]{clip-path:none!important}
+.omi-rebuild .campaign-strips [data-track]{height:calc(50% - 12px)!important}
+.omi-rebuild .campaign-strips [data-tile]{width:calc(50cqh - 12px)!important;margin-right:16px!important;background-image:none!important}
+.omi-rebuild .campaign-strips [data-tile]>img{inset:0!important;width:100%!important;height:100%!important;max-width:100%;object-fit:contain!important;transform:none!important}
+@media(max-width:620px){.omi-rebuild .campaign-strips{height:min(76svh,600px);min-height:360px}.omi-rebuild .campaign-strips [data-tile]{margin-right:10px!important}}
