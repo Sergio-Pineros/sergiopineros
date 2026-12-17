@@ -17,17 +17,17 @@ function YouTubeIcon({size=24,strokeWidth=1.7}:{size?:number;strokeWidth?:number
  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>
 }
 const channelIcons=[InstagramIcon,Music2,YouTubeIcon,BookOpen,LinkedInIcon,Mail];
-type Album={label:string;assets:Asset[];layout?:"six"|"banner"|"two"|"four"|"three"};
+type Album={label:string;assets:Asset[];layout?:"six"|"banner"|"two"|"four"|"three"|"quad"};
 const album=(group:number,label:string,first:number,last:number,layout?:Album["layout"]):Album=>({label,assets:groups[group].assets.slice(first-1,last),layout});
 const channelAlbums:Album[][]=[
  [album(0,"Feed",1,3,"three"),album(0,"More feed posts",4,7,"four"),album(0,"Stories & ads",8,11,"four"),album(0,"Carousel",13,15,"three"),album(0,"Carousel continued",16,17,"two"),{label:"Profile & highlights",assets:[groups[0].assets[11],...groups[0].assets.slice(17)],layout:"six"}],
  [album(1,"Profile & covers",1,4,"four"),album(1,"Video scripts",5,7,"three")],
- [{label:"Channel & thumbnails",assets:[...groups[2].assets.slice(0,3),groups[2].assets[6]],layout:"four"},album(2,"Shorts",4,6,"three")],
- [album(3,"Editorial & newsletter",1,4,"four")],
+ [{label:"Channel & thumbnails",assets:[...groups[2].assets.slice(0,3),groups[2].assets[6]],layout:"quad"},album(2,"Shorts",4,6,"three")],
+ [album(3,"Editorial & newsletter",1,4,"quad")],
  [album(4,"Company banner & posts",1,4,"banner")],
  [album(5,"Campaign headers",1,3,"three"),album(5,"Lifecycle emails",4,6,"three")],
 ];
-const campaignAlbums=[album(6,"Six campaign concepts",1,6,"six"),album(6,"Display & retargeting",7,8,"two")];
+const campaignAlbums=[album(6,"Campaign concepts",1,3,"three"),album(6,"More concepts",4,6,"three"),album(6,"Display & retargeting",7,8,"two")];
 const screens=[
  {id:"top",label:"Welcome",chapter:"Campaign",duration:6500},
  {id:"campaign",label:"Campaign",chapter:"Campaign",duration:14000},
