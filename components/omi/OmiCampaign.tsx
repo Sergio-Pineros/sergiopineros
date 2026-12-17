@@ -1,6 +1,5 @@
 "use client";
 import {useState,useEffect,useRef,useCallback,type CSSProperties} from "react";
-import Link from "next/link";
 import DiscCascadeCarousel from "../ui/disc-cascade-carousel";
 import OmiExperience from "./OmiExperience";
 import OmiLoader from "./OmiLoader";
@@ -33,13 +32,16 @@ const screens=[
  {id:"campaign",label:"Campaign",chapter:"Campaign",duration:14000},
  ...channelNames.map((label,i)=>({id:"channel-"+i,label,chapter:"Campaign",duration:16000})),
  {id:"website",label:"Website",chapter:"Website",duration:0},
- {id:"product",label:"Product walkthrough",chapter:"iOS app",duration:0},
  {id:"ios",label:"Interactive iOS app",chapter:"iOS app",duration:0},
  {id:"library",label:"Video library",chapter:"Library",duration:0},
  {id:"closing",label:"Thank you",chapter:"",duration:0},
 ];
 const getAlbums=(id:string)=>id==="campaign"?campaignAlbums:id.startsWith("channel-")?channelAlbums[Number(id.slice(8))]:undefined;
-const screenIndex=(hash:string)=>hash==="#channel-6"?1:screens.findIndex(s=>"#"+s.id===hash);
+const screenIndex = (hash: string) => {
+ if (hash === "#channel-6") return 1;
+ const target = hash === "#product" ? "#ios" : hash;
+ return screens.findIndex(screen => "#" + screen.id === target);
+};
 function Gallery({album,onAsset}:{album:Album;onAsset:(a:Asset)=>void}){
  return <div className={"deck-gallery deck-gallery--"+(album.layout||"three")}>{album.assets.map(a=><button className="deck-tile" key={a.id} onClick={()=>onAsset(a)} aria-label={"Preview "+a.name}><span className="deck-asset-sheet" style={{"--asset-ratio":a.w/a.h} as CSSProperties}><span className="deck-tile-image"><img src={assetURL(a)} alt={a.name} width={a.w} height={a.h} decoding="async"/></span><span className="deck-tile-caption"><span>{a.name.split(" / ")[1].split(" · ")[0]}</span><small>{a.w} × {a.h}</small></span></span></button>)}</div>
 }
@@ -126,7 +128,7 @@ export default function OmiCampaign(){
   const key=(e:KeyboardEvent)=>{
    if(e.defaultPrevented||asset||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
    const el=e.target as HTMLElement|null;
-   if(el?.closest("button,a,input,select,textarea,video,iframe,summary,[contenteditable],.deck-library,.deck-landing,.interactive-stage"))return;
+   if(el?.closest("button,a,input,select,textarea,video,iframe,summary,[contenteditable],.deck-library,.deck-landing,.omi-phone-demo"))return;
    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();advance(e.key==="ArrowRight"?1:-1)}
   };
   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
@@ -138,7 +140,7 @@ export default function OmiCampaign(){
  return <main className="omi-rebuild omi-deck"><OmiLoader/>
   <header className="deck-header">
    <button className="deck-brand" onClick={()=>go(0)} aria-label="Start over"><img src="/omi/mark.svg" alt="Omi Health"/></button>
-   <nav aria-label="Presentation chapters" className="deck-chapters">{[["Campaign","campaign"],["Website","website"],["iOS app","product"],["Library","library"]].map(([name,id])=><button key={id} aria-current={screen.chapter===name?"page":undefined} onClick={()=>go(screens.findIndex(s=>s.id===id))}>{name}</button>)}</nav>
+   <nav aria-label="Presentation chapters" className="deck-chapters">{[["Campaign","campaign"],["Website","website"],["iOS app","ios"],["Library","library"]].map(([name,id])=><button key={id} aria-current={screen.chapter===name?"page":undefined} onClick={()=>go(screens.findIndex(s=>s.id===id))}>{name}</button>)}</nav>
   </header>
   <div className="deck-stage" id={screen.id} aria-label={screen.label} key={screen.id}>
    {screen.id === "top" && (
@@ -154,8 +156,11 @@ export default function OmiCampaign(){
    {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1><p>Inspired by the everyday bond Omi’s community already celebrates.</p></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {channel>=0&&activeAlbum&&albums&&<section className="deck-visual"><div className="deck-heading deck-channel-heading"><h1>{ChannelIcon&&<ChannelIcon size={32} strokeWidth={1.7}/>} {channelNames[channel]}</h1><AlbumTabs albums={albums} page={page} onChange={pickAlbum}/></div><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>From the ad to booking a test.</h1><p>Explore the redesigned site and try the sample booking.</p></div><Landing/></section>}
-   {screen.id==="product"&&<section className="deck-film"><div className="deck-heading"><h1>Charlie’s results are in. Now what?</h1><p>35-second walkthrough · fictional results</p></div><div className="deck-film-frame"><video controls playsInline preload="metadata" poster="/omi/walkthrough-poster.webp" onEnded={()=>{if(auto)go(index+1,false)}}><source src="/omi/walkthrough.mp4" type="video/mp4"/><track kind="captions" src="/omi/walkthrough.vtt" srcLang="en" label="English"/></video></div><button className="landing-cta" onClick={()=>go(index+1)}>Try the iOS app</button></section>}
-   {screen.id==="ios"&&<section className="deck-app" onPointerDown={()=>setAuto(false)}><div className="deck-app-copy"><img className="app-icon" src="/omi/app-icon.webp" alt="Proposed iOS app icon"/><h1>Want to try it yourself?</h1><p>Follow the same journey, then explore Charlie’s weekly check-in.</p><ol><li>Open his new report.</li><li>Compare the readings and ask Omi.</li><li>Review the evidence and save a question for his vet.</li></ol><Link className="subtle-link" href="/omi/ios">Open the prototype on its own</Link></div><div className="interactive-stage"><OmiExperience/></div></section>}
+   {screen.id === "ios" && (
+    <section className="deck-app" aria-label="Interactive iOS app" onPointerDown={() => setAuto(false)}>
+     <OmiExperience/>
+    </section>
+   )}
    {screen.id==="library"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>A home for Omi’s educational videos.</h1></div><VideoLibrary/></section>}
    {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>I’d love to build this with Omi.</h1><p>I’m Sergio, a designer and engineer who enjoys making complex products feel human. I’d love to help Omi connect its science with the everyday experience of caring for a dog.</p><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><button onClick={()=>go(screens.findIndex(s=>s.id==="library"))} aria-label="Browse Omi’s video library"><YouTubeIcon size={21}/></button></div><small>Independent speculative design study. Not affiliated with Omi Health.</small></footer>}
   </div>

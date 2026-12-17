@@ -39,7 +39,7 @@
 .omi-deck .deck-next:hover,
 .omi-deck .landing-cta:hover,
 .omi-deck .landing-nav button:hover { background: #085a9c; }
-.omi-deck :is(.deck-visual,.deck-film,.deck-workspace,.deck-app,.deck-closing) {
+.omi-deck :is(.deck-visual,.deck-workspace,.deck-app,.deck-closing) {
   padding-block: clamp(24px, 3.5dvh, 48px);
   max-width: 1680px;
 }
@@ -241,27 +241,6 @@
   letter-spacing: -.04em;
 }
 
-/* The film and the live app share the same title/body hierarchy. */
-.omi-deck .deck-app-copy {
-  max-width: 490px;
-  gap: 18px;
-}
-.omi-deck .deck-app-copy .app-icon { width: clamp(64px,6.5vw,94px); }
-.omi-deck .deck-app-copy h1 {
-  font-size: clamp(40px,4.8vw,76px);
-  font-weight: 300;
-  line-height: 1.04;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-.omi-deck .deck-app-copy p,
-.omi-deck .deck-app-copy ol {
-  font-size: var(--deck-body);
-  line-height: 1.5;
-  letter-spacing: -.005em;
-}
-.omi-deck .deck-app-copy ol { margin: 2px 0; }
-.omi-deck .deck-app-copy .subtle-link,
 .omi-deck .deck-credit-links { font-size: 15px; }
 .omi-rebuild .omi-phone-demo :is(.phone-scroll p,.phone-row) {
   font-size: 15px;
@@ -285,8 +264,6 @@
 .omi-rebuild .omi-phone-demo .phone-tabs small { font-size: 11px; }
 .omi-rebuild .omi-phone-demo .marker-tabs button,
 .omi-rebuild .omi-phone-demo .checkin-field button { font-size: 13px; min-height: 44px; }
-.omi-rebuild .omi-phone-demo .demo-controls label,
-.omi-rebuild .omi-phone-demo .demo-footnote { font-size: 12px; line-height: 1.4; }
 .omi-deck .deck-library .video-selection h3 {
   font-size: clamp(20px,2.4vw,32px);
   line-height: 1.18;
@@ -338,7 +315,7 @@
   .omi-deck .deck-chapters button { font-size: 14px; }
   .omi-deck .deck-controls > button { font-size: 14px; }
   .omi-deck .deck-progress { font-size: 12px; }
-  .omi-deck :is(.deck-visual,.deck-film,.deck-workspace,.deck-app,.deck-closing) {
+  .omi-deck :is(.deck-visual,.deck-workspace,.deck-app,.deck-closing) {
     padding-block: 20px;
   }
   .omi-deck .deck-heading { margin-bottom: 16px; gap: 8px; }
@@ -365,17 +342,172 @@
   .omi-deck .deck-landing .landing-hero h2 { font-size: 46px; }
   .omi-deck .deck-landing .landing-hero > div > p:not(.landing-price) { font-size: 16px; }
   .omi-deck .deck-landing .landing-top { font-size: 11px; }
-  .omi-deck .deck-app-copy { gap: 12px; }
-  .omi-deck .deck-app-copy h1 { font-size: 40px; }
   .omi-deck .deck-closing { gap: 18px; }
   .omi-deck .deck-closing h1 { font-size: clamp(46px,11vw,68px); }
   .omi-deck .deck-closing > p { font-size: 17px; }
 }
 @media (max-height: 610px) and (min-width: 621px) {
   .omi-deck { --deck-title: clamp(32px,3.4vw,48px); }
-  .omi-deck :is(.deck-visual,.deck-workspace,.deck-film,.deck-app,.deck-closing) { padding-block: 16px; }
+  .omi-deck :is(.deck-visual,.deck-workspace,.deck-app,.deck-closing) { padding-block: 16px; }
   .omi-deck .deck-cover { padding-block: 16px; gap: 12px; }
   .omi-deck .deck-cover h1 { font-size: clamp(48px,6.5vw,80px); }
   .omi-deck .deck-cover-copy > p { margin-bottom: 12px; }
   .omi-deck .deck-cover .landing-cta { margin-top: 16px; }
+}
+
+/* Keep the live viewport in the same proportions as the device enclosure. */
+.omi-deck .deck-app {
+  overflow: auto;
+  padding-block: clamp(18px, 3dvh, 36px);
+  background: radial-gradient(ellipse at 50% 44%, #e6edf0 0%, transparent 64%);
+}
+.deck-app .omi-phone-demo {
+  flex: none;
+  width: min(100%, clamp(292px, calc((100dvh - 190px) * .49), 380px));
+  margin: auto;
+}
+.standalone-demo .omi-phone-demo { width: min(100%, 380px); }
+
+.omi-device {
+  --device-radius: clamp(35px, 5vw, 50px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 0.49;
+  border-radius: var(--device-radius);
+  background: linear-gradient(125deg, #db9ca7 0%, #7b3448 12%, #3d1425 38%, #a65467 78%, #4d1b2b 100%);
+  box-shadow: 0 1px 0 #f2bdc7, 2px 3px 0 #874055, 5px 6px 0 #4a1a2e, 7px 8px 0 #2d101d,
+    10px 23px 27px #30142136, 16px 44px 65px -28px #30142166;
+  transform: perspective(1350px) rotateY(-8deg);
+}
+.omi-device::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  border: 1px solid #ffd7de66;
+  pointer-events: none;
+}
+.omi-device-buttons {
+  position: absolute;
+  top: 28%;
+  right: -5px;
+  width: 4px;
+  height: 9%;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, #4c1d2e, #c17a8a 42%, #68273e);
+  box-shadow: -1px 0 0 #32121f;
+  pointer-events: none;
+}
+.omi-device .omi-phone {
+  position: absolute;
+  inset: 6px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border: 3px solid #22161d;
+  border-radius: calc(var(--device-radius) - 5px);
+  background: #faf7ee;
+}
+.omi-device .phone-island {
+  width: 27%;
+  background: radial-gradient(circle at 83% 50%, #293248 0 3%, transparent 5%), #141217;
+}
+.omi-device .phone-head {
+  padding: 2px 15px 0;
+  border: 0;
+}
+.omi-device .phone-head img { width: 48px; }
+.omi-device .phone-scroll { padding: 10px 15px 15px; }
+.omi-device .phone-tabs {
+  margin: 0 8px;
+  padding-inline: 0;
+}
+
+.phone-profile {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  text-align: center;
+}
+.omi-rebuild .omi-phone-demo .phone-profile h2 {
+  margin: 0;
+  color: #1373b7;
+  font-size: 31px;
+}
+.phone-portrait {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d6e4e9;
+  background: radial-gradient(circle, #f9faf6 61%, #d8e9f1 62% 66%, #f9faf6 67%);
+}
+.phone-portrait img {
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.phone-summary { display: grid; gap: 8px; margin-bottom: 12px; }
+.phone-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+.omi-rebuild .omi-phone-demo .phone-summary-head h3 {
+  margin: 0;
+  color: #1373b7;
+  font-size: 18px;
+  font-weight: 500;
+}
+.omi-rebuild .phone-summary-card {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e1e5dc;
+  border-radius: 12px;
+  background: #fffdf7;
+  text-align: left;
+}
+.omi-rebuild .phone-summary-card:hover { background: #f2f7f8; }
+.phone-summary-label { color: #405f71; font-size: 13px; font-weight: 500; }
+.phone-summary-value { font-size: 25px; line-height: 1.12; letter-spacing: -.04em; }
+.phone-summary-value span { color: #4d626b; font-size: 14px; letter-spacing: 0; }
+.phone-summary-rule {
+  height: 3px;
+  margin-block: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #347eae 0 32%, #dbe9ee 32% 34%, #77b0c5 34% 66%, #dbe9ee 66% 68%, #a4c9d5 68%);
+}
+.phone-summary-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  color: #235d82;
+  font-size: 13px;
+}
+.phone-scenarios { border-top: 1px solid #dcded9; }
+.phone-scenarios summary { cursor: pointer; padding: 12px 0; }
+.phone-scenarios > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.phone-scenarios button {
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1px solid #c3d1d9;
+  border-radius: 8px;
+  background: #fffdf7;
+}
+.phone-scenarios button[aria-pressed=true] { background: #d9ecfb; }
+
+@media (max-width: 620px) {
+  .deck-app .omi-phone-demo { width: min(100%, 350px); }
+  .omi-device { transform: perspective(1350px) rotateY(-3deg); }
 }
