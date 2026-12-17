@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./omi.css";
 import "./rebuild.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
   title: "Omi Health · A design study by Sergio Piñeros",

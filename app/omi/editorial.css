@@ -1,0 +1,420 @@
+/* Editorial system for the Omi presentation. Scoped to the study/prototype. */
+.omi-deck {
+  --deck-pad: clamp(24px, 4vw, 72px);
+  --deck-gap: clamp(16px, 2vw, 32px);
+  --deck-display: clamp(52px, 6.8vw, 112px);
+  --deck-title: clamp(36px, 4vw, 64px);
+  --deck-body: clamp(16px, 1.22vw, 19px);
+  --deck-caption: 14px;
+  --deck-note: 12px;
+  --deck-action: #096ab8;
+  --muted: #54646c;
+}
+.omi-deck .deck-header,
+.omi-deck .deck-controls {
+  border-color: #dedfd7;
+}
+.omi-deck .deck-header { min-height: 68px; }
+.omi-deck .deck-chapters button,
+.omi-deck .deck-header select,
+.omi-deck .deck-controls > button {
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.omi-deck .deck-chapters button { min-height: 44px; font-weight: 400; }
+.omi-deck .deck-header select { min-height: 42px; max-width: 214px; }
+.omi-deck .deck-chapters button[aria-current=page] {
+  color: #096ab8;
+  font-weight: 500;
+}
+.omi-deck .deck-progress { font-size: 13px; letter-spacing: 0; }
+.omi-deck .deck-next,
+.omi-deck .landing-cta,
+.omi-deck .landing-nav button {
+  background: var(--deck-action);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.omi-deck .deck-next:hover,
+.omi-deck .landing-cta:hover,
+.omi-deck .landing-nav button:hover { background: #085a9c; }
+.omi-deck :is(.deck-visual,.deck-film,.deck-workspace,.deck-app,.deck-closing) {
+  padding-block: clamp(24px, 3.5dvh, 48px);
+  max-width: 1680px;
+}
+.omi-deck .deck-heading {
+  gap: 20px 32px;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+.omi-deck .deck-heading h1 {
+  font-size: var(--deck-title);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+}
+.omi-deck .deck-heading > p {
+  font-size: var(--deck-body);
+  line-height: 1.48;
+  letter-spacing: -.01em;
+  max-width: 35ch;
+  color: var(--muted);
+  text-align: left;
+}
+.omi-deck .deck-channel-heading {
+  align-items: center;
+  gap: 12px 32px;
+}
+.omi-deck .deck-channel-heading h1 { gap: 12px; }
+.omi-deck .deck-channel-heading h1 svg { width: .64em; height: .64em; }
+
+/* Cover: a two-column editorial spread. The existing illustration is the
+   visual, rather than a pale photo behind overlapping copy. */
+.omi-deck .deck-cover {
+  display: grid;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+  justify-items: stretch;
+  gap: 24px clamp(24px, 4vw, 64px);
+  max-width: 1680px;
+  text-align: left;
+  padding: clamp(24px, 5dvh, 64px) var(--deck-pad) 24px;
+}
+.omi-deck .deck-cover-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+}
+.omi-deck .deck-cover-copy > p {
+  margin: 0 0 22px;
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.45;
+  color: var(--muted);
+  letter-spacing: -.01em;
+}
+.omi-deck .deck-cover h1 {
+  font-size: var(--deck-display);
+  font-weight: 300;
+  color: var(--blue);
+  line-height: .99;
+  letter-spacing: -.052em;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.omi-deck .deck-cover .landing-cta { margin-top: 32px; }
+.deck-cover-visual {
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.omi-deck .deck-cover-art {
+  position: static;
+  transform: none;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  mix-blend-mode: multiply;
+  mask-image: none;
+  z-index: auto;
+}
+.omi-deck .deck-cover > small {
+  position: static;
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Standard gallery treatment: aligned to the real image bounds. Captions
+   travel with the image instead of floating at the bottom of the viewport. */
+.omi-deck .deck-album-tabs {
+  gap: 4px 20px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #dedfd7;
+}
+.omi-deck .deck-channel-heading .deck-album-tabs { margin: 0; border-bottom: 0; }
+.omi-deck .deck-album-tabs button {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 0;
+  font-size: 14px;
+  letter-spacing: -.005em;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.omi-deck .deck-album-tabs button[aria-pressed=true] {
+  background: transparent;
+  color: #075fa7;
+  border-bottom-color: #096ab8;
+  font-weight: 500;
+}
+.omi-deck .deck-gallery { gap: var(--deck-gap); }
+.omi-deck .deck-tile {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.omi-deck .deck-asset-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(100cqw, max(1px, calc((100cqh - 52px) * var(--asset-ratio))));
+  min-width: 0;
+  gap: 10px;
+}
+.omi-deck .deck-tile-image {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--asset-ratio);
+  flex: none;
+  overflow: hidden;
+}
+.omi-deck .deck-tile-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.omi-deck .deck-tile-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  text-align: left;
+  gap: 3px 12px;
+  line-height: 1.3;
+  font-size: var(--deck-caption);
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+.omi-deck .deck-tile-caption > span { font-weight: 500; }
+.omi-deck .deck-tile-caption small {
+  font-size: var(--deck-note);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.omi-deck .asset-dialog-content h3 {
+  font-size: 24px;
+  line-height: 1.16;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+.omi-deck .asset-dialog-content p,
+.omi-deck .asset-dialog-content a { font-size: 15px; line-height: 1.5; }
+
+/* Editorial scale inside the redesigned site. Preserve its interactive flow. */
+.omi-deck .deck-landing .landing-demo { border-radius: 8px; }
+.omi-deck .deck-landing .landing-top {
+  font-size: 13px;
+  line-height: 1.4;
+  background: #096ab8;
+}
+.omi-deck .deck-landing .landing-nav nav { font-size: 15px; }
+.omi-deck .deck-landing .landing-hero > div { padding: clamp(24px,4vw,64px); }
+.omi-deck .deck-landing .landing-hero h2 {
+  font-size: clamp(42px,5.5vw,84px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -.052em;
+  margin: 0 0 22px;
+}
+.omi-deck .deck-landing .landing-hero > div > p:not(.landing-price) {
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: -.008em;
+  max-width: 43ch;
+}
+.omi-deck .deck-landing :is(.landing-how,.landing-tests,.landing-faq,.landing-end) {
+  padding: clamp(28px,4.8vw,72px);
+}
+.omi-deck .deck-landing :is(.landing-how,.landing-tests,.landing-faq,.landing-end) h3 {
+  font-size: clamp(32px,3.7vw,58px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.omi-deck .deck-landing .landing-steps h4 {
+  font-size: clamp(22px,2.2vw,32px);
+  line-height: 1.16;
+  letter-spacing: -.03em;
+  font-weight: 400;
+}
+.omi-deck .deck-landing :is(.landing-steps,.landing-tests,.landing-faq) p {
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.omi-deck .deck-landing .science-nodes { font-size: 13px; }
+.omi-deck .booking-modal h3 {
+  font-size: clamp(27px,3vw,36px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+/* The film and the live app share the same title/body hierarchy. */
+.omi-deck .deck-app-copy {
+  max-width: 490px;
+  gap: 18px;
+}
+.omi-deck .deck-app-copy .app-icon { width: clamp(64px,6.5vw,94px); }
+.omi-deck .deck-app-copy h1 {
+  font-size: clamp(40px,4.8vw,76px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.omi-deck .deck-app-copy p,
+.omi-deck .deck-app-copy ol {
+  font-size: var(--deck-body);
+  line-height: 1.5;
+  letter-spacing: -.005em;
+}
+.omi-deck .deck-app-copy ol { margin: 2px 0; }
+.omi-deck .deck-app-copy .subtle-link,
+.omi-deck .deck-credit-links { font-size: 15px; }
+.omi-rebuild .omi-phone-demo :is(.phone-scroll p,.phone-row) {
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.omi-rebuild .omi-phone-demo .phone-scroll h2 {
+  font-size: 29px;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  font-weight: 400;
+}
+.omi-rebuild .omi-phone-demo .phone-scroll h3 {
+  font-size: 23px;
+  letter-spacing: -.03em;
+  line-height: 1.13;
+}
+.omi-rebuild .omi-phone-demo .phone-scroll small { font-size: 12px; line-height: 1.3; }
+.omi-rebuild .omi-phone-demo .result-number { font-weight: 300; line-height: 1.13; }
+.omi-rebuild .omi-phone-demo .phone-primary { font-size: 15px; }
+.omi-rebuild .omi-phone-demo .phone-tabs small { font-size: 11px; }
+.omi-rebuild .omi-phone-demo .marker-tabs button,
+.omi-rebuild .omi-phone-demo .checkin-field button { font-size: 13px; min-height: 44px; }
+.omi-rebuild .omi-phone-demo .demo-controls label,
+.omi-rebuild .omi-phone-demo .demo-footnote { font-size: 12px; line-height: 1.4; }
+.omi-deck .deck-library .video-selection h3 {
+  font-size: clamp(20px,2.4vw,32px);
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -.033em;
+  text-wrap: pretty;
+}
+.omi-deck .deck-library :is(.video-selection p,.video-index label,.video-index a) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Closing page: one clear title and a readable, unbroken paragraph. */
+.omi-deck .deck-closing { gap: 24px; max-width: 1060px; }
+.omi-deck .deck-closing > img { width: 88px; margin: 0; }
+.omi-deck .deck-closing h1 {
+  max-width: 16ch;
+  font-size: clamp(48px,6.5vw,100px);
+  font-weight: 300;
+  letter-spacing: -.052em;
+  line-height: .99;
+  text-wrap: balance;
+}
+.omi-deck .deck-closing > p {
+  max-width: 44ch;
+  font-size: clamp(18px,1.7vw,24px);
+  line-height: 1.5;
+  letter-spacing: -.008em;
+}
+.omi-deck .deck-closing > small { font-size: 13px; line-height: 1.4; }
+
+/* Smaller viewports preserve readable type and native aspect ratios; large
+   collections scroll within their chapter instead of shrinking indefinitely. */
+@media (max-width: 900px) {
+  .omi-deck { --deck-pad: 24px; --deck-title: clamp(34px,5.4vw,52px); }
+  .omi-deck .deck-heading { flex-wrap: wrap; gap: 8px 24px; }
+  .omi-deck .deck-cover { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); }
+  .omi-deck .deck-cover h1 { font-size: clamp(48px,8vw,78px); }
+  .omi-deck .deck-channel-heading .deck-album-tabs { max-width: 100%; }
+}
+@media (max-width: 620px) {
+  .omi-deck {
+    --deck-pad: 18px;
+    --deck-gap: 16px;
+    --deck-title: clamp(33px,8vw,44px);
+    --deck-caption: 13px;
+    --deck-note: 12px;
+  }
+  .omi-deck .deck-header { min-height: 58px; }
+  .omi-deck .deck-header select { font-size: 14px; }
+  .omi-deck .deck-controls > button { font-size: 14px; }
+  .omi-deck .deck-progress { font-size: 12px; }
+  .omi-deck :is(.deck-visual,.deck-film,.deck-workspace,.deck-app,.deck-closing) {
+    padding-block: 20px;
+  }
+  .omi-deck .deck-heading { margin-bottom: 16px; gap: 8px; }
+  .omi-deck .deck-heading > p { font-size: 16px; max-width: none; }
+  .omi-deck .deck-cover {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    padding: 24px var(--deck-pad) 20px;
+    gap: 16px;
+    overflow: auto;
+    align-items: start;
+  }
+  .omi-deck .deck-cover h1 { font-size: clamp(48px,12vw,68px); max-width: 12ch; }
+  .omi-deck .deck-cover-copy > p { font-size: 17px; margin-bottom: 14px; }
+  .omi-deck .deck-cover .landing-cta { margin-top: 20px; }
+  .omi-deck .deck-cover-art { max-height: 100%; height: 100%; }
+  .omi-deck .deck-cover > small { font-size: 12px; }
+  .omi-deck .deck-album-tabs { gap: 4px 18px; margin-bottom: 14px; }
+  .omi-deck .deck-album-tabs button { font-size: 14px; padding-inline: 2px; }
+  .omi-deck .deck-gallery {
+    grid-auto-rows: auto;
+    grid-template-rows: none;
+    align-items: start;
+    align-content: start;
+    overflow: auto;
+    padding: 2px 2px 12px;
+  }
+  .omi-deck .deck-tile { container-type: normal; align-self: start; }
+  .omi-deck .deck-asset-sheet { width: 100%; max-width: min(100%,360px); gap: 8px; }
+  .omi-deck .deck-tile-caption { justify-content: flex-start; }
+  .omi-deck .deck-gallery--banner .deck-tile:first-child .deck-asset-sheet { max-width: 100%; }
+  .omi-deck .deck-landing .landing-hero h2 { font-size: 46px; }
+  .omi-deck .deck-landing .landing-hero > div > p:not(.landing-price) { font-size: 16px; }
+  .omi-deck .deck-landing .landing-top { font-size: 11px; }
+  .omi-deck .deck-app-copy { gap: 12px; }
+  .omi-deck .deck-app-copy h1 { font-size: 40px; }
+  .omi-deck .deck-closing { gap: 18px; }
+  .omi-deck .deck-closing h1 { font-size: clamp(46px,11vw,68px); }
+  .omi-deck .deck-closing > p { font-size: 17px; }
+}
+@media (max-height: 610px) and (min-width: 621px) {
+  .omi-deck { --deck-title: clamp(32px,3.4vw,48px); }
+  .omi-deck :is(.deck-visual,.deck-workspace,.deck-film,.deck-app,.deck-closing) { padding-block: 16px; }
+  .omi-deck .deck-cover { padding-block: 16px; gap: 12px 32px; }
+  .omi-deck .deck-cover h1 { font-size: clamp(48px,6.5vw,80px); }
+  .omi-deck .deck-cover-copy > p { margin-bottom: 12px; }
+  .omi-deck .deck-cover .landing-cta { margin-top: 16px; }
+}
