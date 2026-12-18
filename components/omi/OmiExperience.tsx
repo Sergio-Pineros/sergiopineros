@@ -6,6 +6,7 @@ import {
   ChartNoAxesCombined,
   CalendarHeart,
   Settings,
+  Check,
   Plus,
   Minus,
   ChevronLeft,
@@ -20,6 +21,8 @@ import {
 import { Segments, ReportTimeline, PlayRuler } from "./OmiControls";
 import "./OmiExperience.css";
 
+// Illustrative canine intervals for the sample report, not Omi thresholds.
+// https://www.vet.cornell.edu/animal-health-diagnostic-center/laboratories/clinical-pathology/reference-intervals/chemistry-cobas
 const markers = [
   {
     name: "CRP",
@@ -27,7 +30,10 @@ const markers = [
     unit: "mg/L",
     prior: 6.2,
     current: 4.1,
-    desc: "CRP is a blood marker associated with inflammation.",
+    range: [0, 12],
+    desc: "CRP rises with inflammation. It can’t tell us where it started.",
+    why: "His energy at play gives his vet context that a lab result alone can’t provide.",
+    task: "play",
   },
   {
     name: "ALT",
@@ -35,7 +41,10 @@ const markers = [
     unit: "U/L",
     prior: 42,
     current: 38,
-    desc: "ALT is an enzyme measured in a blood test that can provide information about the liver.",
+    range: [17, 95],
+    desc: "ALT is an enzyme that can rise when liver cells are injured.",
+    why: "His vet can review ALT alongside his other liver tests, meals and supplements.",
+    task: "meal",
   },
   {
     name: "Creatinine",
@@ -43,9 +52,25 @@ const markers = [
     unit: "mg/dL",
     prior: 1.1,
     current: 1.0,
-    desc: "Creatinine is one of the markers a vet may consider when assessing kidney function.",
+    range: [0.6, 1.4],
+    desc: "Creatinine helps his vet assess how well his kidneys filter waste.",
+    why: "His vet can compare this result with his urine tests and any changes in drinking.",
+    task: "water",
   },
-];
+] as const;
+type Task = (typeof markers)[number]["task"];
+type DailyLog = { date: string; meal?: string; water?: string };
+const tasks = {
+  play: {
+    title: "Play at his pace",
+    help: "Let Charlie set the pace. Log his minutes and note any change in energy.",
+  },
+  meal: { title: "Serve his usual meal", help: "How much did Charlie eat compared with a usual day?" },
+  water: {
+    title: "Refill his water bowl",
+    help: "How much did Charlie drink compared with a usual day?",
+  },
+};
 const prompts = ["Appetite", "Activity and play", "Sleep", "Behavior"];
 const options = ["Less", "Same", "More"];
 const week = 7 * 24 * 60 * 60 * 1000;
@@ -55,6 +80,7 @@ type View =
   | "Ask Omi"
   | "Evidence"
   | "Vet"
+  | "Plan"
   | "Care"
   | "Check-in"
   | "Library"
@@ -64,6 +90,7 @@ const scenarios = ["Ready", "First report", "Partial", "Loading", "Offline", "Ve
 type Scenario = (typeof scenarios)[number];
 type Saved = { marker: number; baseline: boolean; question: string };
 type Journal = {
+  log?: DailyLog;
   play?: { date: string; minutes: number };
   answers: Record<string, string>;
   note: string;
@@ -85,7 +112,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
   const [view, setView] = useState<View>(initialView),
     [marker, setMarker] = useState(0),
     [year, setYear] = useState(2026),
-    [expanded, setExpanded] = useState(false),
+    [activeTask, setActiveTask] = useState<Task | null>(null),
     [scenario, setScenario] = useState<Scenario>("Ready"),
     [asked, setAsked] = useState(false),
     [journal, setJournal] = useState<Journal>(initial),
@@ -95,16 +122,19 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
     [note, setNote] = useState(""),
     [article, setArticle] = useState<number | null>(null);
   const body = useRef<HTMLDivElement>(null);
-  const explanation = useRef<HTMLParagraphElement>(null);
+  const detail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const pane = body.current,
-      text = explanation.current;
-    if (expanded && view === "Results" && pane && text)
+      row = detail.current;
+    if (!pane || !row || view !== "Plan" || !activeTask) return;
+    const bottom = row.offsetTop + row.offsetHeight;
+    const available = pane.clientHeight - pane.clientWidth * 0.31;
+    if (bottom > pane.scrollTop + available)
       pane.scrollTo({
-        top: pane.scrollHeight,
+        top: bottom - available,
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
-  }, [expanded, view]);
+  }, [view, activeTask]);
   useEffect(() => {
     try {
       const saved = localStorage.getItem("omi-v5-journal");
@@ -125,7 +155,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
       } catch {}
   }, [ready, journal]);
   function go(v: View) {
-    setExpanded(false);
+    setActiveTask(null);
     setView(v);
     body.current?.scrollTo({ top: 0 });
   }
@@ -146,14 +176,84 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
   const delta = +(m.prior - m.current).toFixed(1);
   const question = baseline
     ? "What should we watch for before Charlie’s next test?"
-    : `How does the change in Charlie’s ${m.name} fit with his other results?`;
+    : m.task === "meal"
+      ? "Should we review Charlie’s food and supplements together with his ALT results?"
+      : m.task === "water"
+        ? "How does Charlie’s creatinine compare with his urine tests and drinking habits?"
+        : "How does Charlie’s change in CRP fit with his energy levels and other results?";
   const today = new Date(now).toDateString();
+  const log: DailyLog = journal.log?.date === today ? journal.log : { date: today };
+  const minutes = journal.play?.date === today ? journal.play.minutes : undefined;
+  const logPlay = (value: number) =>
+    setJournal((j) => ({ ...j, play: { date: today, minutes: value } }));
+  const recorded = {
+    play: minutes === undefined ? undefined : `${minutes} min`,
+    meal: log.meal,
+    water: log.water,
+  };
+  function describeToday() {
+    if (m.task === "play")
+      return minutes === undefined ? null : `You logged ${minutes} min of play today.`;
+    const amount = log[m.task];
+    if (!amount) return null;
+    const amountText = amount === "Same" ? "as much as" : amount.toLowerCase() + " than";
+    return `You said Charlie ${m.task === "meal" ? "ate" : "drank"} ${amountText} usual today.`;
+  }
+  const plan = [m, ...markers.filter((item) => item.task !== m.task)];
+  const completed = plan.filter((item) => recorded[item.task] !== undefined).length;
+  const reading = year === 2025 ? m.prior : m.current;
+  const rangeStatus = reading < m.range[0] ? "Below" : reading > m.range[1] ? "Above" : "Within";
+  const range = `${m.range[0]}–${m.range[1]} ${m.unit}`;
+  const planLink = (
+    <button className="app-row plan-link" onClick={() => go("Plan")}>
+      <svg viewBox="0 0 36 36" className="plan-mini" aria-hidden="true">
+        <circle
+          cx="18"
+          cy="18"
+          r="15"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          opacity=".16"
+        />
+        <circle
+          cx="18"
+          cy="18"
+          r="15"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          pathLength="3"
+          strokeDasharray={`${completed} 3`}
+          transform="rotate(-90 18 18)"
+        />
+        <path
+          d="M11 18l5 5 9-10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span>Charlie’s daily plan</span>
+      <small>{completed}/3</small>
+      <ChevronRight />
+    </button>
+  );
   const remaining = journal.last ? Math.max(0, journal.last + week - now) : 0;
   const day = Math.floor(remaining / 86400000),
     hour = Math.floor(remaining / 3600000) % 24,
     min = Math.floor(remaining / 60000) % 60,
     sec = Math.floor(remaining / 1000) % 60;
-  const backView = view === "Evidence" ? "Ask Omi" : view === "Check-in" || view === "Library" ? "Care" : null;
+  const backView =
+    view === "Care"
+      ? "Plan"
+      : view === "Evidence"
+        ? "Ask Omi"
+        : view === "Check-in" || view === "Library"
+          ? "Care"
+          : null;
   const currentTab =
     view === "Home" || view === "Preferences"
       ? "Home"
@@ -161,16 +261,16 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
         ? "Results"
         : ["Ask Omi", "Evidence", "Vet"].includes(view)
           ? "Ask Omi"
-          : "Care";
+          : "Plan";
   const selectMarker = (i: number) => {
     setMarker(i);
     setYear(2026);
-    setExpanded(false);
+    setActiveTask(null);
     setAsked(false);
   };
   const setCase = (v: Scenario) => {
     setScenario(v);
-    setExpanded(false);
+    setActiveTask(null);
     setYear(2026);
     setAsked(false);
     go("Results");
@@ -180,7 +280,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
   const reset = () => {
     setJournal(initial);
     setArticle(null);
-    setExpanded(false);
+    setActiveTask(null);
     setDraft({});
     setNote("");
     setMarker(0);
@@ -205,7 +305,12 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
           </div>
           <header className="app-head">
             {backView ? (
-              <button type="button" className="app-head-back" aria-label={`Back to ${backView}`} onClick={() => go(backView)}>
+              <button
+                type="button"
+                className="app-head-back"
+                aria-label={`Back to ${backView}`}
+                onClick={() => go(backView)}
+              >
                 <ChevronLeft /> <span>{backView}</span>
               </button>
             ) : (
@@ -227,10 +332,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     <img src="/omi/charlie-photo.webp" alt="Charlie, a golden retriever" />
                     <h2>Charlie</h2>
                   </div>
-                  <PlayRuler
-                    minutes={journal.play?.date === today ? journal.play.minutes : undefined}
-                    change={(minutes) => setJournal((j) => ({ ...j, play: { date: today, minutes } }))}
-                  />
+                  <PlayRuler minutes={minutes} change={logPlay} />
+                  {planLink}
                   <button
                     className="app-row"
                     onClick={() => {
@@ -239,17 +342,12 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     }}
                   >
                     <ChartNoAxesCombined />
-                    <span>
-                      Latest results<small>December 2026 · Sample</small>
-                    </span>
+                    <span>Latest results</span>
                     <ChevronRight />
                   </button>
                   <button className="app-row" onClick={() => openCheckin()}>
                     <CalendarHeart />
-                    <span>
-                      Weekly check-in
-                      {remaining > 0 && <small>Edit this week’s notes</small>}
-                    </span>
+                    <span>{remaining ? "Edit weekly check-in" : "Weekly check-in"}</span>
                     <ChevronRight />
                   </button>
                   <button
@@ -260,9 +358,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     }}
                   >
                     <BookOpen />
-                    <span>
-                      Report history<small>{baseline ? "1 report" : "2 reports"}</small>
-                    </span>
+                    <span>Report history</span>
                     <ChevronRight />
                   </button>
                 </>
@@ -270,7 +366,13 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               {view === "Results" && (
                 <>
                   <div className="app-title">
-                    <h2>{blocked ? (scenario === "Loading" ? "Waiting for Charlie’s report" : "You’re offline") : "Charlie’s results"}</h2>
+                    <h2>
+                      {blocked
+                        ? scenario === "Loading"
+                          ? "Waiting for Charlie’s report"
+                          : "You’re offline"
+                        : "Charlie’s results"}
+                    </h2>
                   </div>
                   {blocked ? (
                     <div className="app-block">
@@ -289,20 +391,18 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                       />
                       <div className="lab-reading" aria-live="polite">
                         <div>
-                          <strong key={marker + "-" + year}>
-                            {(year === 2025 ? m.prior : m.current).toFixed(1)}
-                          </strong>{" "}
-                          {m.unit}
+                          <strong key={marker + "-" + year}>{reading.toFixed(1)}</strong> {m.unit}
                         </div>
-                        <small>{m.label} · Dec {year} · Sample</small>
+                        <small>
+                          {m.label} · Dec {year}
+                        </small>
                         <span>
-                          {baseline
-                            ? "First reading"
-                            : year === 2026
-                              ? `${delta} ${m.unit} lower than last year`
-                              : "First reading on file"}
+                          {rangeStatus} sample range · {range}
                         </span>
                       </div>
+                      <p className="lab-summary" key={m.name}>
+                        {m.desc}
+                      </p>
                       {!baseline && (
                         <ReportTimeline
                           year={year}
@@ -314,28 +414,18 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                       )}
                       {scenario === "Partial" && <p>Some results are still pending.</p>}
                       {scenario === "Vet review" && <p>This report is awaiting veterinary review.</p>}
+                      {planLink}
                       <button
                         className="app-row ask"
                         onClick={() => {
-                          setAsked(false);
+                          setAsked(true);
                           go("Ask Omi");
                         }}
                       >
                         <img src="/omi/assistant.webp" alt="" />
-                        <span>
-                          {baseline ? "Ask Omi what this means" : "Ask Omi what changed"}
-                        </span>
+                        <span>{baseline ? "Ask Omi what this means" : "Ask Omi what changed"}</span>
                         <ChevronRight />
                       </button>
-                      <button
-                        className="app-row"
-                        onClick={() => setExpanded(!expanded)}
-                        aria-expanded={expanded}
-                      >
-                        <span>What is {m.name}?</span>
-                        {expanded ? <Minus /> : <Plus />}
-                      </button>
-                      {expanded && <p ref={explanation}>{m.desc}</p>}
                     </>
                   )}
                 </>
@@ -344,7 +434,15 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                 <>
                   <div className="app-title omi-chat">
                     <img src="/omi/assistant.webp" alt="Omi assistant" />
-                    <h2>{blocked ? "Charlie’s report is unavailable" : asked ? (baseline ? `Charlie’s ${m.name} reading` : `${m.name} fell by ${delta} ${m.unit}`) : `Ask Omi about ${m.name}`}</h2>
+                    <h2>
+                      {blocked
+                        ? "Charlie’s report is unavailable"
+                        : asked
+                          ? baseline
+                            ? `Charlie’s ${m.name} reading`
+                            : `${m.name} fell by ${delta} ${m.unit}`
+                          : `Ask Omi about ${m.name}`}
+                    </h2>
                   </div>
                   {blocked ? (
                     <button className="app-primary" onClick={() => go("Results")}>
@@ -354,6 +452,10 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     <>
                       <button className="app-row" onClick={() => setAsked(true)}>
                         {baseline ? "What does this mean?" : "How did his results change?"}
+                        <ChevronRight />
+                      </button>
+                      <button className="app-row" onClick={() => go("Plan")}>
+                        What can I do today?
                         <ChevronRight />
                       </button>
                       <button className="app-row" onClick={() => go("Vet")}>
@@ -366,15 +468,18 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                       <div className="app-block">
                         <p>
                           {baseline
-                            ? `${m.current} ${m.unit}. ${m.desc}`
-                            : `His sample readings went from ${m.prior} to ${m.current} ${m.unit}. The readings alone can’t explain why.`}
+                            ? `His first sample measured ${m.current} ${m.unit}. `
+                            : `His reading went from ${m.prior} to ${m.current}\u00a0${m.unit}. `}
+                          {m.desc}
                         </p>
-                        <p>
-                          Ask his vet how this fits with his other results and your observations.
-                        </p>
+                        <p>{m.why}</p>
+                        {recorded[m.task] !== undefined && (
+                          <p className="logged-fact">{describeToday()}</p>
+                        )}
                       </div>
+                      {planLink}
                       <button className="app-row" onClick={() => go("Evidence")}>
-                        See the reports behind this
+                        View sample reports
                         <ChevronRight />
                       </button>
                       <button className="app-primary" onClick={() => go("Vet")}>
@@ -386,7 +491,6 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               )}
               {view === "Evidence" && (
                 <>
-
                   <div className="app-title">
                     <h2>{m.name} report history</h2>
                   </div>
@@ -408,7 +512,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     {baseline
                       ? "Charlie’s first reading."
                       : `Down ${delta} ${m.unit} since December 2025.`}{" "}
-                    A trend is not a diagnosis.
+                    These sample ranges are based on Cornell’s canine lab intervals. Charlie’s vet can
+                    explain how they apply to him.
                   </p>
                   <button className="app-primary" onClick={() => go("Vet")}>
                     Prepare a question for his vet
@@ -447,6 +552,90 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   >
                     Save for his next visit
                   </button>
+                </>
+              )}
+              {view === "Plan" && (
+                <>
+                  <div className="daily-head">
+                    <div className="plan-orbit">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        {[0, 1, 2].map((i) => (
+                          <circle
+                            key={i}
+                            cx="50"
+                            cy="50"
+                            r="46"
+                            pathLength="360"
+                            transform={`rotate(${-86 + i * 120} 50 50)`}
+                            strokeDasharray="112 248"
+                            data-done={i < completed}
+                          />
+                        ))}
+                      </svg>
+                      <img src="/omi/charlie-photo.webp" alt="Charlie" />
+                    </div>
+                    <h2>Charlie’s daily plan</h2>
+                    <small role="status">
+                      {completed === 3
+                        ? "All 3 steps logged today"
+                        : `${completed} of 3 steps logged today`}
+                    </small>
+                  </div>
+                  <p className="plan-context">
+                    {blocked
+                      ? "Waiting for Charlie’s report. You can still log today’s routine."
+                      : scenario === "Vet review"
+                        ? "His report is under review. Keep notes for his vet."
+                        : m.task === "play"
+                          ? "Track his energy alongside his CRP results."
+                          : m.task === "meal"
+                            ? "Track his appetite alongside his ALT results."
+                            : "Track his thirst alongside his creatinine results."}
+                  </p>
+                  {plan.map(({ task }) => {
+                    const done = recorded[task] !== undefined;
+                    const open = activeTask === task;
+                    return (
+                      <div key={task} className="plan-task" ref={open ? detail : null}>
+                        <button
+                          className="app-row"
+                          aria-expanded={open}
+                          onClick={() => setActiveTask(open ? null : task)}
+                        >
+                          <i className="step-check" data-done={done}>
+                            {done && <Check aria-hidden="true" />}
+                          </i>
+                          <span>{tasks[task].title}</span>
+                          {done && <small>{recorded[task]}</small>}
+                          <ChevronRight aria-hidden="true" />
+                        </button>
+                        {open && (
+                          <div className="task-input">
+                            <p>{tasks[task].help}</p>
+                            {task === "play" ? (
+                              <PlayRuler minutes={minutes} change={logPlay} />
+                            ) : (
+                              <Segments
+                                label={tasks[task].title}
+                                items={options}
+                                optional
+                                index={options.indexOf(log[task] ?? "")}
+                                select={(i) =>
+                                  setJournal((j) => ({ ...j, log: { ...log, [task]: options[i] } }))
+                                }
+                              />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  <button className="app-row journal-link" onClick={() => go("Care")}>
+                    <CalendarHeart />
+                    <span>Weekly care journal</span>
+                    <ChevronRight />
+                  </button>
+                  <small className="plan-disclosure">Sample plan · Saved on this device</small>
                 </>
               )}
               {view === "Care" && (
@@ -532,11 +721,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                 <>
                   <div className="app-title">
                     <h2>{saved ? "Question saved" : "Visit notes"}</h2>
-                    <p>
-                      {saved
-                        ? "Saved on this device."
-                        : "No saved vet questions yet."}
-                    </p>
+                    <p>{saved ? "Saved on this device." : "No saved vet questions yet."}</p>
                   </div>
                   {saved && (
                     <div className="app-block">
@@ -660,14 +845,17 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               [
                 ["Home", "Charlie", House],
                 ["Results", "Results", ChartNoAxesCombined],
-                ["Care", "Care", CalendarHeart],
+                ["Plan", "Plan", CalendarHeart],
                 ["Ask Omi", "Ask Omi", null],
               ] as const
             ).map(([v, label, Icon]) => (
               <button
                 key={v}
                 aria-current={currentTab === v ? "page" : undefined}
-                onClick={() => go(v)}
+                onClick={() => {
+                  if (v === "Ask Omi") setAsked(false);
+                  go(v);
+                }}
               >
                 {Icon ? <Icon size={20} /> : <img src="/omi/assistant.webp" alt="" />}
                 <small>{label}</small>
