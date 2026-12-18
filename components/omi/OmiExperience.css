@@ -929,3 +929,47 @@
   display: block;
   margin-top: 3cqi;
 }
+
+
+/* Notes stay separate from the weekly check-in. */
+.sky-app .journal-add {
+  color: var(--blue);
+}
+.sky-app .journal-add svg:last-child {
+  color: var(--blue);
+  border-radius: 50%;
+  background: #e5f1fc;
+  width: 9cqi;
+  height: 9cqi;
+  padding: 1.9cqi;
+}
+.sky-app .journal-entry > span {
+  min-width: 0;
+}
+.sky-app .journal-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.sky-app .journal-editor {
+  display: block;
+}
+.sky-app .journal-editor textarea {
+  margin-top: 2cqi;
+  padding: 3.5cqi;
+  border: 1px solid var(--rule);
+  border-radius: 4cqi;
+  background: rgb(255 255 255 / 0.76);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.sky-app .journal-editor textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.sky-app .journal-disclosure {
+  text-align: center;
+}

@@ -83,13 +83,17 @@ type View =
   | "Plan"
   | "Care"
   | "Check-in"
+  | "Note"
   | "Library"
   | "Progress"
   | "Preferences";
 const scenarios = ["Ready", "First report", "Partial", "Loading", "Offline", "Vet review"] as const;
 type Scenario = (typeof scenarios)[number];
 type Saved = { marker: number; baseline: boolean; question: string };
+type JournalNote = { id: string; text: string; createdAt: number };
+const noteDate = (date: number) => new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 type Journal = {
+  notes?: JournalNote[];
   log?: DailyLog;
   play?: { date: string; minutes: number };
   answers: Record<string, string>;
@@ -102,6 +106,7 @@ type Journal = {
   education: boolean;
 };
 const initial: Journal = {
+  notes: [],
   answers: {},
   note: "",
   last: 0,
@@ -122,6 +127,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
     [now, setNow] = useState(0),
     [draft, setDraft] = useState<Record<string, string>>({}),
     [note, setNote] = useState(""),
+    [journalNoteDraft, setJournalNoteDraft] = useState(""),
+    [journalNoteId, setJournalNoteId] = useState<string | null>(null),
     [questionDraft, setQuestionDraft] = useState(""),
     [editingVet, setEditingVet] = useState(false),
     [questionLabels, setQuestionLabels] = useState<string[]>(prompts),
@@ -180,6 +187,28 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
     setWrittenDraft(remaining ? journal.writtenAnswers ?? {} : {});
     go("Check-in");
   }
+  function openJournalNote(entry?: JournalNote) {
+    setJournalNoteId(entry?.id ?? null);
+    setJournalNoteDraft(entry?.text ?? "");
+    go("Note");
+  }
+  function saveJournalNote() {
+    const text = journalNoteDraft.trim();
+    if (!text) return;
+    if (journalNoteId) {
+      setJournal((j) => ({
+        ...j,
+        notes: (j.notes ?? []).map((entry) =>
+          entry.id === journalNoteId ? { ...entry, text } : entry,
+        ),
+      }));
+    } else {
+      const entry = { id: crypto.randomUUID(), text, createdAt: Date.now() };
+      setJournal((j) => ({ ...j, notes: [entry, ...(j.notes ?? [])] }));
+    }
+    go("Care");
+  }
+  const journalNotes = journal.notes ?? [];
   const m = markers[marker],
     baseline = scenario === "First report" || scenario === "Vet review",
     blocked = scenario === "Loading" || scenario === "Offline";
@@ -261,7 +290,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
       ? "Plan"
       : view === "Evidence"
         ? "Ask Omi"
-        : view === "Check-in" || view === "Library"
+        : view === "Check-in" || view === "Library" || view === "Note"
           ? "Care"
           : null;
   const currentTab =
@@ -293,6 +322,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
     setActiveTask(null);
     setDraft({});
     setNote("");
+    setJournalNoteId(null);
+    setJournalNoteDraft("");
     setMarker(0);
     setYear(2026);
     setScenario("Ready");
@@ -671,6 +702,24 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                       {remaining ? "View or edit observations" : "Start check-in"}
                     </button>
                   </div>
+                  <button type="button" className="app-row journal-add" onClick={() => openJournalNote()}>
+                    <span>Add a note</span>
+                    <Plus aria-hidden="true" />
+                  </button>
+                  {journalNotes.map((entry) => (
+                    <button
+                      type="button"
+                      key={entry.id}
+                      className="app-row journal-entry"
+                      onClick={() => openJournalNote(entry)}
+                    >
+                      <span>
+                        <span className="journal-preview">{entry.text}</span>
+                        <small>{noteDate(entry.createdAt)}</small>
+                      </span>
+                      <ChevronRight aria-hidden="true" />
+                    </button>
+                  ))}
                   <button className="app-row" onClick={() => go("Progress")}>
                     <span>
                       Notes for the vet
@@ -682,6 +731,36 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     Learn about his health
                     <BookOpen size={18} />
                   </button>
+                </>
+              )}
+              {view === "Note" && (
+                <>
+                  <div className="app-title">
+                    <h2>{journalNoteId ? "Edit note" : "A note for Charlie"}</h2>
+                    {journalNoteId && (
+                      <p>{noteDate(journalNotes.find((entry) => entry.id === journalNoteId)?.createdAt ?? Date.now())}</p>
+                    )}
+                  </div>
+                  <form onSubmit={(event) => { event.preventDefault(); saveJournalNote(); }}>
+                    <label className="app-note journal-editor">
+                      Your note
+                      <textarea
+                        aria-label="Your note"
+                        value={journalNoteDraft}
+                        onChange={(event) => setJournalNoteDraft(event.target.value)}
+                        placeholder="Something you noticed today…"
+                        rows={5}
+                        required
+                      />
+                    </label>
+                    <button className="app-primary" type="submit" disabled={!journalNoteDraft.trim()}>
+                      Save note
+                    </button>
+                    <button className="app-text" type="button" onClick={() => go("Care")}>
+                      Cancel
+                    </button>
+                    <small className="journal-disclosure">Saved on this device</small>
+                  </form>
                 </>
               )}
               {view === "Check-in" && (

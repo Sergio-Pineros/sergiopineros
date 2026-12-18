@@ -4,7 +4,7 @@ import DiscCascadeCarousel from "../ui/disc-cascade-carousel";
 import OmiExperience from "./OmiExperience";
 import OmiLoader from "./OmiLoader";
 import campaign from "./campaign-assets.json";
-import {Play,Pause,X,Download,Check,Mail,ChevronLeft,ChevronRight} from "lucide-react";
+import {Play,X,Download,Check,Mail,ChevronLeft,ChevronRight} from "lucide-react";
 
 const figma="https://www.figma.com/design/M0B4pWRou2pR5GUrTxWIFe/Untitled?node-id=";
 const groups=campaign.map(g=>({...g,assets:[...g.assets].sort((a,b)=>a.file.localeCompare(b.file))}));
@@ -171,36 +171,20 @@ function VideoLibrary(){
  </div>;
 }
 export default function OmiCampaign(){
- const [index,setIndex]=useState(0),[page,setPage]=useState(0),[asset,setAsset]=useState<Asset|null>(null),[auto,setAuto]=useState(false),[visible,setVisible]=useState(true);
+ const [index,setIndex]=useState(0),[page,setPage]=useState(0),[asset,setAsset]=useState<Asset|null>(null);
  const screen=screens[index];
  const albums=getAlbums(screen.id);
  const activeAlbum=albums?.[Math.min(page,albums.length-1)];
- const running=visible&&auto&&!asset&&screen.duration>0;
- const go=useCallback((next:number,manual=true)=>{
+ const go=useCallback((next:number)=>{
   const i=Math.max(0,Math.min(screens.length-1,next));
   setIndex(i);setPage(0);setAsset(null);
-  if(manual)setAuto(false);
   if(window.location.hash!=="#"+screens[i].id)history.replaceState(null,"","#"+screens[i].id);
  },[]);
  useEffect(()=>{
-  const sync=()=>{const found=screenIndex(location.hash);if(found>=0){setIndex(found);setPage(0);setAsset(null);setAuto(false)}};
+  const sync=()=>{const found=screenIndex(location.hash);if(found>=0){setIndex(found);setPage(0);setAsset(null)}};
   sync();window.addEventListener("hashchange",sync);
-  const mq=matchMedia("(prefers-reduced-motion: reduce)");
-  if(mq.matches)setAuto(false);
-  const reduce=()=>{if(mq.matches)setAuto(false)};
-  mq.addEventListener("change",reduce);
-  const vis=()=>setVisible(!document.hidden);
-  vis();document.addEventListener("visibilitychange",vis);
-  return()=>{window.removeEventListener("hashchange",sync);mq.removeEventListener("change",reduce);document.removeEventListener("visibilitychange",vis)};
+  return()=>window.removeEventListener("hashchange",sync);
  },[]);
- useEffect(()=>{
-  if(!running)return;
-  const timer=window.setTimeout(()=>{
-   if(albums&&page<albums.length-1)setPage(p=>p+1);
-   else go(index+1,false);
-  },screen.duration);
-  return()=>clearTimeout(timer);
- },[running,index,page,screen.duration,albums,go]);
  const openScreen = (id: string) => go(screens.findIndex(screen => screen.id === id));
  const advance = useCallback((direction: number) => {
   const next = direction > 0 && index === screens.length - 1 ? 0 : index + direction;
@@ -215,8 +199,8 @@ export default function OmiCampaign(){
   };
   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
  },[asset,advance]);
- const openAsset=(a:Asset)=>{setAuto(false);setAsset(a)};
- const pickAlbum=(p:number)=>{setAuto(false);setPage(p)};
+ const openAsset=(a:Asset)=>{setAsset(a)};
+ const pickAlbum=(p:number)=>{setPage(p)};
  const channel=screen.id.startsWith("channel-")?Number(screen.id.slice(8)):-1;
  const channelLogo = channelLogos[channel];
  return <main className="omi-rebuild omi-deck">
@@ -242,9 +226,9 @@ export default function OmiCampaign(){
    )}
    {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {channel>=0&&activeAlbum&&albums&&<section className="deck-visual"><div className="deck-heading deck-channel-heading"><h1>{channelLogo ? <BrandLogo name={channelLogo}/> : <Mail size={24} strokeWidth={1.7} aria-hidden="true"/>} {channelNames[channel]}</h1><AlbumTabs albums={albums} page={page} onChange={pickAlbum}/></div><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
-   {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1 className="deck-website-title">Booking Charlie’s first test</h1></div><Landing onPreviewResults={() => openScreen("ios")}/></section>}
+   {screen.id==="website"&&<section className="deck-workspace"><div className="deck-heading"><h1 className="deck-website-title">Booking Charlie’s first test</h1></div><Landing onPreviewResults={() => openScreen("ios")}/></section>}
    {screen.id === "ios" && (
-    <section className="deck-app" aria-label="Interactive iOS app" onPointerDown={() => setAuto(false)}>
+    <section className="deck-app" aria-label="Interactive iOS app">
      <div className="deck-app-intro">
       <h1>Understand Charlie’s health.</h1>
       <p>Explore a sample report and plan his next vet visit.</p>
@@ -253,7 +237,7 @@ export default function OmiCampaign(){
      <OmiExperience/>
     </section>
    )}
-   {screen.id==="library"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>Learn with Omi.</h1></div><VideoLibrary/></section>}
+   {screen.id==="library"&&<section className="deck-workspace"><div className="deck-heading"><h1>Learn with Omi.</h1></div><VideoLibrary/></section>}
    {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>From the first ad to the next vet visit.</h1><p>I’m Sergio Piñeros. I designed the campaign and built the website, booking flow, and interactive iOS prototype.</p><div className="closing-next"><p>What I’d explore next</p><ul><li>Test whether dog owners can explain their dog’s results in their own words, then keep improving where the app falls short.</li><li>Research weekly check-ins, optional learning and ways to share observations with the vet. These ideas need more research.</li></ul></div><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><BrandLogo name="linkedin" size={21}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer"><svg width="21" height="21" viewBox="0 0 38 57" aria-hidden="true"><path fill="#f24e1e" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#ff7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#a259ff" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1abcfe" cx="28.5" cy="28.5" r="9.5"/><path fill="#0acf83" d="M19 38H9.5A9.5 9.5 0 1 0 19 47.5z"/></svg> Project</a></div><small>Independent speculative design study.<br/>Not affiliated with Omi Health.<br/><span className="closing-not-yet">(not yet)</span></small></footer>}
   </div>
   <button type="button" className="deck-edge deck-edge--previous" aria-label="Previous screen" onClick={() => advance(-1)} disabled={index === 0}/>
@@ -261,8 +245,7 @@ export default function OmiCampaign(){
   <span className="deck-mobile-status" aria-live="polite">{screen.label} · {index + 1} of {screens.length}</span>
   <footer className="deck-controls" aria-label="Presentation controls">
    <button className="deck-prev" onClick={()=>advance(-1)} disabled={index===0}><ChevronLeft size={18}/> <span>Previous</span></button>
-   <div className="deck-progress"><div className="deck-progress-line">{screens.map((s,i)=><button key={s.id} type="button" title={s.label} aria-label={"Go to "+s.label} aria-current={i===index?"step":undefined} className={i<index?"seen":""} onClick={()=>go(i)}>{i===index&&running&&<span key={screen.id+"-"+page} className="deck-timer" style={{animationDuration:screen.duration+"ms"}}/>}</button>)}</div><span aria-live="polite">{index+1} / {screens.length}</span></div>
-   <button className="deck-autoplay" aria-label={auto?"Pause automatic advance":"Resume automatic advance"} aria-pressed={auto} onClick={()=>setAuto(a=>!a)} title={auto?"Pause presentation":"Play presentation"}>{auto?<Pause size={18}/>:<Play size={18}/>}</button>
+   <div className="deck-progress"><div className="deck-progress-line">{screens.map((s,i)=><button key={s.id} type="button" title={s.label} aria-label={"Go to "+s.label} aria-current={i===index?"step":undefined} className={i<index?"seen":""} onClick={()=>go(i)}/>)}</div><span aria-live="polite">{index+1} / {screens.length}</span></div>
    <button className="deck-next" onClick={()=>advance(1)}><span>{index===screens.length-1?"Restart":"Next"}</span><ChevronRight size={18}/></button>
   </footer>
   {asset&&<AssetModal asset={asset} close={()=>setAsset(null)}/>}
