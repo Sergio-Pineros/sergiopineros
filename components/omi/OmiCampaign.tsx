@@ -192,9 +192,9 @@ export default function OmiCampaign(){
  }, [index, go]);
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
-   if(e.defaultPrevented||asset||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   if(e.defaultPrevented||asset||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||matchMedia("(max-width: 620px)").matches)return;
    const el=e.target as HTMLElement|null;
-   if(el?.closest("button,a,input,select,textarea,video,iframe,summary,[contenteditable],.deck-library,.deck-landing,.omi-phone-demo"))return;
+   if(el?.closest("input,select,textarea,video,iframe,summary,[contenteditable],.deck-library,.deck-landing,.omi-phone-demo"))return;
    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();advance(e.key==="ArrowRight"?1:-1)}
   };
   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);

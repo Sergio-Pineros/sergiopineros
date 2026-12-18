@@ -766,3 +766,29 @@
 .omi-deck .closing-next li + li { margin-top: 8px; }
 
 .omi-deck .closing-not-yet { font-size: .78em; font-style: normal; }
+
+/* Consistent body type across the closing message, next steps and links. */
+.omi-deck .deck-closing {
+  --closing-body-size: clamp(18px, 1.7vw, 24px);
+}
+.omi-deck .deck-closing > p,
+.omi-deck .deck-closing .closing-next,
+.omi-deck .deck-closing .closing-next p,
+.omi-deck .deck-closing .deck-credit-links {
+  font-size: var(--closing-body-size);
+  line-height: 1.45;
+}
+.omi-deck .deck-closing .closing-next {
+  width: min(100%, 44ch);
+  max-width: none;
+}
+.omi-deck .closing-next ul { list-style: disc outside; }
+.omi-deck .closing-next li { text-wrap: pretty; }
+@media (max-width: 620px) {
+  .omi-deck .deck-closing { --closing-body-size: 17px; }
+}
+@media (min-width: 621px) and (max-height: 900px) {
+  .omi-deck .deck-closing { gap: 14px; justify-content: center; height: auto; min-height: 100%; }
+  .omi-deck .deck-closing h1 { font-size: clamp(42px, 5.3vw, 80px); }
+  .omi-deck .deck-closing > p, .omi-deck .deck-closing .closing-next { width: min(100%, 52ch); max-width: 52ch; }
+}
