@@ -2,7 +2,6 @@
 import {useState,useEffect,useRef,useCallback,type CSSProperties} from "react";
 import DiscCascadeCarousel from "../ui/disc-cascade-carousel";
 import OmiExperience from "./OmiExperience";
-import OmiLoader from "./OmiLoader";
 import campaign from "./campaign-assets.json";
 import {Play,Pause,X,Download,Check,Mail,ChevronLeft,ChevronRight} from "lucide-react";
 
@@ -27,19 +26,26 @@ const channelAlbums:Album[][]=[
  [album(5,"Campaign headers",1,3,"three"),album(5,"Lifecycle emails",4,6,"three")],
 ];
 const campaignAlbums=[album(6,"Campaign concepts",1,3,"three"),album(6,"More concepts",4,6,"three"),album(6,"Display & retargeting",7,8,"two")];
-const screens=[
- {id:"top",label:"Welcome",chapter:"Campaign",duration:6500},
- {id:"campaign",label:"Campaign",chapter:"Campaign",duration:14000},
- ...channelNames.map((label,i)=>({id:"channel-"+i,label,chapter:"Campaign",duration:16000})),
- {id:"website",label:"Website",chapter:"Website",duration:0},
- {id:"ios",label:"Interactive iOS app",chapter:"iOS app",duration:0},
- {id:"library",label:"Video library",chapter:"Library",duration:0},
- {id:"closing",label:"Thank you",chapter:"",duration:0},
+const screens = [
+ { id: "ios", label: "Charlie’s results", chapter: "iOS app", duration: 0 },
+ { id: "journey", label: "How Charlie got here", chapter: "Journey", duration: 0 },
+ { id: "campaign", label: "Campaign concepts", chapter: "Campaign", duration: 14000 },
+ { id: "website", label: "Website and booking", chapter: "Website", duration: 0 },
+ ...channelNames.map((label, index) => ({ id: "channel-" + index, label, chapter: "Campaign", duration: 16000 })),
+ { id: "library", label: "Video library", chapter: "Library", duration: 0 },
+ { id: "closing", label: "What I built", chapter: "", duration: 0 },
 ];
+const chapters = [
+ ["iOS app", "App", "ios"],
+ ["Journey", "Story", "journey"],
+ ["Campaign", "Ads", "campaign"],
+ ["Website", "Web", "website"],
+ ["Library", "Library", "library"],
+] as const;
+
 const getAlbums=(id:string)=>id==="campaign"?campaignAlbums:id.startsWith("channel-")?channelAlbums[Number(id.slice(8))]:undefined;
 const screenIndex = (hash: string) => {
- if (hash === "#channel-6") return 1;
- const target = hash === "#product" ? "#ios" : hash;
+ const target = hash === "#top" || hash === "#product" ? "#ios" : hash === "#channel-6" ? "#campaign" : hash;
  return screens.findIndex(screen => "#" + screen.id === target);
 };
 function Gallery({album,onAsset}:{album:Album;onAsset:(a:Asset)=>void}){
@@ -143,12 +149,12 @@ function Landing({ onPreviewResults }: { onPreviewResults: () => void }) {
  return <section className="deck-landing">
  <div className="landing-demo" tabIndex={0} aria-label="Interactive website preview">
   <div className="landing-top"><span>Available in New York and Los Angeles</span><span>Redesign concept</span></div>
-  <header className="landing-nav"><img src="/omi/mark.svg" alt="Omi Health"/><nav><a href="#landing-how">How it works</a><a href="#landing-tests">What we test</a><a href="#landing-faq">Questions</a></nav><button onClick={choose}>Get started</button></header>
+  <header className="landing-nav"><img src="/omi/mark.svg" alt="Omi Health"/><nav><a href="#landing-how">How it works</a><a href="#landing-tests">What we test</a><a href="#landing-faq">Questions</a></nav><button onClick={choose}>Book a test</button></header>
   <div className="landing-hero"><div><h2>Give me a hand,<br/>human.</h2><p>You know your dog better than anyone. Omi helps you understand what they can’t tell you, with regular lab testing and clear results to discuss with their vet.</p><button className="landing-cta" onClick={choose}>Book a test</button><a href="#landing-how">See how it works</a><p className="landing-price">Example membership · $365/year <button type="button" className="landing-popup-link" onClick={() => setPopup("membership")}>What’s included?</button></p></div><img src="/omi/landing-paw.webp" alt="A dog's paw held by its human outdoors"/></div>
   <div className="landing-how" id="landing-how"><h3>Care that continues after the visit.</h3><div className="landing-steps"><figure><img src="/omi/landing-moment.webp" alt="A dog and owner outdoors"/><figcaption><h4>One visit near you.</h4><p>Arrange a sample collection at a partner location.</p></figcaption></figure><figure><img src="/omi/charlie-photo.webp" alt="Golden retriever Charlie at home"/><figcaption><h4>Results you can understand.</h4><p>Explore your dog’s lab report and bring questions to your veterinarian.</p><button type="button" className="landing-popup-link" onClick={() => setPopup("results")}>Preview the results</button></figcaption></figure><figure><img src="/omi/together.webp" alt="Owner holding a golden retriever"/><figcaption><h4>Keep caring, every day.</h4><p>Follow your vet’s guidance and compare future reports.</p></figcaption></figure></div></div>
   <div className="landing-tests" id="landing-tests"><div><h3>Know more about what’s happening inside.</h3><p>Explore categories of information from your dog’s lab results. Each result needs to be read in context by a veterinary professional.</p><button className="landing-cta" onClick={choose}>Find a location</button></div><div className="science-map"><img src="/omi/loader.webp" alt="Blue stippled illustration of a dog with its human"/><div className="science-nodes"><span>Bloodwork</span><span>Metabolism</span><span>Inflammation</span><span>Organ health</span></div></div></div>
   <div className="landing-faq" id="landing-faq"><h3>A few good questions.</h3>{[["Where can I book?","Omi currently serves New York and Los Angeles. This is a sample booking flow."],["What happens after the test?","You can review the lab results and discuss them with your veterinarian."],["Does Omi replace my veterinarian?","No. The proposed experience helps you understand and organize information for conversations with your vet."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-  <div className="landing-end"><h3>Here’s to more days together.</h3><button className="landing-cta" onClick={choose}>Get started</button></div></div>
+  <div className="landing-end"><h3>Here’s to more days together.</h3><button className="landing-cta" onClick={choose}>Book a test</button></div></div>
   {booking&&<div role="presentation" className="booking-overlay"><div className="booking-modal" role="dialog" aria-modal="true" aria-label="Sample booking"><button className="dialog-close" onClick={()=>setBooking(false)} aria-label="Close"><X/></button><p className="omi-kicker">Sample booking · no payment or real appointment</p>{step===0?<><h3>Where do you live?</h3><div className="booking-options">{["New York","Los Angeles","Somewhere else"].map(c=><button key={c} aria-pressed={city===c} onClick={()=>{setCity(c);setSlot("")}}>{c}</button>)}</div><label>Dog’s name (optional)<input value={dog} onChange={e=>setDog(e.target.value)} placeholder="Charlie"/></label><button className="landing-cta" onClick={()=>setStep(1)}>Continue</button></>:step===1?<><h3>{city==="Somewhere else"?"Join the sample waitlist":"Choose a sample appointment."}</h3>{city!=="Somewhere else"&&<div className="booking-options">{["Monday · 10:30 AM","Wednesday · 2:00 PM","Friday · 11:30 AM"].map(s=><button key={s} aria-pressed={slot===s} onClick={()=>setSlot(s)}>{s}</button>)}</div>}<button className="landing-cta" disabled={!slot&&city!=="Somewhere else"} onClick={()=>setStep(2)}>Review selection</button><button className="phone-text" onClick={()=>setStep(0)}>Back</button></>:step===2?<><h3>{city==="Somewhere else"?"Waitlist preview":"Review your booking"}</h3><p>{dog||"Your dog"} · {city}</p>{slot&&<p>{slot}</p>}<p>Example annual membership · $365</p><p>This is a prototype. No appointment is booked, no payment is collected and no information is sent.</p><button className="landing-cta" onClick={()=>setStep(3)}>Confirm sample</button><button className="phone-text" onClick={()=>setStep(1)}>Back</button></>:<><Check size={32}/><h3>All set, human.</h3><p>You’ve completed the sample flow. For real appointments, visit Omi’s official site.</p><a href="https://omihealth.com/" target="_blank" rel="noreferrer">Visit Omi Health</a><button className="landing-cta" onClick={()=>setBooking(false)}>Return to the study</button></>}</div></div>}
   {popup && <CampaignDialog variant={popup} onClose={() => setPopup(null)} onPreviewResults={onPreviewResults}/>}
  </section>
@@ -164,11 +170,11 @@ function VideoLibrary(){
  </div>;
 }
 export default function OmiCampaign(){
- const [index,setIndex]=useState(0),[page,setPage]=useState(0),[asset,setAsset]=useState<Asset|null>(null),[auto,setAuto]=useState(true),[ready,setReady]=useState(false),[visible,setVisible]=useState(true);
+ const [index,setIndex]=useState(0),[page,setPage]=useState(0),[asset,setAsset]=useState<Asset|null>(null),[auto,setAuto]=useState(false),[visible,setVisible]=useState(true);
  const screen=screens[index];
  const albums=getAlbums(screen.id);
  const activeAlbum=albums?.[Math.min(page,albums.length-1)];
- const running=ready&&visible&&auto&&!asset&&screen.duration>0;
+ const running=visible&&auto&&!asset&&screen.duration>0;
  const go=useCallback((next:number,manual=true)=>{
   const i=Math.max(0,Math.min(screens.length-1,next));
   setIndex(i);setPage(0);setAsset(null);
@@ -184,8 +190,7 @@ export default function OmiCampaign(){
   mq.addEventListener("change",reduce);
   const vis=()=>setVisible(!document.hidden);
   vis();document.addEventListener("visibilitychange",vis);
-  const timeout=window.setTimeout(()=>setReady(true),location.hash?0:2850);
-  return()=>{window.removeEventListener("hashchange",sync);mq.removeEventListener("change",reduce);document.removeEventListener("visibilitychange",vis);clearTimeout(timeout)};
+  return()=>{window.removeEventListener("hashchange",sync);mq.removeEventListener("change",reduce);document.removeEventListener("visibilitychange",vis)};
  },[]);
  useEffect(()=>{
   if(!running)return;
@@ -195,13 +200,11 @@ export default function OmiCampaign(){
   },screen.duration);
   return()=>clearTimeout(timer);
  },[running,index,page,screen.duration,albums,go]);
- const advance=useCallback((direction:number)=>{
-  if(direction>0&&albums&&page<albums.length-1){setPage(p=>p+1);return}
-  if(direction<0&&page>0){setPage(p=>p-1);return}
-  const next=direction>0&&index===screens.length-1?0:Math.max(0,index+direction);
-  go(next,false);
-  if(direction<0){const previous=getAlbums(screens[next].id);if(previous)setPage(previous.length-1)}
- },[albums,page,index,go]);
+ const openScreen = (id: string) => go(screens.findIndex(screen => screen.id === id));
+ const advance = useCallback((direction: number) => {
+  const next = direction > 0 && index === screens.length - 1 ? 0 : index + direction;
+  go(next);
+ }, [index, go]);
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
    if(e.defaultPrevented||asset||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -215,33 +218,45 @@ export default function OmiCampaign(){
  const pickAlbum=(p:number)=>{setAuto(false);setPage(p)};
  const channel=screen.id.startsWith("channel-")?Number(screen.id.slice(8)):-1;
  const channelLogo = channelLogos[channel];
- return <main className="omi-rebuild omi-deck"><OmiLoader/>
+ return <main className="omi-rebuild omi-deck">
   <header className="deck-header">
    <button className="deck-brand" onClick={()=>go(0)} aria-label="Start over"><img src="/omi/mark.svg" alt="Omi Health"/></button>
-   <nav aria-label="Presentation chapters" className="deck-chapters">{[["Campaign","campaign"],["Website","website"],["iOS app","ios"],["Library","library"]].map(([name,id])=><button key={id} aria-current={screen.chapter===name?"page":undefined} onClick={()=>go(screens.findIndex(s=>s.id===id))}>{name}</button>)}</nav>
+   <nav aria-label="Presentation chapters" className="deck-chapters">
+    {chapters.map(([name, shortName, id]) => <button key={id} aria-label={name} aria-current={screen.chapter === name ? "page" : undefined} onClick={() => openScreen(id)}><span className="deck-chapter-full">{name}</span><span className="deck-chapter-short">{shortName}</span></button>)}
+   </nav>
+   <div className="deck-mobile-progress" aria-hidden="true">
+    {screens.map(({ id }, position) => <span key={id} data-step={position === index ? "current" : position < index ? "seen" : undefined}/>)}
+   </div>
   </header>
   <div className="deck-stage" id={screen.id} aria-label={screen.label} key={screen.id}>
-   {screen.id === "top" && (
-    <section className="deck-cover">
+   {screen.id === "journey" && (
+    <section className="deck-cover deck-journey">
      <div className="deck-cover-copy">
-      <p>Welcome to the new Omi Health.<br/>Our next campaign?</p>
-      <h1>Give me a hand, human.</h1>
-      <button className="landing-cta" onClick={() => go(1, false)}>Explore the campaign</button>
+      <h1>It started with an ad.</h1>
+      <p>Charlie’s owner saw “Give me a hand, human.” The ad led to a page where they could see what Omi offers and book a first test. The report you just opened is what came back.</p>
+      <button className="landing-cta" onClick={() => openScreen("campaign")}>See the campaign</button>
      </div>
-     <small>Independent design study by Sergio Piñeros</small>
     </section>
    )}
-   {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1><p>Inspired by the everyday bond Omi’s community already celebrates.</p></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
+   {screen.id==="campaign"&&activeAlbum&&<section className="deck-visual"><div className="deck-heading"><h1>Give me a hand, human.</h1><p>An ad about the little things Charlie’s owner notices every day.</p></div><AlbumTabs albums={campaignAlbums} page={page} onChange={pickAlbum}/><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
    {channel>=0&&activeAlbum&&albums&&<section className="deck-visual"><div className="deck-heading deck-channel-heading"><h1>{channelLogo ? <BrandLogo name={channelLogo}/> : <Mail size={24} strokeWidth={1.7} aria-hidden="true"/>} {channelNames[channel]}</h1><AlbumTabs albums={albums} page={page} onChange={pickAlbum}/></div><Gallery key={page} album={activeAlbum} onAsset={openAsset}/></section>}
-   {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>From the ad to booking a test.</h1><p>Explore the redesigned site and try the sample booking.</p></div><Landing onPreviewResults={() => go(screens.findIndex(screen => screen.id === "ios"))}/></section>}
+   {screen.id==="website"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1 className="deck-website-title">Booking Charlie’s first test</h1></div><Landing onPreviewResults={() => openScreen("ios")}/></section>}
    {screen.id === "ios" && (
     <section className="deck-app" aria-label="Interactive iOS app" onPointerDown={() => setAuto(false)}>
-     <OmiExperience/>
+     <div className="deck-app-intro">
+      <h1>Charlie’s results are in.</h1>
+      <p>Compare his lab results, ask Omi what changed, and save a question for his vet.</p>
+      <button type="button" className="landing-popup-link" onClick={() => openScreen("journey")}>How did Charlie get here?</button>
+     </div>
+     <OmiExperience initialView="Results"/>
     </section>
    )}
    {screen.id==="library"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>A home for Omi’s educational videos.</h1></div><VideoLibrary/></section>}
-   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>I’d love to build this with Omi.</h1><p>I’m Sergio, a designer and engineer who enjoys making complex products feel human. I’d love to help Omi connect its science with the everyday experience of caring for a dog.</p><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><BrandLogo name="linkedin" size={21}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><button onClick={()=>go(screens.findIndex(s=>s.id==="library"))} aria-label="Browse Omi’s video library"><BrandLogo name="youtube" size={24}/></button></div><small>Independent speculative design study. Not affiliated with Omi Health.</small></footer>}
+   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>From the first ad to the next vet visit.</h1><p>I’m Sergio Piñeros. I designed the campaign and built the website, booking flow, and interactive iOS prototype. Next, I’d test whether dog owners can explain what changed in a report and find a question worth bringing to their vet.</p><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><BrandLogo name="linkedin" size={21}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer">Figma project</a><button onClick={()=>go(screens.findIndex(s=>s.id==="library"))} aria-label="Browse Omi’s video library"><BrandLogo name="youtube" size={24}/></button></div><small>Independent speculative design study. Not affiliated with Omi Health.</small></footer>}
   </div>
+  <button type="button" className="deck-edge deck-edge--previous" aria-label="Previous screen" onClick={() => advance(-1)} disabled={index === 0}/>
+  <button type="button" className="deck-edge deck-edge--next" aria-label={index === screens.length - 1 ? "Start over" : "Next screen"} onClick={() => advance(1)}/>
+  <span className="deck-mobile-status" aria-live="polite">{screen.label} · {index + 1} of {screens.length}</span>
   <footer className="deck-controls" aria-label="Presentation controls">
    <button className="deck-prev" onClick={()=>advance(-1)} disabled={index===0}><ChevronLeft size={18}/> <span>Previous</span></button>
    <div className="deck-progress"><div className="deck-progress-line">{screens.map((s,i)=><button key={s.id} type="button" title={s.label} aria-label={"Go to "+s.label} aria-current={i===index?"step":undefined} className={i<index?"seen":""} onClick={()=>go(i)}>{i===index&&running&&<span key={screen.id+"-"+page} className="deck-timer" style={{animationDuration:screen.duration+"ms"}}/>}</button>)}</div><span aria-live="polite">{index+1} / {screens.length}</span></div>

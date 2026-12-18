@@ -359,15 +359,62 @@
 
 /* Keep the live viewport in the same proportions as the device enclosure. */
 .omi-deck .deck-app {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(280px, 1fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 112px);
+  max-width: 1160px;
   overflow: auto;
   padding-block: clamp(18px, 3dvh, 36px);
-  background: radial-gradient(ellipse at 50% 44%, #e6edf0 0%, transparent 64%);
 }
+.deck-app-intro { max-width: 430px; }
+.omi-deck .deck-app-intro h1 {
+  font-size: clamp(44px, 5.5vw, 77px);
+  letter-spacing: -.06em;
+  line-height: 1;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.deck-app-intro p {
+  max-width: 34ch;
+  margin-top: 16px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.omi-deck .deck-app-intro .landing-popup-link { margin-top: 12px; }
 .deck-app .omi-phone-demo {
-  flex: none;
   width: min(100%, clamp(292px, calc((100dvh - 190px) * .49), 380px));
   margin: auto;
 }
+.omi-deck .deck-journey {
+  grid-template-rows: minmax(min-content, 1fr);
+  place-items: center;
+}
+.omi-deck .deck-journey p {
+  max-width: 46ch;
+  margin: 22px auto 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.omi-deck .deck-journey .landing-cta { margin-top: 24px; }
+.omi-deck .deck-heading .deck-website-title {
+  font-size: clamp(19px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.omi-deck .deck-edge,
+.deck-mobile-progress,
+.deck-mobile-status,
+.deck-chapter-short { display: none; }
+
+.omi-deck .deck-landing .landing-nav > button {
+  border: 1px solid #a8c5d9;
+  background: transparent;
+  color: #095a91;
+}
+.omi-deck .deck-landing .landing-nav > button:hover { background: #e7eef0; }
 .standalone-demo .omi-phone-demo { width: min(100%, 380px); }
 
 .omi-device {
@@ -510,7 +557,80 @@
 .phone-scenarios button[aria-pressed=true] { background: #d9ecfb; }
 
 @media (max-width: 620px) {
-  .deck-app .omi-phone-demo { width: min(100%, 350px); }
+  .omi-rebuild.omi-deck {
+    --deck-edge: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .omi-deck .deck-header {
+    position: relative;
+    padding-bottom: 12px;
+  }
+  .omi-deck .deck-header .deck-chapters { gap: 0 10px; }
+  .deck-chapter-full { display: none; }
+  .deck-chapter-short { display: inline; }
+  .omi-deck .deck-chapters button { font-size: 13px; min-height: 36px; }
+  .deck-mobile-progress {
+    position: absolute;
+    display: flex;
+    gap: 3px;
+    inset: auto var(--deck-pad) 4px;
+  }
+  .deck-mobile-progress span {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: #d7dddd;
+  }
+  .deck-mobile-progress [data-step="seen"] { background: #92afbf; }
+  .deck-mobile-progress [data-step="current"] { background: #096ab8; }
+  .omi-deck .deck-controls { display: none; }
+  .omi-deck .deck-stage {
+    grid-area: 2 / 1;
+    margin-inline: var(--deck-edge);
+    scrollbar-width: none;
+  }
+  .omi-deck .deck-edge {
+    display: block;
+    grid-area: 2 / 1;
+    z-index: 2;
+    width: var(--deck-edge);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .deck-edge--previous { justify-self: start; }
+  .deck-edge--next { justify-self: end; }
+  .omi-deck .deck-edge:focus-visible { outline: 2px solid #096ab8; outline-offset: -3px; }
+  .deck-mobile-status {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .omi-deck .deck-stage > :is(.deck-cover,.deck-visual,.deck-workspace,.deck-app,.deck-closing) {
+    padding-inline: 4px;
+  }
+  .omi-deck .deck-app {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 18px 22px;
+  }
+  .deck-app-intro { text-align: center; }
+  .omi-deck .deck-app-intro h1 { font-size: clamp(26px, 7vw, 34px); }
+  .deck-app-intro p { margin: 8px auto 0; font-size: 15px; }
+  .omi-deck .deck-app-intro .landing-popup-link { margin: 0; font-size: 14px; }
+  .deck-app .omi-phone-demo {
+    flex: none;
+    width: min(100%, clamp(258px, calc((100dvh - 240px) * .49), 350px));
+    margin: 0 auto;
+  }
   .omi-device { transform: perspective(1350px) rotateY(-3deg); }
 }
 
