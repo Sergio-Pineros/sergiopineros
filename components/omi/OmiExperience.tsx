@@ -6,7 +6,6 @@ import {
   ChartNoAxesCombined,
   CalendarHeart,
   Settings,
-  Check,
   Plus,
   Minus,
   ChevronLeft,
@@ -154,6 +153,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
     hour = Math.floor(remaining / 3600000) % 24,
     min = Math.floor(remaining / 60000) % 60,
     sec = Math.floor(remaining / 1000) % 60;
+  const backView = view === "Evidence" ? "Ask Omi" : view === "Check-in" || view === "Library" ? "Care" : null;
   const currentTab =
     view === "Home" || view === "Preferences"
       ? "Home"
@@ -204,7 +204,13 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
             </span>
           </div>
           <header className="app-head">
-            <img src="/omi/mark.svg" alt="Omi" width={46} height={19} />
+            {backView ? (
+              <button type="button" className="app-head-back" aria-label={`Back to ${backView}`} onClick={() => go(backView)}>
+                <ChevronLeft /> <span>{backView}</span>
+              </button>
+            ) : (
+              <img src="/omi/mark.svg" alt="Omi" width={46} height={19} />
+            )}
             <button
               type="button"
               onClick={() => go(view === "Preferences" ? "Home" : "Preferences")}
@@ -220,7 +226,6 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   <div className="charlie">
                     <img src="/omi/charlie-photo.webp" alt="Charlie, a golden retriever" />
                     <h2>Charlie</h2>
-                    <small>Golden retriever</small>
                   </div>
                   <PlayRuler
                     minutes={journal.play?.date === today ? journal.play.minutes : undefined}
@@ -243,7 +248,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     <CalendarHeart />
                     <span>
                       Weekly check-in
-                      <small>{remaining ? "Edit this week’s notes" : "How has Charlie been?"}</small>
+                      {remaining > 0 && <small>Edit this week’s notes</small>}
                     </span>
                     <ChevronRight />
                   </button>
@@ -265,17 +270,11 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               {view === "Results" && (
                 <>
                   <div className="app-title">
-                    <small>Annual blood test · Sample</small>
-                    <h2>Charlie’s results</h2>
+                    <h2>{blocked ? (scenario === "Loading" ? "Waiting for Charlie’s report" : "You’re offline") : "Charlie’s results"}</h2>
                   </div>
                   {blocked ? (
                     <div className="app-block">
-                      <h3>{scenario === "Loading" ? "Waiting for the report" : "You’re offline"}</h3>
-                      <p>
-                        {scenario === "Loading"
-                          ? "Charlie’s report is still loading."
-                          : "Connect to the internet to get the latest report."}
-                      </p>
+                      {scenario === "Offline" && <p>Reconnect to load Charlie’s report.</p>}
                       <button className="app-primary" onClick={() => setCase("Ready")}>
                         {scenario === "Loading" ? "Show sample results" : "Retry"}
                       </button>
@@ -289,15 +288,13 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                         select={selectMarker}
                       />
                       <div className="lab-reading" aria-live="polite">
-                        <small>
-                          {m.label} · December {year}
-                        </small>
                         <div>
                           <strong key={marker + "-" + year}>
                             {(year === 2025 ? m.prior : m.current).toFixed(1)}
                           </strong>{" "}
                           {m.unit}
                         </div>
+                        <small>{m.label} · Dec {year} · Sample</small>
                         <span>
                           {baseline
                             ? "First reading"
@@ -326,8 +323,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                       >
                         <img src="/omi/assistant.webp" alt="" />
                         <span>
-                          <small>Ask Omi</small>
-                          {baseline ? "What does this mean?" : "What changed this year?"}
+                          {baseline ? "Ask Omi what this means" : "Ask Omi what changed"}
                         </span>
                         <ChevronRight />
                       </button>
@@ -348,8 +344,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                 <>
                   <div className="app-title omi-chat">
                     <img src="/omi/assistant.webp" alt="Omi assistant" />
-                    <small>Charlie’s sample report</small>
-                    <h2>Ask Omi</h2>
+                    <h2>{blocked ? "Charlie’s report is unavailable" : asked ? (baseline ? `Charlie’s ${m.name} reading` : `${m.name} fell by ${delta} ${m.unit}`) : `Ask Omi about ${m.name}`}</h2>
                   </div>
                   {blocked ? (
                     <button className="app-primary" onClick={() => go("Results")}>
@@ -357,7 +352,6 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     </button>
                   ) : !asked ? (
                     <>
-                      <p>What would you like to know about Charlie’s {m.name}?</p>
                       <button className="app-row" onClick={() => setAsked(true)}>
                         {baseline ? "What does this mean?" : "How did his results change?"}
                         <ChevronRight />
@@ -370,15 +364,13 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   ) : (
                     <>
                       <div className="app-block">
-                        <h3>{baseline ? `${m.current} ${m.unit}` : `${delta} ${m.unit} lower`}</h3>
                         <p>
                           {baseline
-                            ? m.desc
-                            : `Charlie’s ${m.name} went from ${m.prior} to ${m.current} ${m.unit}. These readings alone can’t explain why it changed.`}
+                            ? `${m.current} ${m.unit}. ${m.desc}`
+                            : `His sample readings went from ${m.prior} to ${m.current} ${m.unit}. The readings alone can’t explain why.`}
                         </p>
                         <p>
-                          Ask his vet how this fits with his other results and what you’ve noticed at
-                          home.
+                          Ask his vet how this fits with his other results and your observations.
                         </p>
                       </div>
                       <button className="app-row" onClick={() => go("Evidence")}>
@@ -394,12 +386,9 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               )}
               {view === "Evidence" && (
                 <>
-                  <button className="app-back" onClick={() => go("Ask Omi")}>
-                    <ChevronLeft /> Ask Omi
-                  </button>
+
                   <div className="app-title">
-                    <small>Sample reports</small>
-                    <h2>{m.name} history</h2>
+                    <h2>{m.name} report history</h2>
                   </div>
                   {!baseline && (
                     <div className="app-row">
@@ -429,13 +418,11 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               {view === "Vet" && (
                 <>
                   <div className="app-title">
-                    <small>Visit note</small>
-                    <h2>For Charlie’s vet</h2>
-                    <p>Bring this question to your next visit.</p>
+                    <h2>A question for Charlie’s vet</h2>
                   </div>
                   <blockquote className="app-question">“{question}”</blockquote>
                   <div className="app-block">
-                    <small>{m.name} · SAMPLE REPORTS</small>
+                    <p className="app-report-label">{m.name} sample readings</p>
                     {!baseline && (
                       <div className="app-row">
                         December 2025{" "}
@@ -465,13 +452,9 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               {view === "Care" && (
                 <>
                   <div className="app-title">
-                    <small>Charlie</small>
-                    <h2>Care journal</h2>
-                    <p>Keep track of what you notice between visits.</p>
+                    <h2>{remaining ? "Next weekly check-in" : "How was Charlie’s week?"}</h2>
                   </div>
                   <div className="app-block">
-                    <small>Weekly check-in</small>
-                    <h3>{remaining ? "Next check-in" : "How was his week?"}</h3>
                     {!!remaining && (
                       <div className="app-countdown" aria-label="Time until next check-in">
                         {[day, hour, min, sec].map((v, i) => (
@@ -501,13 +484,9 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               )}
               {view === "Check-in" && (
                 <>
-                  <button className="app-back" onClick={() => go("Care")}>
-                    <ChevronLeft size={16} /> Care
-                  </button>
                   <div className="app-title">
-                    <small>This week</small>
-                    <h2>How’s Charlie?</h2>
-                    <p>Slide or tap to compare with a usual week. Tap again to clear.</p>
+                    <h2>Charlie’s week</h2>
+                    <p>Compare with a usual week. Tap again to clear.</p>
                   </div>
                   {prompts.map((p) => (
                     <fieldset className="app-field" key={p}>
@@ -552,20 +531,16 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               {view === "Progress" && (
                 <>
                   <div className="app-title">
-                    <small>Charlie’s journal</small>
-                    <h2>Visit notes</h2>
+                    <h2>{saved ? "Question saved" : "Visit notes"}</h2>
                     <p>
                       {saved
-                        ? "Your question and the relevant readings are saved on this device."
-                        : "You haven’t saved a vet question yet."}
+                        ? "Saved on this device."
+                        : "No saved vet questions yet."}
                     </p>
                   </div>
                   {saved && (
                     <div className="app-block">
-                      <small>
-                        <Check size={13} /> SAVED QUESTION
-                      </small>
-                      <h3>{saved.question}</h3>
+                      <blockquote className="app-question">{saved.question}</blockquote>
                       {!saved.baseline && (
                         <p>
                           Dec 2025 · {savedMarker.prior} {savedMarker.unit}
@@ -584,7 +559,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   )}
                   {journal.last > 0 && (
                     <div className="app-block">
-                      <small>WEEKLY OBSERVATIONS</small>
+                      <h3>Weekly observations</h3>
                       {Object.entries(journal.answers)
                         .filter(([, v]) => v)
                         .map(([k, v]) => (
@@ -593,7 +568,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                             <b>{v}</b>
                           </div>
                         ))}
-                      <p>{journal.note}</p>
+                      {journal.note && <p>{journal.note}</p>}
                     </div>
                   )}
                   <button className="app-primary" onClick={() => go("Care")}>
@@ -603,9 +578,6 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               )}
               {view === "Library" && (
                 <>
-                  <button className="app-back" onClick={() => go("Care")}>
-                    <ChevronLeft size={16} /> Care
-                  </button>
                   <div className="app-title">
                     <h2>Learn with Omi</h2>
                   </div>
@@ -643,12 +615,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
               )}
               {view === "Preferences" && (
                 <>
-                  <button className="app-back" onClick={() => go("Home")}>
-                    <ChevronLeft size={16} /> Charlie
-                  </button>
                   <div className="app-title">
                     <h2>Preferences</h2>
-                    <p>Choose which reminders you would like to see.</p>
                   </div>
                   {(
                     [

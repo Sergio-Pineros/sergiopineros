@@ -121,10 +121,6 @@
   font-weight: 450;
   letter-spacing: 0;
 }
-.sky-app .app-title > small {
-  margin-bottom: 1cqi;
-  color: #36424e;
-}
 .sky-app .app-page p {
   font-size: clamp(13px, 4.65cqi, 16px);
   line-height: 1.43;
@@ -289,11 +285,6 @@
   width: 14cqi;
   border-radius: 50%;
   mix-blend-mode: multiply;
-}
-.sky-app .ask small {
-  color: var(--blue);
-  margin: 0 0 0.4cqi;
-  font-weight: 600;
 }
 .sky-app .app-back {
   justify-content: flex-start;
@@ -618,4 +609,50 @@
   .sky-app .app-row.ask {
     padding: 2cqi 0;
   }
+}
+
+/* Keep headings and compact UI copy together at every device width. */
+.sky-app :is(.app-page h2, .app-page h3, .app-page p, .app-question,
+  .app-row span, .app-row small, .app-row, .app-primary, .app-text, .lab-reading small,
+  .lab-reading > span, .app-field legend, .app-scenarios summary) {
+  text-wrap: balance;
+}
+.sky-app .app-page p { overflow-wrap: break-word; }
+.sky-app .app-title > p { margin-bottom: 0; }
+.sky-app .lab-reading small { margin: 1.1cqi 0 .8cqi; }
+.sky-app .lab-reading strong { font-variant-numeric: tabular-nums; }
+.sky-app .app-report-label { margin: 0; font-weight: 500; }
+.sky-app .app-block:has(> .app-question) .app-question { margin-block: 0 4cqi; }
+.sky-app[data-view="Care"] .app-block { margin-block: 2cqi 5cqi; }
+.sky-app[data-view="Ask Omi"] .app-block { margin-block: 2cqi 4cqi; }
+.sky-app[data-view="Ask Omi"] .omi-chat img { width: 27cqi; }
+.sky-app[data-view="Ask Omi"] .omi-chat { margin-bottom: 4cqi; }
+.sky-app[data-view="Check-in"] .app-field { margin: 3.4cqi 0; }
+/* Short screens keep their content grouped around the center of the usable area. */
+/* Keep normal app screens aligned to the same top edge. */
+.sky-app[data-view="Ask Omi"] .app-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.sky-app[data-view="Ask Omi"] .app-page > * { flex-shrink: 0; }
+.sky-app .app-head .app-head-back {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1cqi;
+  width: auto;
+  color: var(--blue);
+  font-size: max(13px, 4.4cqi);
+  min-height: 44px;
+  padding-right: 4cqi;
+}
+.sky-app[data-view="Care"] .app-row,
+.sky-app[data-view="Preferences"] .app-row { padding-block: 5cqi; }
+.sky-app[data-view="Preferences"] .app-scenarios { margin-top: 4cqi; }
+@container (max-width: 265px) {
+  .sky-app .charlie img { width: 27cqi; height: 27cqi; }
+  .sky-app .playtime { margin-block: 4cqi 2cqi; }
+  .sky-app[data-view="Home"] .app-row { padding-block: 3.2cqi; }
 }
