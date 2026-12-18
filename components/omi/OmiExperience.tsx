@@ -187,13 +187,13 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
   const logPlay = (value: number) =>
     setJournal((j) => ({ ...j, play: { date: today, minutes: value } }));
   const recorded = {
-    play: minutes === undefined ? undefined : `${minutes} min`,
+    play: minutes === undefined ? undefined : `~${minutes} min`,
     meal: log.meal,
     water: log.water,
   };
   function describeToday() {
     if (m.task === "play")
-      return minutes === undefined ? null : `You logged ${minutes} min of play today.`;
+      return minutes === undefined ? null : `You logged about ${minutes} min of play today.`;
     const amount = log[m.task];
     if (!amount) return null;
     const amountText = amount === "Same" ? "as much as" : amount.toLowerCase() + " than";

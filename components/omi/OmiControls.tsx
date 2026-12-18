@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 
 const clamp = (n: number, max: number) => Math.min(max, Math.max(0, n));
@@ -18,7 +19,8 @@ function useHorizontalDrag() {
     function move(event: TouchEvent) {
       if (!event.cancelable || event.touches.length !== 1) return;
       const dx = Math.abs(event.touches[0].clientX - x);
-      if (dx > 4 && dx > Math.abs(event.touches[0].clientY - y)) event.preventDefault();
+      if (dx > 4 && dx > Math.abs(event.touches[0].clientY - y))
+        event.preventDefault();
     }
     el.addEventListener("touchstart", start, { passive: true });
     el.addEventListener("touchmove", move, { passive: false });
@@ -59,7 +61,10 @@ export function Segments({
     e.currentTarget.setPointerCapture(e.pointerId);
     const box = e.currentTarget.getBoundingClientRect();
     setPreview(
-      clamp(Math.floor(((e.clientX - box.left) * items.length) / box.width), items.length - 1),
+      clamp(
+        Math.floor(((e.clientX - box.left) * items.length) / box.width),
+        items.length - 1,
+      ),
     );
   }
   function clear() {
@@ -85,7 +90,10 @@ export function Segments({
       {active >= 0 && (
         <i
           aria-hidden
-          style={{ width: 100 / items.length + "%", transform: "translateX(" + active * 100 + "%)" }}
+          style={{
+            width: 100 / items.length + "%",
+            transform: "translateX(" + active * 100 + "%)",
+          }}
         />
       )}
       {items.map((item, i) => (
@@ -140,7 +148,12 @@ export function ReportTimeline({
           />
         ))}
         <path d={path + " V100 H16 Z"} fill={"url(#" + id + ")"} />
-        <path d={path} stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+        <path
+          d={path}
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
         {[16, 284].map((x, i) => {
           const active = Number(latest) === i,
             y = i ? end : 24;
@@ -152,7 +165,13 @@ export function ReportTimeline({
                 opacity={active ? 1 : 0.35}
                 strokeDasharray="2 3"
               />
-              <circle cx={x} cy={y} r={active ? 15 : 0} opacity=".13" fill="currentColor" />
+              <circle
+                cx={x}
+                cy={y}
+                r={active ? 15 : 0}
+                opacity=".13"
+                fill="currentColor"
+              />
               <circle
                 cx={x}
                 cy={y}
@@ -193,7 +212,13 @@ export function ReportTimeline({
   );
 }
 
-export function PlayRuler({ minutes, change }: { minutes?: number; change: (n: number) => void }) {
+export function PlayRuler({
+  minutes,
+  change,
+}: {
+  minutes?: number;
+  change: (n: number) => void;
+}) {
   const ref = useHorizontalDrag();
   const gesture = useRef<{ x: number; value: number } | null>(null);
   const value = minutes ?? 0;
@@ -214,7 +239,10 @@ export function PlayRuler({ minutes, change }: { minutes?: number; change: (n: n
       <div>
         Playtime today{" "}
         <strong>
-          <span key={value}>{minutes ?? "—"}</span> min
+          <span key={minutes}>
+            {minutes === undefined ? "—" : "~" + minutes}
+          </span>{" "}
+          min
         </strong>
       </div>
       <div
@@ -226,7 +254,9 @@ export function PlayRuler({ minutes, change }: { minutes?: number; change: (n: n
         aria-valuemin={0}
         aria-valuemax={180}
         aria-valuenow={value}
-        aria-valuetext={minutes === undefined ? "Not recorded" : value + " minutes"}
+        aria-valuetext={
+          minutes === undefined ? "Not recorded" : "About " + value + " minutes"
+        }
         onKeyDown={(e) => {
           const keys: Record<string, number> = {
             Home: 0,
@@ -257,7 +287,10 @@ export function PlayRuler({ minutes, change }: { minutes?: number; change: (n: n
           gesture.current = null;
         }}
       >
-        <div aria-hidden style={{ transform: `translateX(${50 - value * 2.5}%)` }}>
+        <div
+          aria-hidden
+          style={{ transform: `translateX(${50 - value * 2.5}%)` }}
+        >
           {Array.from({ length: 181 }, (_, i) => (
             <i key={i} style={{ left: i * 2.5 + "%" }}>
               {i % 10 === 0 && <span>{i}</span>}
@@ -265,7 +298,20 @@ export function PlayRuler({ minutes, change }: { minutes?: number; change: (n: n
           ))}
         </div>
       </div>
-      <small>{minutes === undefined ? "Drag to log minutes" : "Saved on this device"}</small>
+      <small role="status">
+        {minutes === undefined ? (
+          "Drag to log minutes"
+        ) : (
+          <>
+            <Check
+              aria-hidden="true"
+              size="1em"
+              style={{ verticalAlign: "-0.15em" }}
+            />{" "}
+            Saved on this device
+          </>
+        )}
+      </small>
     </div>
   );
 }
