@@ -759,3 +759,8 @@
     background: rgba(250,247,239,.84);
   }
 }
+
+.omi-deck .closing-next { max-width: 650px; text-align: left; font-size: 15px; line-height: 1.45; }
+.omi-deck .closing-next p { margin: 0 0 8px; font-weight: 600; }
+.omi-deck .closing-next ul { margin: 0; padding-left: 1.2em; }
+.omi-deck .closing-next li + li { margin-top: 8px; }
