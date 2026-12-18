@@ -410,9 +410,9 @@
 .deck-chapter-short { display: none; }
 
 .omi-deck .deck-landing .landing-nav > button {
-  border: 1px solid #a8c5d9;
+  border: 1px solid #758b9b;
   background: transparent;
-  color: #095a91;
+  color: #17252d !important;
 }
 .omi-deck .deck-landing .landing-nav > button:hover { background: #e7eef0; }
 .standalone-demo .omi-phone-demo { width: min(100%, 380px); }
