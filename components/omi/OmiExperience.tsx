@@ -93,6 +93,8 @@ type Journal = {
   log?: DailyLog;
   play?: { date: string; minutes: number };
   answers: Record<string, string>;
+  questions?: string[];
+  writtenAnswers?: Record<string, string>;
   note: string;
   last: number;
   saved: Saved | null;
@@ -120,6 +122,10 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
     [now, setNow] = useState(0),
     [draft, setDraft] = useState<Record<string, string>>({}),
     [note, setNote] = useState(""),
+    [questionDraft, setQuestionDraft] = useState(""),
+    [editingVet, setEditingVet] = useState(false),
+    [questionLabels, setQuestionLabels] = useState<string[]>(prompts),
+    [writtenDraft, setWrittenDraft] = useState<Record<string, string>>({}),
     [article, setArticle] = useState<number | null>(null);
   const body = useRef<HTMLDivElement>(null);
   const detail = useRef<HTMLDivElement>(null);
@@ -155,6 +161,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
       } catch {}
   }, [ready, journal]);
   function go(v: View) {
+    if (v === "Vet") { setQuestionDraft(""); setEditingVet(false); }
+    if (v === "Progress") setEditingVet(false);
     setActiveTask(null);
     setView(v);
     body.current?.scrollTo({ top: 0 });
@@ -168,6 +176,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
         : {},
     );
     setNote(remaining ? journal.note : "");
+    setQuestionLabels(journal.questions ?? prompts);
+    setWrittenDraft(remaining ? journal.writtenAnswers ?? {} : {});
     go("Check-in");
   }
   const m = markers[marker],
@@ -525,7 +535,10 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   <div className="app-title">
                     <h2>A question for Charlie’s vet</h2>
                   </div>
-                  <blockquote className="app-question">“{question}”</blockquote>
+                  <label className="app-note">
+                    Your question
+                    <textarea value={questionDraft || (editingVet ? "" : question)} onChange={(e) => { setEditingVet(true); setQuestionDraft(e.target.value); }} rows={3} />
+                  </label>
                   <div className="app-block">
                     <p className="app-report-label">{m.name} sample readings</p>
                     {!baseline && (
@@ -546,7 +559,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   <button
                     className="app-primary"
                     onClick={() => {
-                      setJournal((j) => ({ ...j, saved: { marker, baseline, question } }));
+                      setJournal((j) => ({ ...j, saved: { marker, baseline, question: editingVet ? questionDraft.trim() || question : question } }));
                       go("Progress");
                     }}
                   >
@@ -677,9 +690,9 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                     <h2>Charlie’s week</h2>
                     <p>Compare with a usual week. Tap again to clear.</p>
                   </div>
-                  {prompts.map((p) => (
+                  {prompts.map((p, index) => (
                     <fieldset className="app-field" key={p}>
-                      <legend>{p}</legend>
+                      <legend><label>Question <input aria-label={`Edit ${p} question`} value={questionLabels[index]} onChange={(e) => setQuestionLabels((labels) => labels.map((label, i) => i === index ? e.target.value : label))} /></label></legend>
                       <Segments
                         label={p}
                         items={options}
@@ -687,6 +700,10 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                         index={options.indexOf(draft[p])}
                         select={(i) => setDraft((d) => ({ ...d, [p]: options[i] ?? "" }))}
                       />
+                      <label className="app-note">
+                        Add a note
+                        <textarea aria-label={`Your answer for ${questionLabels[index] || p}`} value={writtenDraft[p] ?? ""} onChange={(e) => setWrittenDraft((answers) => ({ ...answers, [p]: e.target.value }))} placeholder="Write your own answer…" rows={2} />
+                      </label>
                     </fieldset>
                   ))}
                   <label className="app-note">
@@ -704,6 +721,8 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                       setJournal((j) => ({
                         ...j,
                         answers: draft,
+                        questions: questionLabels.map((label, i) => label.trim() || prompts[i]),
+                        writtenAnswers: writtenDraft,
                         note,
                         last: journal.last && remaining ? journal.last : Date.now(),
                       }));
@@ -725,7 +744,15 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                   </div>
                   {saved && (
                     <div className="app-block">
-                      <blockquote className="app-question">{saved.question}</blockquote>
+                      {editingVet ? (
+                        <label className="app-note">Your question<textarea value={questionDraft} onChange={(e) => setQuestionDraft(e.target.value)} rows={3} /></label>
+                      ) : <blockquote className="app-question">{saved.question}</blockquote>}
+                      <button className="app-text" onClick={() => {
+                        if (editingVet) {
+                          const updated = questionDraft.trim();
+                          if (updated) { setJournal((j) => ({ ...j, saved: j.saved ? { ...j.saved, question: updated } : null })); setEditingVet(false); }
+                        } else { setQuestionDraft(saved.question); setEditingVet(true); }
+                      }}>{editingVet ? "Save question" : "Edit question"}</button>
                       {!saved.baseline && (
                         <p>
                           Dec 2025 · {savedMarker.prior} {savedMarker.unit}
@@ -749,10 +776,13 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
                         .filter(([, v]) => v)
                         .map(([k, v]) => (
                           <div className="app-row" key={k}>
-                            {k}
+                            {journal.questions?.[prompts.indexOf(k)] || k}
                             <b>{v}</b>
                           </div>
                         ))}
+                      {Object.entries(journal.writtenAnswers ?? {}).filter(([, value]) => value.trim()).map(([key, value]) => (
+                        <p key={key}><strong>{journal.questions?.[prompts.indexOf(key)] || key}</strong><br />{value}</p>
+                      ))}
                       {journal.note && <p>{journal.note}</p>}
                     </div>
                   )}

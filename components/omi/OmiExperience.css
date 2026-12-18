@@ -912,3 +912,20 @@
     margin-top: 0;
   }
 }
+
+.sky-app .app-field legend input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  padding: 1cqi;
+  width: 100%;
+}
+.sky-app .app-field legend label {
+  display: block;
+}
+.sky-app .app-field .app-note {
+  display: block;
+  margin-top: 3cqi;
+}
