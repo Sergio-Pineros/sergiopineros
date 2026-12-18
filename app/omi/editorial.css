@@ -727,3 +727,35 @@
 }
 .omi-deck .deck-journey p { text-wrap: balance; }
 .standalone-demo > a { display: inline-block; margin-bottom: 20px; }
+
+/* Keep the campaign photograph visible behind readable hero copy. */
+.omi-deck .deck-landing .landing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  background: #f7f4e9;
+}
+.omi-deck .deck-landing .landing-hero::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -2;
+  background: url("/omi/landing-paw.webp") center / cover no-repeat;
+  filter: blur(3px);
+}
+.omi-deck .deck-landing .landing-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(250,247,239,.97) 0%, rgba(250,247,239,.91) 48%, rgba(250,247,239,.22) 100%);
+}
+.omi-deck .deck-landing .landing-hero > div {
+  max-width: 650px;
+}
+@media (max-width: 620px) {
+  .omi-deck .deck-landing .landing-hero::after {
+    background: rgba(250,247,239,.84);
+  }
+}
