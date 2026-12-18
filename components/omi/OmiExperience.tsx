@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import {
   X,
-  House,
+  Dog,
   ChartNoAxesCombined,
   CalendarHeart,
   Settings,
@@ -843,7 +843,7 @@ export default function OmiExperience({ initialView = "Home" }: { initialView?: 
           <nav className="app-dock glass" aria-label="App navigation">
             {(
               [
-                ["Home", "Charlie", House],
+                ["Home", "Charlie", Dog],
                 ["Results", "Results", ChartNoAxesCombined],
                 ["Plan", "Plan", CalendarHeart],
                 ["Ask Omi", "Ask Omi", null],
