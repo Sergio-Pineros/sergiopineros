@@ -2,6 +2,7 @@
 import {useState,useEffect,useRef,useCallback,type CSSProperties} from "react";
 import DiscCascadeCarousel from "../ui/disc-cascade-carousel";
 import OmiExperience from "./OmiExperience";
+import OmiLoader from "./OmiLoader";
 import campaign from "./campaign-assets.json";
 import {Play,Pause,X,Download,Check,Mail,ChevronLeft,ChevronRight} from "lucide-react";
 
@@ -219,6 +220,7 @@ export default function OmiCampaign(){
  const channel=screen.id.startsWith("channel-")?Number(screen.id.slice(8)):-1;
  const channelLogo = channelLogos[channel];
  return <main className="omi-rebuild omi-deck">
+  <OmiLoader/>
   <header className="deck-header">
    <button className="deck-brand" onClick={()=>go(0)} aria-label="Start over"><img src="/omi/mark.svg" alt="Omi Health"/></button>
    <nav aria-label="Presentation chapters" className="deck-chapters">
@@ -248,7 +250,7 @@ export default function OmiCampaign(){
       <p>Explore a sample report and plan his next vet visit.</p>
       <button type="button" className="landing-popup-link" onClick={() => openScreen("journey")}>How did Charlie get here?</button>
      </div>
-     <OmiExperience initialView="Results"/>
+     <OmiExperience/>
     </section>
    )}
    {screen.id==="library"&&<section className="deck-workspace" onPointerDown={()=>setAuto(false)}><div className="deck-heading"><h1>Learn with Omi.</h1></div><VideoLibrary/></section>}
