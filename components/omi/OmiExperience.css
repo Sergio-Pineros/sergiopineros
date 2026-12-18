@@ -360,8 +360,7 @@
   width: 31cqi;
   height: 31cqi;
   object-fit: cover;
-  object-position: 50% 24%;
-  filter: grayscale(1);
+  object-position: center;
   border-radius: 50%;
   margin: 0 auto 3cqi;
   box-shadow:
@@ -787,8 +786,7 @@
   height: 80%;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 24%;
-  filter: grayscale(1);
+  object-position: center;
   box-shadow:
     0 0 0 2px white,
     0 4px 10px #0002;
