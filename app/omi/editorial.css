@@ -764,3 +764,5 @@
 .omi-deck .closing-next p { margin: 0 0 8px; font-weight: 600; }
 .omi-deck .closing-next ul { margin: 0; padding-left: 1.2em; }
 .omi-deck .closing-next li + li { margin-top: 8px; }
+
+.omi-deck .closing-not-yet { font-size: .78em; font-style: normal; }
