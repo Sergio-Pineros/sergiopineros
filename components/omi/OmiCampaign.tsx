@@ -6,7 +6,6 @@ import OmiLoader from "./OmiLoader";
 import campaign from "./campaign-assets.json";
 import {Play,X,Download,Check,Mail,ChevronLeft,ChevronRight} from "lucide-react";
 
-const figma="https://www.figma.com/design/M0B4pWRou2pR5GUrTxWIFe/Untitled?node-id=";
 const groups=campaign.map(g=>({...g,assets:[...g.assets].sort((a,b)=>a.file.localeCompare(b.file))}));
 type Asset=typeof groups[number]["assets"][number];
 
@@ -65,7 +64,7 @@ const discItems=videos.map(([id,title,time])=>({title,src:`https://i.ytimg.com/v
 function AssetModal({asset,close}:{asset:Asset;close:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{dialog.current?.showModal()},[]);
- return <dialog ref={dialog} className="omi-dialog" onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}}><div className="asset-dialog-content"><button className="dialog-close" onClick={close} aria-label="Close preview"><X/></button><img src={assetURL(asset)} alt={asset.name}/><div><h3>{asset.name.split(" · ")[0]}</h3><p>{asset.w} × {asset.h} px</p><a href={assetURL(asset)} download>Download image <Download size={15}/></a><a href={figma+asset.id.replace(":","-")} target="_blank" rel="noreferrer">View in Figma</a></div></div></dialog>
+ return <dialog ref={dialog} className="omi-dialog" onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}}><div className="asset-dialog-content"><button className="dialog-close" onClick={close} aria-label="Close preview"><X/></button><img src={assetURL(asset)} alt={asset.name}/><div><h3>{asset.name.split(" · ")[0]}</h3><p>{asset.w} × {asset.h} px</p><a href={assetURL(asset)} download>Download image <Download size={15}/></a></div></div></dialog>
 }
 type CampaignPopup = "membership" | "results";
 
@@ -238,7 +237,7 @@ export default function OmiCampaign(){
     </section>
    )}
    {screen.id==="library"&&<section className="deck-workspace"><div className="deck-heading"><h1>Learn with Omi.</h1></div><VideoLibrary/></section>}
-   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>From the first ad to the next vet visit.</h1><p>I’m Sergio Piñeros. I designed the campaign and built the website, booking flow, and interactive iOS prototype.</p><div className="closing-next"><p>What I’d explore next</p><ul><li>Test whether dog owners can explain their dog’s results in their own words, then keep improving where the app falls short.</li><li>Research weekly check-ins, optional learning and ways to share observations with the vet. These ideas need more research.</li></ul></div><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><BrandLogo name="linkedin" size={21}/> LinkedIn</a><a href={figma+"102-3434"} target="_blank" rel="noreferrer"><svg width="21" height="21" viewBox="0 0 38 57" aria-hidden="true"><path fill="#f24e1e" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#ff7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#a259ff" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1abcfe" cx="28.5" cy="28.5" r="9.5"/><path fill="#0acf83" d="M19 38H9.5A9.5 9.5 0 1 0 19 47.5z"/></svg> Project</a></div><small>Independent speculative design study.<br/>Not affiliated with Omi Health.<br/><span className="closing-not-yet">(not yet)</span></small></footer>}
+   {screen.id==="closing"&&<footer className="deck-closing"><img src="/omi/mark.svg" alt="Omi Health"/><h1>From the first ad to the next vet visit.</h1><p>I’m Sergio Piñeros. I designed the campaign and built the website, booking flow, and interactive iOS prototype.</p><div className="closing-next"><p>What I’d explore next</p><ul><li>Test whether dog owners can explain their dog’s results in their own words, then keep improving where the app falls short.</li><li>Research weekly check-ins, optional learning and ways to share observations with the vet. These ideas need more research.</li></ul></div><div className="deck-credit-links"><a href="https://www.linkedin.com/in/sergio-pineros-c/" target="_blank" rel="noreferrer"><BrandLogo name="linkedin" size={21}/> LinkedIn</a></div><small>Independent speculative design study.<br/>Not affiliated with Omi Health.<br/><span className="closing-not-yet">(not yet)</span></small></footer>}
   </div>
   <button type="button" className="deck-edge deck-edge--previous" aria-label="Previous screen" onClick={() => advance(-1)} disabled={index === 0}/>
   <button type="button" className="deck-edge deck-edge--next" aria-label={index === screens.length - 1 ? "Start over" : "Next screen"} onClick={() => advance(1)}/>
