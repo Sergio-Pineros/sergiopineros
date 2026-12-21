@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      { source: "/infi", destination: "/fieldwork/infi.html" },
+      { source: "/constellation", destination: "/fieldwork/constellation.html" },
       { source: "/openart", destination: "/openart/index.html" },
       { source: "/openart/", destination: "/openart/index.html" },
     ];
