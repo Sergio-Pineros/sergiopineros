@@ -39,37 +39,37 @@ const dl = (file, rows) => {
 };
 const copy = robot
   ? {
-      title: "Pick. Place.<br><em>Repeat.</em>",
-      desc: "Guide a robotic arm through a tabletop assembly task, then replay your run to see where precision matters.",
+      title: "Robotic<br><em>assembly</em>",
+      desc: "A simulated assembly task with manual control, motion replay and placement measurements.",
       primary: "Operate arm",
       secondary: "Watch demo",
       name: "Infi Robotics",
       role: "Robot Operator",
-      why: "I’m exploring how a remote operator can close a gripper while steering an arm. For Chiè, I’ve been thinking about how to compare a button press with a wrist gesture. Here I wanted to start by making a missed grasp easy to reproduce.",
+      why: "I’m interested in robotics and how operators teach machines to perform precise, repeatable tasks.",
       quote: "Millimeters of error would lead to task failure.",
       link: "https://tonyzhaozh.github.io/aloha/aloha.pdf",
       cite: "Zhao et al. (2023), Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware, §I",
       method:
-        "I used a two-link inverse kinematics model with a vertical gripper. Each move records the commanded position. I score the horizontal distance between the part and the socket centers at release. A 12 mm tolerance defines success in this exercise. The model simplifies contact, grip and motion. It does not simulate forces.",
-      more: "RoboMIND includes failed demonstrations alongside successful ones. That inspired the timestamped review log. A missed grasp and a misplaced part need different follow-up tests.",
+        "The arm uses two-link inverse kinematics and a vertical gripper. A placement succeeds within 12 mm of the socket center. Contact forces are outside the scope of this simulation.",
+      more: "RoboMIND also records failed demonstrations. The run history records actions and timestamps for review.",
       ref: "https://arxiv.org/abs/2412.13877",
       paper: "Wu et al., RoboMIND",
     }
   : {
-      title: "One session.<br><em>Three signals.</em>",
-      desc: "Follow a simulated recording of brain activity, eye movement and grip force. Spot the interruptions and leave a clear record for the next researcher.",
+      title: "Recording<br><em>biosignals</em>",
+      desc: "Review synchronized EEG, eye movement and grip force in a simulated recording. Log interruptions for follow-up.",
       primary: "Play session",
       secondary: "Review events",
       name: "Constellation",
       role: "Data Collection Technician",
-      why: "As an event photographer, I learned to keep people comfortable while checking my equipment. I made this short session to practice the other half of that job in a lab setting. What should I write down so another person can understand a gap in the data?",
+      why: "My interests include neuroscience and the relationship between physiological signals, attention and movement. Photography taught me to keep people comfortable while checking equipment.",
       quote:
         "Successful multimodal recording demands adequate temporal resolution and precise synchronization of concurrently recorded data streams.",
       link: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434378/",
       cite: "Kothe et al. (2025), The lab streaming layer for synchronized multimodal recording, Introduction",
       method:
-        "I put the three synthetic signals on a shared clock so that each observation has an exact time. The shape is a reference brain from the MNI ICBM 152 2009a atlas. The sweep illustrates elapsed time. It does not localize electrical activity.",
-      more: "A study combining brain, eye and hand measurements inspired the choice of channels. I wrote the traces and events for this exercise. No participant data is collected.",
+        "All three synthetic signals share a clock. The brain geometry comes from the MNI ICBM 152 2009a atlas. Its animation follows elapsed time without mapping neural activity.",
+      more: "A visuomotor study informed the choice of channels. All traces and events are synthetic.",
       ref: "https://www.nature.com/articles/s41597-024-04227-7",
       paper:
         "Simultaneous Dataset of Brain, Eye and Hand during Visuomotor Tasks",
@@ -85,7 +85,7 @@ $("main").innerHTML = `
 <section id="details"></section>
 <section id="notes"><div><h2>Study notes</h2><p>By Sergio Piñeros for ${copy.name}<br>${copy.role}</p></div>
 <div><p>${copy.why}</p><blockquote>“${copy.quote}”</blockquote><a href="${copy.link}" target="_blank" rel="noopener">${copy.cite}</a><p>${copy.method}</p><p>${copy.more}</p><a href="${copy.ref}" target="_blank" rel="noopener">${copy.paper}</a></div></section>
-<footer><a href="https://chie.sergiopineros.com/">Chiè</a><a href="mailto:s.dpineros@gmail.com">s.dpineros@gmail.com</a><a href="/fieldwork/licenses.txt">Credits</a></footer>`;
+<footer><a href="mailto:s.dpineros@gmail.com">s.dpineros@gmail.com</a><a href="/fieldwork/licenses.txt">Credits</a></footer>`;
 const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
 function jump(el) {
   el.scrollIntoView({

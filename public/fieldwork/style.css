@@ -686,4 +686,11 @@ summary {
   color: #f6b783;
   margin: 0 0 14px;
 }
-h1,.intro p { text-wrap: balance; }
+h1,
+.intro p {
+  text-wrap: balance;
+}
+#runs .history-toggle {
+  margin: 12px auto 20px;
+  min-width: 130px;
+}

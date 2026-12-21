@@ -55,7 +55,7 @@ export function robotLab({ $, icon, jump, dl, reduced }) {
   $("#details").innerHTML =
     '<div class="bar"><h2>Run history</h2><button disabled id="save">' +
     icon("download") +
-    'Export log</button></div><div id="runs">Complete a run to review its movements and outcome.</div>';
+    'Export log</button></div><div id="runs">Completed runs will appear here.</div>';
   function status(msg) {
     $("#status").textContent = msg;
   }
@@ -129,7 +129,7 @@ export function robotLab({ $, icon, jump, dl, reduced }) {
     clear();
     mode = auto ? "demo" : "manual";
     $("#replay").disabled = true;
-    intro.innerHTML = `<div class="operating"><h2>${auto ? "Watch the run" : "Move the arm"}</h2><p>${auto ? "The gripper aligns with the orange part, lifts it and lowers it into the socket." : "Tap the table or use the arrow keys. Each step moves the gripper 10 mm. Align for a guided move."}</p><div id="delta" class="mono"></div>
+    intro.innerHTML = `<div class="operating"><h2>${auto ? "Automatic run" : "Move the arm"}</h2><p>${auto ? "Automatic alignment, grasp and placement." : "Tap the table or use the arrow keys (10 mm per step). Use Align for assistance."}</p><div id="delta" class="mono"></div>
  <div class="pad"><button data-m="0,-1">Back</button><button data-m="-1,0">Left</button><button data-m="1,0">Right</button><button data-m="0,1">Forward</button></div>
  <div class="actions"><button id="align">Align to part</button><button class="primary" id="act">Grasp</button></div>
  <p class="hint" aria-live="polite"></p></div>`;
@@ -282,25 +282,43 @@ export function robotLab({ $, icon, jump, dl, reduced }) {
     intro.innerHTML =
       '<div class="operating"><h2>' +
       (r.ok ? "Part seated." : "Off target.") +
-      "</h2><p>Released " +
+      "</h2><p>Placement error: " +
       mm(r.error) +
-      " mm from the socket center. " +
+      " mm. " +
       (r.ok
-        ? "The placement is within the 12 mm tolerance."
-        : "Try aligning the gripper over the outlined socket before releasing.") +
+        ? "Within the 12 mm tolerance."
+        : "Align over the socket before releasing.") +
       '</p><div class="actions"><button class="primary" id="again">Try again</button><button id="back">Overview</button></div></div>';
     $("#again").onclick = () => enter(false);
     $("#back").onclick = $("#reset").onclick;
   }
   function archive() {
     $("#save").disabled = false;
+    const recordRow = (e) =>
+      `<div class="record"><time>${num(e.t)} s</time><span>${e.name}</span><small>X ${mm(e.x)} / Z ${mm(e.z)} mm</small></div>`;
     $("#runs").innerHTML = runs
-      .map(
-        (r, i) =>
-          `<details ${i === runs.length - 1 ? "open" : ""}><summary>${r.kind} run ${i + 1} · ${r.ok ? "Seated" : "Off target"} · ${num(r.t)} s</summary><button data-run="${i}">${icon("play")}Replay run ${i + 1}</button>${r.history.map((e) => '<div class="record"><time>' + num(e.t) + " s</time><span>" + e.name + "</span><small>X " + mm(e.x) + " / Z " + mm(e.z) + " mm</small></div>").join("")}</details>`,
-      )
+      .map((r, i) => {
+        const earlier = r.history.slice(0, Math.max(0, r.history.length - 5));
+        const recent = r.history.slice(-5);
+        const id = "earlier-run-" + i;
+        return `<details ${i === runs.length - 1 ? "open" : ""}><summary>${r.kind} run ${i + 1} · ${r.ok ? "Seated" : "Off target"} · ${num(r.t)} s</summary><button data-run="${i}">${icon("play")}Replay run ${i + 1}</button>
+        <div id="${id}" hidden>${earlier.map(recordRow).join("")}</div>
+        ${recent.map(recordRow).join("")}
+        ${earlier.length ? `<button class="history-toggle" aria-expanded="false" aria-controls="${id}">Show all</button>` : ""}
+        </details>`;
+      })
       .reverse()
       .join("");
+    document.querySelectorAll(".history-toggle").forEach((button) => {
+      button.onclick = () => {
+        const list = document.getElementById(
+          button.getAttribute("aria-controls"),
+        );
+        list.hidden = !list.hidden;
+        button.setAttribute("aria-expanded", String(!list.hidden));
+        button.textContent = list.hidden ? "Show all" : "Show less";
+      };
+    });
     document.querySelectorAll("[data-run]").forEach(
       (b) =>
         (b.onclick = () => {
