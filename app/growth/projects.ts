@@ -5,7 +5,7 @@ export const projects = [
     situation: "La Estancia is an Argentinean and Uruguayan steakhouse in Minneapolis. Our team started its TikTok account to bring more people through the door.",
     hypothesis: "I thought local creators could introduce the restaurant to new diners, and events could give them a reason to visit.",
     work: "I led video production and worked with local creators and the restaurant team on short-form videos, events and email invitations.",
-    outcome: "We brought in $32K in new revenue in the first six weeks. In month one, we reached about 540K TikTok views and added 1,200+ followers.",
+    outcome: "The restaurant reported $32K in additional revenue in six weeks. In month one, we reached about 540K TikTok views and added 1,200+ followers.",
     metric: { value: 32, prefix: "$", suffix: "K", label: "New revenue in the first 6 weeks" },
   },
   {
@@ -42,7 +42,7 @@ export const projects = [
     situation: "Onyx brings car enthusiasts together for rallies. I helped cover one of its events.",
     hypothesis: "A preview and recap could give members something to share on either side of the drive.",
     work: "I helped plan and produce event content for the lead-up, the drive and the recap.",
-    outcome: "We sold five annual club memberships at one rally and came away with 10 pieces of content.",
+    outcome: "The club sold five annual memberships at the rally. We produced 10 pieces of content.",
     metric: { value: 5, label: "Annual memberships sold at one rally" },
     steps: ["Before the rally", "On the drive", "After the event"], stepLabel: "Event coverage",
   },

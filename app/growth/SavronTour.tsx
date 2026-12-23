@@ -17,7 +17,7 @@ export default function SavronTour() {
             aria-controls="savron-tour-panel" onClick={() => setActive(index)}>{item.label}</button>
         ))}
       </div>
-      <div id="savron-tour-panel" className={styles.featuredBody} aria-live="polite">
+      <div key={stop.label} id="savron-tour-panel" className={styles.featuredBody} aria-live="polite">
         <figure className={styles.featuredImage}>
           <Image src={`/growth/savron-${stop.image}.webp`} width={stop.width} height={stop.height}
             sizes="(max-width: 760px) 90vw, (max-width: 1440px) 56vw, 760px" alt={stop.alt} />
@@ -32,7 +32,7 @@ export default function SavronTour() {
               </div>
             ))}
           </dl>
-          <a href="https://sergioatelier.co/sergio#savron">See the full product tour</a>
+          <a href="https://savronmn.com/">Visit SAVRON</a>
         </div>
       </div>
     </>
