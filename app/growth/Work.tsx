@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, MotionConfig } from "motion/react";
-import { studies } from "./projects";
+import { studies } from "./results";
 import s from "./growth.module.css";
 
 const ease = [.16, 1, .3, 1] as const;
@@ -70,7 +70,7 @@ function Story({study}: {study: typeof studies[number]}) {
   return (
     <motion.article id={study.id} className={s.story}
       initial="rest" whileInView="active" viewport={{once:true, amount:.12}}
-      onViewportEnter={event=>{event.target.setAttribute("data-visible","true");}}>
+      onViewportEnter={event=>{event?.target.setAttribute("data-visible","true");}}>
       <div className={s.copy}>
         <h2>{study.url ? <a href={study.url} target="_blank" rel="noopener noreferrer">{study.name}<ArrowUpRight size={20} aria-hidden /></a> : study.name}</h2>
         <p className={s.result}>
