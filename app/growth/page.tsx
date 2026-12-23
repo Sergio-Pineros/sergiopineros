@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import SavronTour from "./SavronTour";
-import { savron } from "./savron";
 import Work from "./Work";
 import styles from "./growth.module.css";
 
@@ -26,19 +24,21 @@ export default function Growth() {
           <span className={styles.location}>San Francisco, CA</span>
           <a href={linkedin}>Let’s talk <ArrowUpRight aria-hidden size={18} /></a>
         </nav>
-        <h1>I started designing ads at 15. <span>Running a small studio taught me to follow the sale all the way from a TikTok video to a table for two.</span></h1>
-        <p>These days I work across growth and product. I’ve launched a magazine issue, built a bilingual booking assistant and led a team of four at <a href="https://sergioatelier.co/">Sergio &amp; Co.</a></p>
+        <div className={styles.intro}>
+          <svg className={styles.contours} viewBox="0 0 600 400" fill="none" aria-hidden="true">
+            {Array.from({length: 32}, (_, i) => (
+              <path key={i} d={`M-40 ${396+i*4} C220 ${410-i*7} 220 ${20+i*10} 385 ${120+i*6} S580 ${190-i*7} 700 -40`}
+                stroke="currentColor" strokeWidth="1" pathLength="1" style={{animationDelay: i*24+"ms"}} />
+            ))}
+          </svg>
+          <h1>I learned how to grow a business by working with small teams.</h1>
+          <p>I started designing ads at 15. Later, I led a team of four at <a href="https://sergioatelier.co/">Sergio &amp; Co.</a> We worked with owners to bring diners through the door, sell magazines and fill empty barber chairs.</p>
+        </div>
       </header>
 
       <Work />
 
-      <section id="savron" className={styles.featured} aria-labelledby="savron-title">
-        <div className={styles.featuredIntro}>
-          <h2 id="savron-title"><a href={savron.url}>SAVRON <ArrowUpRight aria-hidden /></a></h2>
-          <p>I built four booking pages for a Minneapolis barbershop. Each gives employees a discount through their company’s link and lets the shop track bookings and balances by partner.</p>
-        </div>
-        <SavronTour />
-      </section>
+
 
       <footer className={styles.footer}>
         <div className={styles.links}>
