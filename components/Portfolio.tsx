@@ -5,12 +5,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
-import { BookOpenText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpenText } from "lucide-react";
 import { InstagramIcon, LinkedInIcon } from "@/components/SocialIcons";
 import { ThemeProvider } from "next-themes";
 import ScreenLoader from "@/components/ScreenLoader";
 import dynamic from "next/dynamic";
-import QuestionConversation from "@/components/QuestionConversation";
+import PortfolioTimeline from "@/components/PortfolioTimeline";
 import { CREATIVE_LINKS } from "@/lib/projects";
 import { PowerKey } from "@/components/ui/power-key";
 
@@ -46,7 +46,7 @@ export default function Portfolio() {
     <>
       <ScreenLoader onComplete={handleLoaderComplete} />
       <div id="top" ref={rootRef} className={loaded ? "site-visible" : "site-hidden"} inert={desktopOpen}>
-        <a href="#conversation" className="skip-link">Skip to the conversation</a>
+        <a href="#story" className="skip-link">Skip to my story</a>
         <header className="site-nav">
           <div className="site-nav__bar">
             <a href="#hero" className="nav-logo" aria-label="Sergio Piñeros home">
@@ -56,7 +56,7 @@ export default function Portfolio() {
               <a href="https://sergioatelier.co/" className="footer__pill" aria-label="Sergio & Co. creative studio" target="_blank" rel="noopener noreferrer" style={{ background: "var(--color-ink)", borderColor: "var(--color-ink)", color: "#fff" }}>
                 <Image src="/linq/sergio-co.svg" alt="Sergio & Co." width={118} height={26} style={{ width: 118, height: "auto", filter: "brightness(0) invert(1)" }} />
               </a>
-              <a href="https://sergioatelier.co/sergio" className="footer__pill" target="_blank" rel="noopener noreferrer">Product</a>
+              <a href="https://sergioatelier.co/sergio" className="footer__pill" target="_blank" rel="noopener noreferrer">Work</a>
             </nav>
             <span ref={desktopEntryRef}>
               <PowerKey onPowerStart={() => { void import("@/components/StudioDesktop"); }} onPowerOn={() => {
@@ -67,16 +67,27 @@ export default function Portfolio() {
           </div>
         </header>
         <main>
-          <section id="hero" className="hero" aria-label="A way of making sense">
+          <section id="hero" className="hero" aria-label="Sergio Piñeros">
             <h1 className="hero-headline">
-              <span className="hero-line hero-line--opening">I make things to</span>{" "}
-              <em className="hero-line hero-line--emphasis">understand</em>{" "}
-              <span className="hero-line hero-line--ending">the world <span>&amp; myself.</span></span>
+              <span className="hero-line hero-line--opening">I’m Sergio Piñeros.</span>{" "}
+              <em className="hero-line hero-line--emphasis">I find my way</em>{" "}
+              <span className="hero-line hero-line--ending">through design &amp; technology.</span>
             </h1>
+            <a href="#story" className="story-arrow" aria-label="Scroll to my story">
+              <ArrowDown aria-hidden="true" strokeWidth={1.4} size={28} />
+            </a>
           </section>
-          <QuestionConversation paused={desktopOpen || !loaded} />
+          <PortfolioTimeline />
           <footer id="contact" className="footer">
-            <div className="footer-question"><p>What Are We<br />Making <em>Sacred?</em></p></div>
+            <div className="footer-question">
+              <p>A work in <em>progress.</em></p>
+              <button type="button" className="footer__pill" onClick={(event) => {
+                setDesktopOrigin(event.currentTarget.getBoundingClientRect());
+                setDesktopOpen(true);
+              }}>
+                Explore my desktop <ArrowUpRight size={18} aria-hidden="true" />
+              </button>
+            </div>
             <div className="footer__logo-wrap">
               <div className="footer__logotype" role="img" aria-label="Sergio Piñeros" />
             </div>
