@@ -6,7 +6,7 @@ import "./prelim.css";
 
 const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: "variable",
   variable: "--font-pr-roboto",
   display: "swap",
 });
