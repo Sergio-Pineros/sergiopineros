@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Portfolio from "@/components/Portfolio";
 
+const title = "Sergio Piñeros | Design & Technology";
+const description = "I’m a Colombian designer and developer in San Francisco. Here’s how I went from photography and music to building software and exploring robotics.";
+
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: "/me" },
+  twitter: { card: "summary", title, description },
   openGraph: {
-    title: "Sergio Piñeros — artist, writer & maker",
-    description: "Words, sounds, images, and questions. Step into the creative world of Colombian artist, writer, and maker Sergio Piñeros.",
+    title,
+    description,
     type: "website",
     url: "/me",
     locale: "en_US",
